@@ -13,18 +13,21 @@ interface EpubParagraphBlockProps {
   onOpenWheel?: (ctx: SelectedWordContext, point: { x: number; y: number }) => void;
 }
 
+const SENTENCE_END_RE = /[.!?…。！？｡\n]/;
+const SENTENCE_OPEN_RE = /[¡¿]/;
+const CLOSING_QUOTE_RE = /[」』”»"')）\]】]/;
+
 function extractSentence(text: string, start: number, end: number): string {
-  const before = text.slice(0, start);
-  const after = text.slice(end);
-  const leftIdx = Math.max(
-    before.lastIndexOf("."), before.lastIndexOf("!"), before.lastIndexOf("?"),
-    before.lastIndexOf("¿"), before.lastIndexOf("¡"),
-    before.lastIndexOf("。"), before.lastIndexOf("！"), before.lastIndexOf("？")
-  );
-  const rightMatch = after.search(/[.!?。！？]/);
-  const sStart = leftIdx >= 0 ? (/[¿¡]/.test(before[leftIdx]) ? leftIdx : leftIdx + 1) : 0;
-  const sEnd = rightMatch >= 0 ? end + rightMatch + 1 : text.length;
-  return text.slice(sStart, sEnd).trim() || text;
+  const s = Math.max(0, Math.min(start, text.length));
+  const e = Math.max(s, Math.min(end, text.length));
+  let left = s;
+  while (left > 0 && !SENTENCE_END_RE.test(text[left - 1]) && !SENTENCE_OPEN_RE.test(text[left])) left--;
+  while (left < s && CLOSING_QUOTE_RE.test(text[left])) left++;
+  let right = e;
+  while (right < text.length && !SENTENCE_END_RE.test(text[right])) right++;
+  while (right < text.length && SENTENCE_END_RE.test(text[right]) && text[right] !== "\n") right++;
+  while (right < text.length && CLOSING_QUOTE_RE.test(text[right])) right++;
+  return text.slice(left, right).trim() || text;
 }
 
 export const EpubParagraphBlock: React.FC<EpubParagraphBlockProps> = ({
