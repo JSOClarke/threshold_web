@@ -67,9 +67,18 @@ export const AdminImportStatus: React.FC<AdminImportStatusProps> = ({ job, onExi
       ) : null}
 
       {job.status === "queued" || job.status === "processing" ? (
-        <p className="text-xs text-slate-500">
-          Ingestion is running on the server. This page will refresh automatically.
-        </p>
+        <div className="space-y-1.5">
+          <div className="flex items-center justify-between text-xs text-slate-600">
+            <span>{job.progress?.detail || (job.status === "queued" ? "Queued on server…" : "Ingestion is running on the server…")}</span>
+            <span className="font-semibold tabular-nums text-slate-800">{job.progress?.pct ?? 0}%</span>
+          </div>
+          <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
+            <div
+              className="h-full rounded-full bg-slate-900 transition-all duration-300"
+              style={{ width: `${Math.max(4, Math.min(100, job.progress?.pct ?? 4))}%` }}
+            />
+          </div>
+        </div>
       ) : null}
 
       {job.error && (

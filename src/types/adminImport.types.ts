@@ -62,6 +62,7 @@ export interface AdminImportJob {
   warnings?: string[];
   error?: string | null;
   work_id?: string | null;
+  progress?: { stage: string; current: number; total: number; pct: number; detail?: string } | null;
   result?: {
     media_item_id?: string;
     title?: string;

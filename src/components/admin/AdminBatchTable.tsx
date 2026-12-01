@@ -100,8 +100,20 @@ export const AdminBatchTable: React.FC<AdminBatchTableProps> = ({
                         : "bg-slate-100 text-slate-700"
                     }`}
                   >
-                    {job.status === "ready" ? "staged" : job.status}
+                    {job.status === "processing" && job.progress?.pct != null
+                      ? `${job.progress.pct}%`
+                      : job.status === "ready"
+                      ? "staged"
+                      : job.status}
                   </span>
+                  {job.status === "processing" && job.progress && (
+                    <div className="mt-1 mx-auto w-24 space-y-0.5">
+                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+                        <div className="h-full rounded-full bg-indigo-600 transition-all duration-300" style={{ width: `${Math.max(4, job.progress.pct)}%` }} />
+                      </div>
+                      <div className="truncate text-[10px] text-slate-500" title={job.progress.detail}>{job.progress.detail}</div>
+                    </div>
+                  )}
                 </td>
                 <td className="p-3 text-right">
                   <div className="flex items-center justify-end gap-1.5">
