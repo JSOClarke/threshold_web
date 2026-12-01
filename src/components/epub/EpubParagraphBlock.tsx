@@ -1,5 +1,6 @@
 import React, { useMemo, useRef } from "react";
 import { computeIPlusOneMap, getTokenHighlightClass } from "@/lib/epub/epubHighlightUtils";
+import { buildFuriganaSegments } from "@/lib/epub/furiganaUtils";
 import type { EpubHighlightMode, ParsedBlockResult, ParsedToken, SelectedWordContext } from "@/types/epubReader.types";
 import type { UserVocabStatus } from "@/types/vocabulary.types";
 
@@ -8,6 +9,7 @@ interface EpubParagraphBlockProps {
   parsed?: ParsedBlockResult;
   statusMap: Record<string, UserVocabStatus>;
   highlightMode: EpubHighlightMode;
+  showFurigana?: boolean;
   selectedWordStart?: number | null;
   onSelectWord: (ctx: SelectedWordContext) => void;
   onOpenWheel?: (ctx: SelectedWordContext, point: { x: number; y: number }) => void;
@@ -31,7 +33,7 @@ function extractSentence(text: string, start: number, end: number): string {
 }
 
 export const EpubParagraphBlock: React.FC<EpubParagraphBlockProps> = ({
-  rawText, parsed, statusMap, highlightMode, selectedWordStart, onSelectWord, onOpenWheel,
+  rawText, parsed, statusMap, highlightMode, showFurigana = true, selectedWordStart, onSelectWord, onOpenWheel,
 }) => {
   const holdTimerRef = useRef<number | null>(null);
   const holdStartRef = useRef<{ x: number; y: number } | null>(null);
@@ -113,7 +115,11 @@ export const EpubParagraphBlock: React.FC<EpubParagraphBlockProps> = ({
           onTouchEnd={clearHold}
           onTouchCancel={clearHold}
           className={`cursor-pointer select-none transition-colors ${cls}`}
-        >{surface}</span>
+        >{(() => {
+          const segs = showFurigana ? buildFuriganaSegments(surface, tok.reading || tok.canonical?.reading, tok.canonical?.lemma || tok.lemma) : null;
+          if (!segs) return surface;
+          return segs.map((seg, si) => seg.ruby ? <ruby key={si}>{seg.base}<rt className="text-[0.55em] font-normal select-none opacity-75">{seg.ruby}</rt></ruby> : seg.base);
+        })()}</span>
       );
     }
     cursor = end;

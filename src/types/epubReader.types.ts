@@ -41,6 +41,7 @@ export interface EpubSettings {
   highlightUnknown: boolean;
   highlightMode?: EpubHighlightMode;
   autoParse?: boolean;
+  showFurigana?: boolean;
 }
 
 export interface ParsedCanonical {
@@ -74,6 +75,8 @@ export interface ParsedToken {
   is_proper_noun?: boolean;
   is_stop?: boolean;
   pos?: string | null;
+  lemma?: string | null;
+  reading?: string | null;
   morph?: string | Record<string, string>;
   canonical?: ParsedCanonical | null;
   user_status?: "known" | "learning" | null;

@@ -59,6 +59,7 @@ export const EpubReaderViewport: React.FC<EpubReaderViewportProps> = ({
       <EpubParagraphBlock
         rawText={raw} parsed={parsedBlocks[idx]} statusMap={statusMap}
         highlightMode={settings.highlightMode || (settings.highlightUnknown ? "status" : "off")}
+        showFurigana={settings.showFurigana !== false}
         selectedWordStart={selectedBlockIdx === idx ? selectedWordStart : null}
         onSelectWord={(ctx) => onSelectWord(idx, ctx)}
         onOpenWheel={onOpenWheel}
