@@ -1,5 +1,6 @@
-# InputHub (`inputhub /es | /fr | /zh`) — Agent Guidelines & Architectural Rules
+# Threshold Web (`threshold_web`) — Agent Guidelines & Architectural Rules
 
+- **Strict Naming (`Threshold`, Never `Eleno`)**: Never name new files, services, packages, routes, Docker containers, env vars, or docs `eleno*` or `inputhub*` — always use `threshold` (`threshold-*` / `threshold_*`).
 - **Strict Approval Before Coding**: Do NOT write code, create files, edit files, or execute implementation commands without the user explicitly asking to do so.
 - **Collaborate First**: Discuss architectural decisions, explain concepts, answer questions, and propose plans first. Wait for specific confirmation and instruction from the user before executing changes.
 - **Strict `<= 150` Lines Per File Ceiling**:
@@ -9,7 +10,7 @@
   - Never import `@supabase/supabase-js` or `@/lib/supabase` outside `src/lib/supabase.ts` and `src/api/*.api.ts`.
   - All Postgres `BIGINT` and `NUMERIC` fields returned by Supabase RPCs must be coerced via `Number()` in `src/api/normalizers.ts`.
 - **Zero Hardcoded Mock Data**:
-  - All media items, series labels, cover art, dictionary definitions, and linguistic metrics come strictly from Supabase (`/home/drjopari/Documents/eleno_backend`).
+  - All media items, series labels, cover art, dictionary definitions, and linguistic metrics come strictly from Supabase (`/home/drjopari/Documents/threshold_api`).
 - **Zero Fabricated Fallbacks**:
   - Never invent or fall back to fake linguistic, media, or sentence values (such as `"B1"`, `"B2"`, `"NOUN"`, synthetic example sentences, or hardcoded counts) when data is missing or `null` in Supabase.
   - Propagate missing values as `""` or `null` and render `"—"` or omit the badge in the UI.
