@@ -33,17 +33,16 @@ export function useEpubReaderState(userId?: string | null) {
 
   useEffect(() => { void refreshShelf(); }, [refreshShelf]);
 
-  const parseIndices = useCallback(async (indices: number[]) => {
+  const parseIndices = useCallback(async (indices: number[], silent = false) => {
     if (!activeBook) return;
     const ch = activeBook.chapters[chapterIndex];
     if (!ch) return;
     const missing = indices.filter((i) => i >= 0 && i < ch.paragraphs.length && !parsedRef.current[i]);
     if (missing.length === 0) return;
 
-    abortRef.current?.abort();
+    if (!silent) abortRef.current?.abort();
     const ctrl = new AbortController();
-    abortRef.current = ctrl;
-    setParsing(true);
+    if (!silent) { abortRef.current = ctrl; setParsing(true); }
     try {
       const step = activeBook.language === "zh" ? 5 : activeBook.language === "ja" ? 10 : 30;
       for (let s = 0; s < missing.length; s += step) {
@@ -53,12 +52,12 @@ export function useEpubReaderState(userId?: string | null) {
         batchIdx.forEach((bIdx, offset) => { if (res[offset]) parsedRef.current[bIdx] = res[offset]; });
         setParsedBlocks({ ...parsedRef.current });
       }
-      await saveParsedChapter(activeBook.id, chapterIndex, parsedRef.current);
+      void saveParsedChapter(activeBook.id, chapterIndex, parsedRef.current);
       if (userId) void upsertRemoteParsedChapter(userId, activeBook.id, chapterIndex, parsedRef.current);
     } catch (err: any) {
-      if (!ctrl.signal.aborted) console.warn("[epub] Parse error:", err?.message || err);
+      if (!ctrl.signal.aborted && !silent) console.warn("[epub] Parse error:", err?.message || err);
     } finally {
-      if (!ctrl.signal.aborted) setParsing(false);
+      if (!ctrl.signal.aborted && !silent) setParsing(false);
     }
   }, [activeBook, chapterIndex, userId]);
 
@@ -87,8 +86,10 @@ export function useEpubReaderState(userId?: string | null) {
 
   useEffect(() => {
     if (!activeBook || settings.autoParse === false || settings.scrollMode !== "paged") return;
-    if (cacheReadyKey !== `${activeBook.id}:${chapterIndex}`) return;
-    if (visibleIndices.length > 0) void parseIndices(visibleIndices);
+    if (cacheReadyKey !== `${activeBook.id}:${chapterIndex}` || visibleIndices.length === 0) return;
+    const maxIdx = visibleIndices[visibleIndices.length - 1];
+    const prefetch = Array.from({ length: 8 }, (_, k) => maxIdx + 1 + k);
+    void parseIndices(visibleIndices).then(() => parseIndices(prefetch, true));
   }, [activeBook, chapterIndex, cacheReadyKey, settings.autoParse, settings.scrollMode, visibleIndices, parseIndices]);
 
   const parseCurrentTarget = useCallback(() => {
