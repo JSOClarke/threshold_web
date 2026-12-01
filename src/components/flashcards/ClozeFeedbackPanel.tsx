@@ -36,7 +36,7 @@ export const ClozeFeedbackPanel: React.FC<ClozeFeedbackPanelProps> = ({
     if (!("speechSynthesis" in window)) return;
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(card.target_surface || card.target_lemma);
-    u.lang = card.language === "fr" ? "fr-FR" : "es-ES";
+    u.lang = card.language === "fr" ? "fr-FR" : card.language === "zh" ? "zh-CN" : card.language === "ru" ? "ru-RU" : card.language === "ja" ? "ja-JP" : "es-ES";
     u.rate = 0.9;
     window.speechSynthesis.speak(u);
   };

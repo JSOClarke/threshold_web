@@ -1,19 +1,19 @@
 import type { MediaCatalogItem } from "@/types/media.types";
 
-export type SupportedLanguage = "es" | "fr" | "zh" | "ru";
+export type SupportedLanguage = "es" | "fr" | "zh" | "ru" | "ja";
 
 /** Ordered edition languages used when choosing a work's default catalogue edition. */
-export const PRIMARY_EDITION_PRIORITY: SupportedLanguage[] = ["es", "fr", "zh", "ru"];
+export const PRIMARY_EDITION_PRIORITY: SupportedLanguage[] = ["es", "fr", "zh", "ru", "ja"];
 
 /** Languages the reader pipeline currently supports. */
-export const READABLE_LANGUAGES = new Set<string>(["es", "fr", "zh", "ru"]);
+export const READABLE_LANGUAGES = new Set<string>(["es", "fr", "zh", "ru", "ja"]);
 
 const ACTIVE_LANG_STORAGE_KEY = "eleno_active_language";
 
 export function readActiveLanguage(): SupportedLanguage {
   if (typeof window === "undefined") return "es";
   const raw = window.localStorage.getItem(ACTIVE_LANG_STORAGE_KEY);
-  return raw === "fr" || raw === "zh" || raw === "ru" ? raw : "es";
+  return raw === "fr" || raw === "zh" || raw === "ru" || raw === "ja" ? raw : "es";
 }
 
 export function writeActiveLanguage(lang: SupportedLanguage): void {
@@ -27,6 +27,7 @@ export function getLanguageLabel(lang?: string | null): string {
   if (l.startsWith("fr")) return "French";
   if (l.startsWith("zh")) return "Chinese";
   if (l.startsWith("ru")) return "Russian";
+  if (l.startsWith("ja")) return "Japanese";
   return "Spanish";
 }
 
@@ -35,6 +36,7 @@ export function getTtsLocale(lang?: string | null): string {
   if (l.startsWith("fr")) return "fr-FR";
   if (l.startsWith("zh")) return "zh-CN";
   if (l.startsWith("ru")) return "ru-RU";
+  if (l.startsWith("ja")) return "ja-JP";
   return "es-ES";
 }
 

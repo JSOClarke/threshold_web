@@ -36,7 +36,7 @@ export const EpubPopoverTabs: React.FC<EpubPopoverTabsProps> = ({
     return (
       <div className="space-y-2.5">
         {phrases.map((p, i) => {
-          const kindLabel = p.type === "periphrasis" ? "Periphrasis" : "Idiom";
+          const kindLabel = p.type === "periphrasis" ? "Periphrasis" : p.type === "grammar" ? "Grammar" : "Idiom";
           const title = p.canonical_phrase || p.phrase || "";
           const gloss = p.gloss || p.definitions?.[0] || p.phrase || "";
           return (

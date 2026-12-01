@@ -50,13 +50,13 @@ export async function fetchAllUserVocabulary(
 
 export async function fetchKnownCountsByLanguage(
   userId: string
-): Promise<Record<"es" | "fr" | "zh" | "ru", number>> {
-  const counts: Record<"es" | "fr" | "zh" | "ru", number> = { es: 0, fr: 0, zh: 0, ru: 0 };
+): Promise<Record<"es" | "fr" | "zh" | "ru" | "ja", number>> {
+  const counts: Record<"es" | "fr" | "zh" | "ru" | "ja", number> = { es: 0, fr: 0, zh: 0, ru: 0, ja: 0 };
   const { data, error } = await supabase.rpc("get_user_known_counts", { p_user_id: userId });
   if (error || !Array.isArray(data)) return counts;
   for (const row of data as Array<{ language?: string; known_count?: number | string }>) {
     const lang = (row.language || "").toLowerCase();
-    if (lang === "es" || lang === "fr" || lang === "zh" || lang === "ru") {
+    if (lang === "es" || lang === "fr" || lang === "zh" || lang === "ru" || lang === "ja") {
       counts[lang] = Number(row.known_count ?? 0);
     }
   }

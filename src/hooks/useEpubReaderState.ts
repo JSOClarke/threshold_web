@@ -45,7 +45,7 @@ export function useEpubReaderState(userId?: string | null) {
     abortRef.current = ctrl;
     setParsing(true);
     try {
-      const step = activeBook.language === "zh" ? 5 : 30;
+      const step = activeBook.language === "zh" ? 5 : activeBook.language === "ja" ? 10 : 30;
       for (let s = 0; s < missing.length; s += step) {
         if (ctrl.signal.aborted) return;
         const batchIdx = missing.slice(s, s + step);

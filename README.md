@@ -1,6 +1,6 @@
-# Threshold (`threshold /es | /fr | /zh | /ru`)
+# Threshold Web (`threshold_web` — `/es | /fr | /zh | /ru | /ja`)
 
-A Neo-Swiss **"Dense Faceted Index"** frontend for multi-language corpus-driven language acquisition (`es`, `fr`, `zh`, `ru`), built with React 18, TypeScript, Tailwind CSS, and Supabase. Companion frontend to [`eleno_backend`](file:///home/drjopari/Documents/eleno_backend) and [`eleno_extension`](file:///home/drjopari/Documents/eleno_extension).
+A Neo-Swiss **"Dense Faceted Index"** frontend for multi-language corpus-driven language acquisition (`es`, `fr`, `zh`, `ru`, `ja`), built with React 18, TypeScript, Tailwind CSS, and Supabase. Companion frontend to `threshold_api` ([`eleno_backend`](file:///home/drjopari/Documents/eleno_backend)) and `threshold_extension` ([`eleno_extension`](file:///home/drjopari/Documents/eleno_extension)).
 
 ---
 

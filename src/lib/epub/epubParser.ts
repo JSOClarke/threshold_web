@@ -28,6 +28,8 @@ function parseChapterDocument(xhtml: string): Document {
 function extractParagraphs(xhtml: string): { title: string | null; paragraphs: string[] } {
   const doc = parseChapterDocument(xhtml);
   const body = doc.querySelector("body");
+  // Strip Japanese <rt>/<rp> furigana annotations so kanji isn't duplicated with inline readings
+  body?.querySelectorAll("rt, rp").forEach((n) => n.remove());
   const titleEl = doc.querySelector("h1, h2, h3, title");
   const title = titleEl?.textContent?.replace(/\s+/g, " ").trim() || null;
   const blocks: string[] = [];
@@ -77,8 +79,9 @@ export async function parseEpubFile(file: File | Blob, fileName = "Book.epub"): 
 
   const title = opfDoc.querySelector("metadata title, dc\\:title")?.textContent?.trim() || fileName.replace(/\.epub$/i, "");
   const author = opfDoc.querySelector("metadata creator, dc\\:creator")?.textContent?.trim() || "Unknown Author";
-  const rawLang = opfDoc.querySelector("metadata language, dc\\:language")?.textContent?.trim().toLowerCase() || "es";
-  const language = rawLang.slice(0, 2) || "es";
+  const rawLang = opfDoc.querySelector("metadata language, dc\\:language")?.textContent?.trim().toLowerCase() || "";
+  const prefix = rawLang.slice(0, 2);
+  let language = prefix === "jp" ? "ja" : prefix || "es";
 
   const manifestMap = new Map<string, { href: string; mediaType: string }>();
   opfDoc.querySelectorAll("manifest > item").forEach((item) => {
@@ -110,6 +113,12 @@ export async function parseEpubFile(file: File | Blob, fileName = "Book.epub"): 
   }
 
   if (chapters.length === 0) throw new Error("No readable text chapters found in this EPUB.");
+
+  // Auto-detect Japanese when dc:language metadata is missing and text contains Hiragana/Katakana
+  if (!rawLang) {
+    const sample = chapters[0].paragraphs.slice(0, 6).join("");
+    if (/[\u3040-\u30ff]/.test(sample)) language = "ja";
+  }
 
   const coverUrl = await extractCoverDataUrl(zip, opfDoc, opfPath);
   const id = `epub_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;

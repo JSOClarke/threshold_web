@@ -1,7 +1,7 @@
 import { translateText } from "@/lib/translationProvider";
 import type { ParsedBlockResult } from "@/types/epubReader.types";
 
-const PARSER_API_BASE = "https://api.152.67.157.124.sslip.io";
+const PARSER_API_BASE = import.meta.env.VITE_ADMIN_API_URL || "https://api.152.67.157.124.sslip.io";
 const imageCache = new Map<string, WordImagePair>();
 
 export interface WikiImageHit {
@@ -112,7 +112,7 @@ export function speakSpanish(text: string, lang = "es", rate = 1.0): void {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
   window.speechSynthesis.cancel();
   const utter = new SpeechSynthesisUtterance(text);
-  utter.lang = lang === "fr" ? "fr-FR" : lang === "zh" ? "zh-CN" : lang === "ru" ? "ru-RU" : "es-ES";
+  utter.lang = lang === "fr" ? "fr-FR" : lang === "zh" ? "zh-CN" : lang === "ru" ? "ru-RU" : lang === "ja" ? "ja-JP" : "es-ES";
   utter.rate = rate;
   window.speechSynthesis.speak(utter);
 }

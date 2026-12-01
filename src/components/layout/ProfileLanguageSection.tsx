@@ -9,6 +9,7 @@ export const LANGUAGES: Array<{ code: SupportedLanguage; label: string }> = [
   { code: "fr", label: "French" },
   { code: "zh", label: "Chinese" },
   { code: "ru", label: "Russian" },
+  { code: "ja", label: "Japanese" },
 ];
 
 export const FlagIcon: React.FC<{ code: SupportedLanguage; className?: string }> = ({
@@ -31,6 +32,11 @@ export const FlagIcon: React.FC<{ code: SupportedLanguage; className?: string }>
       <rect width="24" height="6" fill="#FFFFFF" />
       <rect y="6" width="24" height="6" fill="#0039A6" />
       <rect y="12" width="24" height="6" fill="#D52B1E" />
+    </svg>
+  ) : code === "ja" ? (
+    <svg viewBox="0 0 24 18" preserveAspectRatio="xMidYMid slice" className={className} aria-hidden="true">
+      <rect width="24" height="18" fill="#FFFFFF" />
+      <circle cx="12" cy="9" r="5" fill="#BC002D" />
     </svg>
   ) : (
     <svg viewBox="0 0 24 18" preserveAspectRatio="xMidYMid slice" className={className} aria-hidden="true">
@@ -58,12 +64,12 @@ export const ProfileLanguageSection: React.FC<ProfileLanguageSectionProps> = ({
   userId,
   onSelect,
 }) => {
-  const [fetchedCounts, setFetchedCounts] = useState<Record<SupportedLanguage, number>>({ es: 0, fr: 0, zh: 0, ru: 0 });
+  const [fetchedCounts, setFetchedCounts] = useState<Record<SupportedLanguage, number>>({ es: 0, fr: 0, zh: 0, ru: 0, ja: 0 });
 
   useEffect(() => {
     if (knownCounts) return;
     if (!userId) {
-      setFetchedCounts({ es: 0, fr: 0, zh: 0, ru: 0 });
+      setFetchedCounts({ es: 0, fr: 0, zh: 0, ru: 0, ja: 0 });
       return;
     }
     let cancelled = false;

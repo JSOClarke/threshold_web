@@ -48,7 +48,7 @@ export const EpubWordPopover: React.FC<EpubWordPopoverProps> = ({
 
   const status = (canonicalId ? statusMap[canonicalId] : undefined) || ctx.token.user_status || null;
   const morphChips = parseMorphChips(ctx.token.morph, language);
-  const pos = c?.pos || ctx.token.pos || "", posMeta = getPosMeta(pos);
+  const pos = c?.pos || ctx.token.pos || "", posMeta = getPosMeta(pos, language);
   const displayRank = c?.rank ?? c?.tubelex_rank ?? null;
   const bandInfo = getFrequencyBand(displayRank);
   const rankSource = c?.rank_source || (c?.tubelex_rank ? "TubeLex" : "Rank");

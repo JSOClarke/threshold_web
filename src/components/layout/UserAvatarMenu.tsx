@@ -23,7 +23,7 @@ export const UserAvatarMenu: React.FC<UserAvatarMenuProps> = ({
   activeKnownCount = 0,
 }) => {
   const [open, setOpen] = useState(false);
-  const [knownCounts, setKnownCounts] = useState<Record<SupportedLanguage, number>>({ es: 0, fr: 0, zh: 0, ru: 0 });
+  const [knownCounts, setKnownCounts] = useState<Record<SupportedLanguage, number>>({ es: 0, fr: 0, zh: 0, ru: 0, ja: 0 });
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
