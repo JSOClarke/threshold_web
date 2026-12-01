@@ -1,3 +1,5 @@
+import type { UserVocabStatus } from "./vocabulary.types";
+
 export interface SentenceToken {
   surface: string;
   start_char: number;
@@ -6,6 +8,7 @@ export interface SentenceToken {
   lemma?: string | null;
   pos?: string | null;
   morph?: string | null;
+  user_status?: UserVocabStatus | null;
 }
 
 export interface BankSentence {

@@ -41,7 +41,7 @@ export const EpubSentenceBankSection: React.FC<EpubSentenceBankSectionProps> = (
       ? fetchSentences(mode, canonicalId, userId)
       : mode !== "all" && userId
         ? fetchIPlusOneSentences(canonicalId, userId, undefined, 6, mode === "iplus2" ? 2 : 1)
-        : fetchCanonicalSentences(canonicalId, undefined, 6);
+        : fetchCanonicalSentences(canonicalId, undefined, 6, userId || undefined);
     req
       .then((res) => {
         if (!cancelled) {

@@ -35,11 +35,18 @@ export const SentenceTokenLine: React.FC<SentenceTokenLineProps> = ({
       );
     }
 
+    const cid = token.canonical_id;
+    const resolvedStatus = cid
+      ? Object.prototype.hasOwnProperty.call(statusMap, cid)
+        ? statusMap[cid]
+        : (token.user_status ?? undefined)
+      : undefined;
+
     nodes.push(
       <SentenceTokenSpan
         key={`token-${index}`}
         token={token}
-        status={token.canonical_id ? statusMap[token.canonical_id] : undefined}
+        status={resolvedStatus}
         isTarget={Boolean(token.canonical_id && token.canonical_id === targetCanonicalId)}
         isSelected={Boolean(
           selectedToken &&

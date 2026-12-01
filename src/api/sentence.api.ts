@@ -7,10 +7,12 @@ const SENTENCE_SELECT =
   "id, media_item_id, sentence, token_count, source_context, canonical_ids, tokens";
 
 function toToken(raw: any): SentenceToken {
+  const st = raw?.user_status;
   return {
     surface: String(raw?.surface ?? ""), start_char: Number(raw?.start_char ?? 0), end_char: Number(raw?.end_char ?? 0),
     canonical_id: raw?.canonical_id ? String(raw.canonical_id) : null, lemma: raw?.lemma ? String(raw.lemma) : null,
     pos: raw?.pos ? String(raw.pos) : null, morph: raw?.morph ? String(raw.morph) : null,
+    user_status: st === "known" || st === "learning" || st === "ignored" ? st : null,
   };
 }
 
@@ -47,10 +49,11 @@ async function fetchViaApi(
 export async function fetchCanonicalSentences(
   canonicalId: string,
   mediaItemId?: string,
-  limit = 3
+  limit = 3,
+  userId?: string
 ): Promise<BankSentence[]> {
   if (!mediaItemId) {
-    const apiRows = await fetchViaApi(canonicalId, "all", undefined, limit);
+    const apiRows = await fetchViaApi(canonicalId, "all", userId, limit);
     if (apiRows) return apiRows;
   }
   const { data: fastData, error: fastError } = await supabase.rpc("get_word_sentences_fast", {
