@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { BookOpen, FileText, GraduationCap, Image as ImageIcon, Layers, Volume2, X } from "lucide-react";
-import { usePopoverPosition } from "@/hooks/usePopoverPosition";
+import { useContainWheel, usePopoverPosition } from "@/hooks/usePopoverPosition";
 import { useSwipeDismiss } from "@/hooks/useSwipeDismiss";
 import { downloadApkgDeck } from "@/lib/ankiApkgExport";
 import { getPosMeta, parseMorphChips } from "@/lib/epub/epubGrammarUtils";
@@ -45,6 +45,8 @@ export const EpubWordPopover: React.FC<EpubWordPopoverProps> = ({
     if (ctx && tab === "img" && !images) (adapter?.fetchImages || fetchWordImages)(lemma, enDefs[0] || "", language).then(setImages);
   }, [ctx, tab, images, lemma, enDefs, language, adapter]);
 
+  useContainWheel(sheetRef, Boolean(ctx));
+
   if (!ctx) return null;
 
   const status = (canonicalId ? statusMap[canonicalId] : undefined) || ctx.token.user_status || null;
@@ -78,7 +80,7 @@ export const EpubWordPopover: React.FC<EpubWordPopoverProps> = ({
           className={`fixed bottom-0 left-0 right-0 overscroll-none md:bottom-auto md:right-auto md:top-[var(--desk-top)] md:left-[var(--desk-left)] md:w-[var(--desk-w)] ${preset.containerClass} rounded-t-2xl md:rounded-2xl bg-white text-[#0F172A] shadow-[0_20px_45px_rgba(15,23,42,0.16),0_4px_12px_rgba(15,23,42,0.08)] overflow-hidden flex flex-col ${swipe.dragY === 0 ? "transition-transform duration-200 ease-out" : ""}`}>
         <div className="h-[3px] w-full shrink-0 bg-[#0F172A]" />
         <div className="md:hidden flex justify-center pt-2 pb-0.5 shrink-0"><div className="h-1 w-9 rounded-full bg-slate-300" /></div>
-        <div ref={bodyRef} className={`${preset.bodyClass} overflow-y-auto flex-1`}>
+        <div ref={bodyRef} className={`${preset.bodyClass} overflow-y-auto overscroll-contain flex-1`}>
           <div className="flex items-start justify-between gap-2">
             <div>
               <div className="flex flex-wrap items-end gap-2">

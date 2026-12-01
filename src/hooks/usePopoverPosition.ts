@@ -1,4 +1,4 @@
-import { useLayoutEffect, useState, type RefObject } from "react";
+import { useEffect, useLayoutEffect, useState, type RefObject } from "react";
 
 interface AnchorRect {
   top: number;
@@ -65,4 +65,29 @@ export function usePopoverPosition(
   }, [anchor, sheetRef, fallbackW, fallbackH]);
 
   return pos;
+}
+
+/** Keeps mouse-wheel scrolling strictly inside the popover so host pages never scroll or turn pages. */
+export function useContainWheel(sheetRef: React.RefObject<HTMLElement | null>, active: boolean) {
+  useEffect(() => {
+    if (!active) return;
+    const el = sheetRef.current?.parentElement;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      e.stopPropagation();
+      let node = e.target as HTMLElement | null;
+      while (node && node !== el) {
+        const st = getComputedStyle(node);
+        if ((st.overflowY === "auto" || st.overflowY === "scroll") && node.scrollHeight > node.clientHeight) {
+          const atTop = node.scrollTop <= 0 && e.deltaY < 0;
+          const atBot = node.scrollTop + node.clientHeight >= node.scrollHeight - 1 && e.deltaY > 0;
+          if (!atTop && !atBot) return;
+        }
+        node = node.parentElement;
+      }
+      e.preventDefault();
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  }, [sheetRef, active]);
 }
