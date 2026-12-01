@@ -91,12 +91,16 @@ export const EpubActionWheel: React.FC<EpubActionWheelProps> = ({
     };
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
 
+    window.addEventListener("pointermove", onMove, true);
+    window.addEventListener("pointerup", onUp, true);
     window.addEventListener("mousemove", onMove, true);
     window.addEventListener("mouseup", onUp, true);
     window.addEventListener("touchmove", onTouchMove, { passive: false, capture: true });
     window.addEventListener("touchend", onTouchEnd, true);
     window.addEventListener("keydown", onKey, true);
     return () => {
+      window.removeEventListener("pointermove", onMove, true);
+      window.removeEventListener("pointerup", onUp, true);
       window.removeEventListener("mousemove", onMove, true);
       window.removeEventListener("mouseup", onUp, true);
       window.removeEventListener("touchmove", onTouchMove, true);
