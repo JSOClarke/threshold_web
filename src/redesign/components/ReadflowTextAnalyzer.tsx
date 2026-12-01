@@ -1,6 +1,8 @@
 import React, { useMemo, useState } from "react";
 import { ArrowUpRight, Sparkles } from "lucide-react";
 import { parseTextSnippet, type ParseResponse, type ParsedToken } from "@/api/parse.api";
+import { getPosMeta, parseMorphChips } from "@/lib/epub/epubGrammarUtils";
+import { formatReadingValue } from "@/lib/pronunciation";
 import type { UserVocabStatus } from "@/types/vocabulary.types";
 
 interface ReadflowTextAnalyzerProps {
@@ -111,25 +113,32 @@ export const ReadflowTextAnalyzer: React.FC<ReadflowTextAnalyzerProps> = ({
               )}
             </div>
 
-            {selected?.canonical && (
-              <div className="pt-3 border-t border-[#ECECEF] flex flex-wrap items-center justify-between gap-3">
-                <div className="text-xs">
-                  <span className="font-extrabold text-[#040404] text-sm">{selected.canonical.lemma}</span>
-                  <span className="text-[#5A595C] ml-2">
-                    {selected.pos} · {selected.canonical.cefr || "—"}
-                    {selected.canonical.tubelex_rank ? ` · Rank #${selected.canonical.tubelex_rank.toLocaleString()}` : ""}
-                    {selected.canonical.definitions[0] ? ` — ${selected.canonical.definitions[0]}` : ""}
-                  </span>
+            {selected?.canonical && (() => {
+              const c = selected.canonical;
+              const rdg = formatReadingValue(c);
+              const posMeta = getPosMeta(c.pos || selected.pos, activeLanguage);
+              const morphChips = parseMorphChips(selected.morph, activeLanguage);
+              const lvl = c.level || c.cefr;
+              const rank = c.rank ?? c.tubelex_rank;
+              return (
+                <div className="pt-3 border-t border-[#ECECEF] flex flex-wrap items-center justify-between gap-3">
+                  <div className="text-xs space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="font-extrabold text-[#040404] text-sm">{c.lemma}</span>
+                      {rdg && rdg !== c.lemma && <span className="font-mono text-[11px] text-[#5A595C]">{rdg}</span>}
+                      {lvl && <span className="rounded-full bg-[#040404] text-white px-2 py-0.5 text-[10px] font-bold">{lvl}</span>}
+                      <span className="rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-0.5 text-[10px] font-medium text-[#475569]">{posMeta ? posMeta.label : (c.pos || selected.pos)}</span>
+                      {morphChips.map((chip) => <span key={chip} className="rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-0.5 text-[10px] font-medium text-[#475569]">{chip}</span>)}
+                      {rank && <span className="text-[#5A595C]">{c.rank_source || "Rank"} #{rank.toLocaleString()}</span>}
+                    </div>
+                    {c.definitions[0] && <div className="text-[#5A595C]">{c.definitions[0]}</div>}
+                  </div>
+                  <button type="button" onClick={() => (!userId ? onRequireAuth() : onSetWordStatus(c.id, selectedStatus === "known" ? null : "known"))} className="px-3 py-1.5 rounded-xl bg-[#040404] text-white text-[11px] font-bold hover:bg-[#1c1c1e] cursor-pointer">
+                    {selectedStatus === "known" ? "Known ✓ (Undo)" : "Mark Known"}
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => (!userId ? onRequireAuth() : onSetWordStatus(selected.canonical!.id, selectedStatus === "known" ? null : "known"))}
-                  className="px-3 py-1.5 rounded-xl bg-[#040404] text-white text-[11px] font-bold hover:bg-[#1c1c1e] cursor-pointer"
-                >
-                  {selectedStatus === "known" ? "Known ✓ (Undo)" : "Mark Known"}
-                </button>
-              </div>
-            )}
+              );
+            })()}
           </div>
         </div>
       </div>

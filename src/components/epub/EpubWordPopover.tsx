@@ -4,6 +4,7 @@ import { usePopoverPosition } from "@/hooks/usePopoverPosition";
 import { useSwipeDismiss } from "@/hooks/useSwipeDismiss";
 import { downloadApkgDeck } from "@/lib/ankiApkgExport";
 import { getPosMeta, parseMorphChips } from "@/lib/epub/epubGrammarUtils";
+import { formatReadingValue } from "@/lib/pronunciation";
 import { getFrequencyBand } from "@/lib/epub/epubHighlightUtils";
 import { loadPopoverSize, POPOVER_SIZE_PRESETS, type PopoverSize } from "@/lib/epub/epubPopoverSize";
 import { fetchWordImages, speakSpanish, translateSentence, type WordImagePair } from "@/lib/epub/epubParseClient";
@@ -53,6 +54,7 @@ export const EpubWordPopover: React.FC<EpubWordPopoverProps> = ({
   const bandInfo = getFrequencyBand(displayRank);
   const rankSource = c?.rank_source || (c?.tubelex_rank ? "TubeLex" : "Rank");
   const displayLevel = c?.level || c?.cefr || null;
+  const displayReading = c ? formatReadingValue(c) : "";
   const showSurface = ctx.token.surface && ctx.token.surface.toLowerCase() !== lemma.toLowerCase();
 
   const handleTranslate = async () => {
@@ -81,7 +83,7 @@ export const EpubWordPopover: React.FC<EpubWordPopoverProps> = ({
             <div>
               <div className="flex flex-wrap items-end gap-2">
                 <span data-popover-lemma className={`font-serif font-medium leading-[1.02] tracking-[-0.02em] text-[#0F172A] ${preset.lemmaClass}`}>{lemma}</span>
-                {c?.ipa && <span className={`pb-0.5 font-mono font-medium text-[#64748B] ${preset.ipaClass}`}>{c.ipa}</span>}
+                {displayReading && displayReading !== lemma && <span data-popover-reading className={`pb-0.5 font-mono font-medium text-[#64748B] ${preset.ipaClass}`}>{displayReading}</span>}
                 <button type="button" onClick={(e) => (adapter?.speak || speakSpanish)(lemma, language, e.shiftKey ? 0.72 : 1.0)} onContextMenu={(e) => { e.preventDefault(); (adapter?.speak || speakSpanish)(lemma, language, 0.72); }} title="Play pronunciation · Right-click for 0.7x slow" className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-1.5 text-[#64748B] hover:border-[#CBD5E1] hover:bg-[#F1F5F9] hover:text-[#0F172A] cursor-pointer">
                   <Volume2 className={preset.tabIconClass} />
                 </button>
