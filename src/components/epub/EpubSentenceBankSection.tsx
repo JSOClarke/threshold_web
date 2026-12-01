@@ -7,7 +7,7 @@ import { speakSpanish } from "@/lib/epub/epubParseClient";
 import type { BankSentence } from "@/types/sentence.types";
 import type { UserVocabStatus } from "@/types/vocabulary.types";
 
-type BankMode = "iplus1" | "iplus2" | "all";
+type BankMode = "iplus1" | "all";
 
 interface EpubSentenceBankSectionProps {
   canonicalId: string;
@@ -19,7 +19,7 @@ interface EpubSentenceBankSectionProps {
   sizePreset?: PopoverSizePreset;
 }
 
-/** Sentence Bank lookup inside the EPUB word popover supporting i+1, i+2, and all corpus hits. */
+/** Sentence Bank lookup inside the EPUB word popover supporting i+1 and all corpus hits. */
 export const EpubSentenceBankSection: React.FC<EpubSentenceBankSectionProps> = ({
   canonicalId, userId, language, statusMap, fetchSentences, speak, sizePreset,
 }) => {
@@ -39,8 +39,8 @@ export const EpubSentenceBankSection: React.FC<EpubSentenceBankSectionProps> = (
     const t0 = performance.now();
     const req = fetchSentences
       ? fetchSentences(mode, canonicalId, userId)
-      : mode !== "all" && userId
-        ? fetchIPlusOneSentences(canonicalId, userId, undefined, 6, mode === "iplus2" ? 2 : 1)
+      : mode === "iplus1" && userId
+        ? fetchIPlusOneSentences(canonicalId, userId, undefined, 6, 1)
         : fetchCanonicalSentences(canonicalId, undefined, 6, userId || undefined);
     req
       .then((res) => {
@@ -54,7 +54,7 @@ export const EpubSentenceBankSection: React.FC<EpubSentenceBankSectionProps> = (
   }, [canonicalId, userId, mode, fetchSentences]);
 
   const modes: Array<{ id: BankMode; label: string }> = userId
-    ? [{ id: "iplus1", label: "i+1" }, { id: "iplus2", label: "i+2" }, { id: "all", label: "All" }]
+    ? [{ id: "iplus1", label: "i+1" }, { id: "all", label: "All" }]
     : [{ id: "all", label: "All" }];
 
   return (
@@ -88,7 +88,7 @@ export const EpubSentenceBankSection: React.FC<EpubSentenceBankSectionProps> = (
         <div className="rounded-lg border border-dashed border-[#E2E8F0] py-3 text-center text-[11px] text-[#94A3B8]">
           {mode === "all"
             ? "No indexed corpus sentences found."
-            : `No ${mode === "iplus2" ? "i+2" : "i+1"} sentences found with your known words.`}
+            : "No i+1 sentences found with your known words."}
         </div>
       ) : (
         <div className={`${sizePreset?.bankListClass || "max-h-[155px]"} space-y-1.5 overflow-y-auto pr-0.5`}>
