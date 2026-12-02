@@ -29,7 +29,7 @@ export const SentenceTokenSpan: React.FC<SentenceTokenSpanProps> = ({
         : status === "known"
           ? "bg-[rgba(16,185,129,0.14)]"
           : "bg-[rgba(99,102,241,0.16)]";
-    tone = `rounded-[2px] ${baseBg} text-[#0F172A] relative after:content-[''] after:absolute after:left-1/2 after:-translate-x-1/2 after:bottom-[0.04em] after:z-10 after:h-[3.5px] after:w-[3.5px] after:rounded-full after:bg-[#EF4444] after:pointer-events-none`;
+    tone = `rounded-[2px] ${baseBg} text-[#0F172A]`;
   } else if (token.canonical_id && status === "learning") {
     tone = "rounded-[2px] bg-[rgba(245,158,11,0.22)] text-slate-900";
   } else if (token.canonical_id && (!status || status === "ignored")) {

@@ -49,14 +49,15 @@ export const EpubHighlightLegend: React.FC<EpubHighlightLegendProps> = ({ mode, 
             </span>
           ))}
         {mode === "i1" && (
-          <span className="rounded px-1.5 py-0.5 bg-[rgba(16,185,129,0.12)] text-slate-800">i+1 Sentence</span>
+          <>
+            <span className="rounded px-1.5 py-0.5 bg-[rgba(99,102,241,0.18)] text-slate-800">Unknown</span>
+            <span className="rounded px-1.5 py-0.5 bg-[rgba(245,158,11,0.26)] text-slate-800">Learning</span>
+          </>
         )}
       </div>
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-slate-200/70 pt-1.5 pb-1 text-[10px] text-slate-500">
-        <span className="relative text-slate-700 after:content-[''] after:absolute after:left-1/2 after:-translate-x-1/2 after:-bottom-[1px] after:h-[4px] after:w-[4px] after:rounded-full after:bg-[#EF4444]">
-          i+1 Target
-        </span>
-        {mode !== "status" && (
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-slate-200/70 pt-1.5 text-[10px] text-slate-500">
+        <span className="rounded px-1.5 py-0.5 bg-[rgba(16,185,129,0.12)] text-slate-700">i+1 Sentence</span>
+        {(mode === "cefr" || mode === "rank") && (
           <span className="underline decoration-solid decoration-[#D97706] decoration-2 underline-offset-2 text-slate-700">
             Learning
           </span>
