@@ -73,8 +73,8 @@ export function computeIPlusOneMap(
 }
 
 export const I1_SENTENCE_WASH_CLS = "bg-[rgba(16,185,129,0.07)]";
-export const I1_TARGET_INK_LIGHT = "text-[#047857] font-semibold";
-export const I1_TARGET_INK_DARK = "text-[#34D399] font-semibold";
+export const I1_TARGET_INK_LIGHT = "text-[#047857]";
+export const I1_TARGET_INK_DARK = "text-[#34D399]";
 const LEARNING_UNDERLINE_CLS = "underline decoration-solid decoration-[#D97706] decoration-2 underline-offset-4";
 const PHRASE_UNDERLINE_CLS = "underline decoration-dotted decoration-[rgba(100,116,139,0.85)] underline-offset-4";
 

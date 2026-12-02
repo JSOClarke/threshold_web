@@ -53,7 +53,7 @@ export const EpubHighlightLegend: React.FC<EpubHighlightLegendProps> = ({ mode, 
         )}
       </div>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-slate-200/70 pt-1.5 text-[10px] text-slate-500">
-        <span className="font-semibold text-[#047857]">
+        <span className="text-[#047857]">
           i+1 Target
         </span>
         {mode !== "status" && (
