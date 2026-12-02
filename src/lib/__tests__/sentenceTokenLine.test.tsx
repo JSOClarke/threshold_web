@@ -25,7 +25,7 @@ describe("SentenceTokenLine status resolution", () => {
     );
     expect(getByText("encantaba").className).not.toContain("bg-[rgba(99,102,241");
     expect(getByText("extra").className).toContain("bg-[rgba(245,158,11");
-    expect(getByText("halago").className).toContain("text-shadow:0_0_8px_rgba(16,185,129");
+    expect(getByText("halago").className).toContain("text-[#047857]");
   });
 
   it("lets local statusMap override server user_status including explicit clears", () => {

@@ -73,7 +73,8 @@ export function computeIPlusOneMap(
 }
 
 export const I1_SENTENCE_WASH_CLS = "bg-[rgba(16,185,129,0.07)]";
-export const I1_TARGET_GLOW_CLS = "[text-shadow:0_0_8px_rgba(16,185,129,0.65),0_0_2px_rgba(16,185,129,0.4)] font-semibold";
+export const I1_TARGET_INK_LIGHT = "text-[#047857] font-semibold";
+export const I1_TARGET_INK_DARK = "text-[#34D399] font-semibold";
 const LEARNING_UNDERLINE_CLS = "underline decoration-solid decoration-[#D97706] decoration-2 underline-offset-4";
 const PHRASE_UNDERLINE_CLS = "underline decoration-dotted decoration-[rgba(100,116,139,0.85)] underline-offset-4";
 
@@ -141,7 +142,7 @@ export function getTokenHighlightClass(
     if (status === "learning") { classes.push(LEARNING_UNDERLINE_CLS); hasLearningUnderline = true; }
   }
 
-  if (i1?.isTarget) classes.push(I1_TARGET_GLOW_CLS);
+  if (i1?.isTarget) classes.push(theme === "dark" ? I1_TARGET_INK_DARK : I1_TARGET_INK_LIGHT);
   if (inPhrase && !hasLearningUnderline) classes.push(PHRASE_UNDERLINE_CLS);
   return classes.filter(Boolean).join(" ");
 }

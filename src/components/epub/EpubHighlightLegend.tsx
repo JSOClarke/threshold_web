@@ -53,8 +53,8 @@ export const EpubHighlightLegend: React.FC<EpubHighlightLegendProps> = ({ mode, 
         )}
       </div>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-slate-200/70 pt-1.5 text-[10px] text-slate-500">
-        <span className="font-semibold text-slate-800 [text-shadow:0_0_8px_rgba(16,185,129,0.7),0_0_2px_rgba(16,185,129,0.45)]">
-          i+1 Glow
+        <span className="font-semibold text-[#047857]">
+          i+1 Target
         </span>
         {mode !== "status" && (
           <span className="underline decoration-solid decoration-[#D97706] decoration-2 underline-offset-2 text-slate-700">
