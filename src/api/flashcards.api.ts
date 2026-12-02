@@ -46,7 +46,7 @@ export async function fetchDueFlashcards(userId: string, newLimit = 20, language
     const revQ = supabase.from("user_vocabulary").select(cols)
       .eq("user_id", userId).eq("canonical_lexical_entity.language", language)
       .eq("status", "learning").gt("srs_review_count", 0).lte("srs_due_at", nowIso)
-      .order("srs_due_at", { ascending: true }).limit(100);
+      .order("srs_due_at", { ascending: true }).range(0, 999);
     const newQ = newLimit > 0
       ? supabase.from("user_vocabulary").select(cols)
           .eq("user_id", userId).eq("canonical_lexical_entity.language", language)
