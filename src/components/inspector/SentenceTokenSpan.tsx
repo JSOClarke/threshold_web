@@ -21,9 +21,9 @@ export const SentenceTokenSpan: React.FC<SentenceTokenSpanProps> = ({
   let tone = "text-slate-600";
 
   if (isSelected) {
-    tone = "rounded bg-slate-900 text-white font-semibold px-1 py-0.5 shadow-xs";
+    tone = "rounded-[2px] bg-slate-900 text-white font-semibold";
   } else if (isTarget) {
-    tone = "rounded bg-[rgba(6,182,212,0.22)] text-[#0F172A] font-semibold px-1 py-0.5";
+    tone = "rounded-[2px] bg-[rgba(6,182,212,0.28)] text-[#0F172A] font-semibold";
   } else if (token.canonical_id && status === "learning") {
     tone = "text-slate-900 underline decoration-amber-400 decoration-2 underline-offset-4";
   } else if (token.canonical_id && (!status || status === "ignored")) {
