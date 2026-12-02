@@ -1,12 +1,11 @@
-import React, { useState } from "react";
-import { submitFlashcardReview } from "@/api/flashcards.api";
-import { checkClozeAnswer, type MatchResult } from "@/lib/clozeMatcher";
-import { ClozeCardView } from "@/components/flashcards/ClozeCardView";
-import { ClozeHeaderBar } from "@/components/flashcards/ClozeHeaderBar";
-import { FlashcardEmptyDeck } from "@/components/flashcards/FlashcardEmptyDeck";
-import { FlashcardSummaryScreen } from "@/components/flashcards/FlashcardSummaryScreen";
+import React, { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
+import { markFlashcardWordKnown, submitFlashcardReview } from "@/api/flashcards.api";
+import { fetchOutputNodeSrs, gradeOutputNodeSrs, isOutputNodeDue, type OutputNodeSrsRecord } from "@/api/outputNodes.api";
+import { MonochromeWordReviewCard } from "@/components/flashcards/MonochromeWordReviewCard";
+import { OutputNodesReviewDeck } from "@/components/flashcards/OutputNodesReviewDeck";
 import { useFlashcardSession } from "@/hooks/useFlashcardSession";
-import type { CardDisplayMode, ReviewSessionMode } from "@/types/flashcard.types";
+import type { FsrsRating } from "@/lib/fsrs";
 
 interface FlashcardReviewPageProps {
   userId: string;
@@ -14,133 +13,122 @@ interface FlashcardReviewPageProps {
 }
 
 export const FlashcardReviewPage: React.FC<FlashcardReviewPageProps> = ({ userId, activeLanguage = "es" }) => {
-  const {
-    cards,
-    setCards,
-    loading,
-    currentIndex,
-    setCurrentIndex,
-    stats,
-    setStats,
-    remainingDue,
-    queueSummary,
-    loadCards,
-  } = useFlashcardSession(userId, activeLanguage);
+  const { cards, loading, currentIndex, setCurrentIndex, stats, setStats, loadCards } = useFlashcardSession(userId, activeLanguage);
+  const [deckTab, setDeckTab] = useState<"words" | "output">("words");
+  const [outputSrs, setOutputSrs] = useState<Record<number, OutputNodeSrsRecord>>({});
 
-  const [sessionMode, setSessionMode] = useState<ReviewSessionMode>("auto");
-  const [input, setInput] = useState("");
-  const [hintRevealed, setHintRevealed] = useState(false);
-  const [feedbackActive, setFeedbackActive] = useState(false);
-  const [matchResult, setMatchResult] = useState<MatchResult | null>(null);
-  const [isRevealedWithoutAttempt, setIsRevealed] = useState(false);
-  const [lenientAccents, setLenientAccents] = useState(true);
+  useEffect(() => { void fetchOutputNodeSrs(userId, activeLanguage).then(setOutputSrs); }, [userId, activeLanguage]);
 
+  const dueOutputCount = useMemo(() => Object.values(outputSrs).filter((r) => isOutputNodeDue(r)).length, [outputSrs]);
+  const remainingWords = Math.max(0, cards.length - currentIndex);
   const currentCard = cards[currentIndex];
-  const activeCardMode: CardDisplayMode =
-    sessionMode === "auto" ? (currentCard?.level === 1 ? "recognition" : "cloze") : sessionMode;
 
-  const handleGradeRecognition = async (isCorrect: boolean) => {
+  const handleRateWord = async (rating: FsrsRating) => {
     if (!currentCard) return;
-    const updated = await submitFlashcardReview(currentCard, isCorrect);
-    if (isCorrect) window.dispatchEvent(new CustomEvent("flashcard-reviewed"));
-    setCards((prev) => isCorrect
-      ? prev.map((c, i) => (i === currentIndex ? updated : c))
-      : [...prev.map((c, i) => (i === currentIndex ? updated : c)), updated]
-    );
-    setStats((s) => ({
-      ...s, completed: s.completed + 1,
-      correct: isCorrect ? s.correct + 1 : s.correct,
-      streak: isCorrect ? s.streak + 1 : 0,
-      graduated: updated.level >= 2 ? s.graduated + 1 : s.graduated,
-    }));
-    setCurrentIndex((prev) => prev + 1);
+    const isCorrect = rating >= 2;
+    await submitFlashcardReview(currentCard, rating);
+    window.dispatchEvent(new CustomEvent("flashcard-reviewed"));
+    setStats((p) => ({ ...p, completed: p.completed + 1, correct: p.correct + (isCorrect ? 1 : 0), streak: isCorrect ? p.streak + 1 : 0 }));
+    setCurrentIndex((i) => i + 1);
   };
 
-  const handleSubmit = async () => {
-    if (!currentCard || !input.trim() || feedbackActive) return;
-    const match = checkClozeAnswer(input, currentCard.target_surface, currentCard.target_lemma, lenientAccents);
-    setMatchResult(match);
-    setIsRevealed(false);
-    setFeedbackActive(true);
-
-    const updated = await submitFlashcardReview(currentCard, match.isMatch);
-    if (match.isMatch) window.dispatchEvent(new CustomEvent("flashcard-reviewed"));
-    setCards((prev) => prev.map((c, i) => (i === currentIndex ? updated : c)));
-    setStats((s) => ({
-      ...s, completed: s.completed + 1,
-      correct: match.isMatch ? s.correct + 1 : s.correct,
-      streak: match.isMatch ? s.streak + 1 : 0,
-      graduated: updated.level >= 6 ? s.graduated + 1 : s.graduated,
-    }));
+  const handleMarkKnown = async () => {
+    if (!currentCard) return;
+    await markFlashcardWordKnown(userId, currentCard.canonical_id);
+    window.dispatchEvent(new CustomEvent("flashcard-reviewed"));
+    setStats((p) => ({ ...p, completed: p.completed + 1, graduated: p.graduated + 1 }));
+    setCurrentIndex((i) => i + 1);
   };
 
-  const handleReveal = async () => {
-    if (!currentCard || feedbackActive) return;
-    setIsRevealed(true);
-    setMatchResult({ isMatch: false, isExact: false, isAccentLenient: false, isLemmaMatch: false });
-    setFeedbackActive(true);
-
-    const updated = await submitFlashcardReview(currentCard, false);
-    setCards((prev) => [...prev.map((c, i) => (i === currentIndex ? updated : c)), updated]);
-    setStats((s) => ({ ...s, completed: s.completed + 1, streak: 0 }));
+  const handleRateOutputNode = async (nodeId: number, nodeSlug: string, rating: FsrsRating) => {
+    const updated = await gradeOutputNodeSrs(userId, activeLanguage, nodeId, nodeSlug, outputSrs[nodeId], rating);
+    setOutputSrs((prev) => ({ ...prev, [nodeId]: updated }));
   };
-
-  const handleContinue = () => {
-    setInput("");
-    setHintRevealed(false);
-    setFeedbackActive(false);
-    setMatchResult(null);
-    setIsRevealed(false);
-    setCurrentIndex((prev) => prev + 1);
-  };
-
-  if (loading) {
-    return (
-      <div className="max-w-2xl mx-auto py-20 text-center font-mono text-sm text-[#666666] animate-pulse">
-        Loading due flashcards...
-      </div>
-    );
-  }
-  if (cards.length === 0) return <FlashcardEmptyDeck />;
-  if (currentIndex >= cards.length) {
-    return (
-      <FlashcardSummaryScreen
-        stats={stats}
-        remainingCount={remainingDue}
-        queueSummary={queueSummary}
-        onRestart={loadCards}
-      />
-    );
-  }
 
   return (
-    <div className="max-w-3xl mx-auto py-6 px-4">
-      <ClozeHeaderBar
-        currentIndex={currentIndex}
-        totalCards={cards.length}
-        streak={stats.streak}
-        sessionMode={sessionMode}
-        onChangeSessionMode={setSessionMode}
-        activeCardMode={activeCardMode}
-        lenientAccents={lenientAccents}
-        onToggleLenient={() => setLenientAccents((prev) => !prev)}
-        isNewCard={currentCard?.review_count === 0}
-      />
-      <ClozeCardView
-        card={currentCard}
-        cardMode={activeCardMode}
-        input={input}
-        onInputChange={setInput}
-        onSubmit={handleSubmit}
-        onReveal={handleReveal}
-        onHint={() => setHintRevealed(true)}
-        hintRevealed={hintRevealed}
-        feedbackActive={feedbackActive}
-        matchResult={matchResult}
-        isRevealedWithoutAttempt={isRevealedWithoutAttempt}
-        onContinue={handleContinue}
-        onGradeRecognition={handleGradeRecognition}
-      />
+    <div className="mx-auto max-w-3xl space-y-5">
+      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200/80 pb-4">
+        <div className="space-y-1">
+          <h1 className="font-serif text-2xl sm:text-3xl font-medium tracking-tight text-slate-900">
+            SRS Reviews
+          </h1>
+          <p className="text-xs text-slate-500">
+            Simple spaced repetition powered by FSRS — grade Again, Hard, Good, or Easy.
+          </p>
+        </div>
+
+        <div className="inline-flex rounded-full border border-slate-200 bg-slate-100/80 p-0.5 text-xs">
+          <button
+            type="button"
+            onClick={() => setDeckTab("words")}
+            className={`rounded-full px-3.5 py-1 font-medium transition cursor-pointer ${
+              deckTab === "words" ? "bg-slate-900 text-white" : "text-slate-600 hover:text-slate-900"
+            }`}
+          >
+            Words ({remainingWords})
+          </button>
+          <button
+            type="button"
+            onClick={() => setDeckTab("output")}
+            className={`rounded-full px-3.5 py-1 font-medium transition cursor-pointer ${
+              deckTab === "output" ? "bg-slate-900 text-white" : "text-slate-600 hover:text-slate-900"
+            }`}
+          >
+            Output Nodes ({dueOutputCount})
+          </button>
+        </div>
+      </header>
+
+      {deckTab === "output" ? (
+        <OutputNodesReviewDeck
+          language={activeLanguage}
+          srsMap={outputSrs}
+          onRateNode={handleRateOutputNode}
+        />
+      ) : loading ? (
+        <div className="rounded-2xl border border-slate-200/90 bg-white p-12 text-center text-xs text-slate-400">
+          Loading due reviews…
+        </div>
+      ) : !currentCard ? (
+        <div className="rounded-2xl border border-slate-200/90 bg-white p-10 text-center space-y-3 shadow-sm">
+          <h2 className="font-serif text-2xl text-slate-900">
+            {stats.completed > 0 ? "Session complete" : "All caught up"}
+          </h2>
+          <p className="text-xs text-slate-500">
+            {stats.completed > 0
+              ? `Reviewed ${stats.completed} cards (${Math.round((stats.correct / Math.max(stats.completed, 1)) * 100)}% recall).`
+              : "No learning words are due right now. Mark words as Learning while reading to queue them here."}
+          </p>
+          <div className="flex items-center justify-center gap-2 pt-2">
+            <button
+              type="button"
+              onClick={() => void loadCards()}
+              className="rounded-xl border border-slate-200 px-4 py-2 text-xs font-medium text-slate-700 hover:border-slate-900 cursor-pointer"
+            >
+              Check Again
+            </button>
+            <Link
+              to="/epub"
+              className="rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800"
+            >
+              Back to Reader
+            </Link>
+          </div>
+        </div>
+      ) : (
+        <div className="space-y-3">
+          <div className="flex items-center justify-between text-xs text-slate-400">
+            <span>Card {currentIndex + 1} of {cards.length}</span>
+            <span className="font-mono">{stats.completed} done</span>
+          </div>
+          <MonochromeWordReviewCard
+            card={currentCard}
+            language={activeLanguage}
+            onRate={handleRateWord}
+            onMarkKnown={handleMarkKnown}
+          />
+        </div>
+      )}
     </div>
   );
 };

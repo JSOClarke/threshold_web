@@ -1,10 +1,12 @@
 import React from "react";
 import { CoverageGate } from "@/components/ui/CoverageGate";
 import { formatLearningDelta } from "@/lib/formatters";
+import { MetricInfoTooltip } from "./MetricInfoTooltip";
 
 interface InspectorFlowPanelProps {
   index: string;
   title: string;
+  tooltip?: string;
   pct: number;
   learnPct: number;
   footnote: React.ReactNode;
@@ -16,6 +18,7 @@ interface InspectorFlowPanelProps {
 export const InspectorFlowPanel: React.FC<InspectorFlowPanelProps> = ({
   index,
   title,
+  tooltip,
   pct,
   learnPct,
   footnote,
@@ -24,8 +27,9 @@ export const InspectorFlowPanel: React.FC<InspectorFlowPanelProps> = ({
   barColorClass = "bg-slate-900",
 }) => (
   <div>
-    <div className="text-xs font-medium text-slate-500">
-      {index} · {title}
+    <div className="inline-flex items-center gap-1 text-xs font-medium text-slate-500">
+      <span>{index} · {title}</span>
+      {tooltip && <MetricInfoTooltip label={title} text={tooltip} />}
     </div>
 
     {isAuthenticated ? (

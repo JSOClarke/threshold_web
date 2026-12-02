@@ -35,13 +35,13 @@ export const CatalogueCardsGrid: React.FC<CatalogueCardsGridProps> = ({
 }) => {
   if (loading) {
     return (
-      <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 pt-5">
+      <div className="grid grid-cols-1 gap-6 pt-5">
         {[1, 2, 3, 4].map((n) => (
           <div
             key={n}
             className="rounded-2xl border border-slate-200/80 bg-white h-64 animate-pulse overflow-hidden flex"
           >
-            <div className="w-44 bg-slate-100 shrink-0" />
+            <div className="w-52 md:w-60 bg-slate-100 shrink-0" />
             <div className="flex-1 p-5 space-y-3">
               <div className="h-5 w-2/3 rounded bg-slate-100" />
               <div className="h-3 w-1/3 rounded bg-slate-100" />
@@ -73,7 +73,7 @@ export const CatalogueCardsGrid: React.FC<CatalogueCardsGridProps> = ({
   }
 
   return (
-    <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 pt-5">
+    <div className="grid grid-cols-1 gap-6 pt-5">
       {items.map((item) => (
         <CatalogueCard
           key={item.id}

@@ -2,6 +2,12 @@ import React, { useState } from "react";
 import { BookCoverPlate } from "@/components/layout/BookCoverPlate";
 import { PlatformLinkPills } from "@/components/ui/PlatformLinkPills";
 import { getCefrBadgeClass, getPlatformLinks } from "@/lib/catalogueDisplay";
+import {
+  getReadingFlowBarColor,
+  getVocabMasteryBarColor,
+  READING_FLOW_TOOLTIP,
+  VOCAB_MASTERY_TOOLTIP,
+} from "@/lib/coverageMetrics";
 import { formatProficiencyLevel } from "@/lib/proficiencyScale";
 import { formatCompactWords, formatPercent } from "@/lib/formatters";
 import type { MediaCatalogItem, MediaComprehensionStats } from "@/types/media.types";
@@ -81,8 +87,8 @@ export const InspectorSpecHeader: React.FC<InspectorSpecHeaderProps> = ({
         </div>
 
         <div className="col-span-12 md:col-span-5 grid grid-cols-2 gap-4 sm:gap-5 border-t pt-4 md:border-t-0 md:border-l border-slate-100 md:pt-0 md:pl-5 md:self-center">
-          <InspectorFlowPanel index="01" title="Reading Flow" pct={flowPct} learnPct={learnFlowPct} footnote={<>{formatCompactWords(m?.total_tokens || 0)} total</>} isAuthenticated={isAuthenticated} onSignIn={onRequireAuth} barColorClass="bg-emerald-500" />
-          <InspectorFlowPanel index="02" title="Vocab Mastery" pct={vocabPct} learnPct={learnVocabPct} footnote={<>{formulaShort} {fh} · {dialOrWpm}</>} isAuthenticated={isAuthenticated} onSignIn={onRequireAuth} barColorClass="bg-emerald-400" />
+          <InspectorFlowPanel index="01" title="Reading Flow" tooltip={READING_FLOW_TOOLTIP} pct={flowPct} learnPct={learnFlowPct} footnote={<>{formatCompactWords(m?.total_tokens || 0)} total</>} isAuthenticated={isAuthenticated} onSignIn={onRequireAuth} barColorClass={getReadingFlowBarColor(flowPct)} />
+          <InspectorFlowPanel index="02" title="Vocab Mastery" tooltip={VOCAB_MASTERY_TOOLTIP} pct={vocabPct} learnPct={learnVocabPct} footnote={<>{formulaShort} {fh} · {dialOrWpm}</>} isAuthenticated={isAuthenticated} onSignIn={onRequireAuth} barColorClass={getVocabMasteryBarColor(vocabPct)} />
         </div>
 
         {synopsis && (

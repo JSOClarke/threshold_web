@@ -46,7 +46,7 @@ export const BookCoverPlate: React.FC<BookCoverPlateProps> = ({
       : size === "hero"
       ? "w-28 h-40 rounded-xl ring-1 ring-slate-200/80 shadow-md p-2.5"
       : size === "showcase"
-      ? "h-56 w-full sm:h-auto sm:w-44 shrink-0 p-4"
+      ? "h-56 w-full sm:h-auto sm:w-52 md:w-60 shrink-0 p-4"
       : "w-20 h-28 rounded-xl ring-1 ring-slate-200/80 shadow-sm p-2";
 
   return (

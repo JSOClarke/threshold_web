@@ -1,0 +1,877 @@
+{
+  "schemaVersion": "1.0.0",
+  "languageCode": "fr-FR",
+  "name": "French (France)",
+  "nativeName": "Français",
+  "notes": "Idiomatic Metropolitan French realizations with tu/vous register shifts and English-interference framing traps.",
+  "registers": ["casual", "neutral", "polite"],
+  "implementations": [
+    {
+      "nodeId": 1,
+      "nodeSlug": "ONGOING_DURATION",
+      "defaultFrame": {
+        "pattern": "[ACTION] + depuis + [DURATION]",
+        "example": "J'attends depuis 40 minutes."
+      },
+      "registerVariants": {
+        "summary": "Natural speech often fronts the duration with 'ça fait'.",
+        "casual": "Ça fait 40 minutes que j'attends.",
+        "neutral": "J'attends depuis 40 minutes.",
+        "polite": "Cela fait quarante minutes que je vous attends.",
+        "alternatives": ["Il y a [DURATION] que + present (formal/literary)"]
+      },
+      "framingTraps": [
+        "Using passé composé ('j'ai attendu depuis 40 minutes') — that implies the action already stopped.",
+        "Using 'pour' instead of 'depuis' ('j'attends pour 40 minutes')."
+      ],
+      "slotConstraints": [
+        "[ACTION] stays in the present tense (présent) when still ongoing.",
+        "With 'ça fait [DURATION] que', [ACTION] still takes the present tense."
+      ]
+    },
+    {
+      "nodeId": 2,
+      "nodeSlug": "RECENT_COMPLETION",
+      "defaultFrame": {
+        "pattern": "venir de + [ACTION]",
+        "example": "Je viens juste de manger."
+      },
+      "registerVariants": {
+        "summary": "Add 'juste' or 'tout juste' to emphasize seconds/minutes ago.",
+        "casual": "Je viens de finir de manger là.",
+        "neutral": "Je viens de manger.",
+        "polite": "Merci, je viens tout juste de déjeuner."
+      },
+      "framingTraps": [
+        "Using 'juste' + passé composé ('j'ai juste mangé') — 'juste' alone means 'only', not 'just now'.",
+        "Forgetting 'de' between 'venir' and the infinitive."
+      ],
+      "slotConstraints": [
+        "[ACTION] takes the infinitive directly after 'de' (eliding to d' before a vowel).",
+        "Conjugate 'venir' in the present for 'just did', or imparfait ('je venais de') for 'had just done'."
+      ]
+    },
+    {
+      "nodeId": 3,
+      "nodeSlug": "IMMINENT_ACTION",
+      "defaultFrame": {
+        "pattern": "être sur le point de + [ACTION]",
+        "example": "J'allais justement partir."
+      },
+      "registerVariants": {
+        "summary": "Everyday speech prefers 'j'allais + infinitive' or 'je suis en train de + infinitive'.",
+        "casual": "Je pars là, j'ai déjà mon manteau.",
+        "neutral": "J'étais sur le point de partir.",
+        "polite": "J'allais justement sortir, puis-je vous rappeler ?"
+      },
+      "framingTraps": [
+        "Translating 'about to' literally with 'à propos de' (which means 'regarding').",
+        "Using 'être sur le point de' in every casual chat when 'j'allais partir' sounds far more natural."
+      ],
+      "slotConstraints": [
+        "[ACTION] takes the infinitive after 'de' (or directly after 'aller')."
+      ]
+    },
+    {
+      "nodeId": 4,
+      "nodeSlug": "INTERRUPTED_PLAN",
+      "defaultFrame": {
+        "pattern": "aller (imparfait) + [INTENDED_ACTION], mais...",
+        "example": "J'allais appeler ma sœur, mais je me suis endormi sur le canapé."
+      },
+      "registerVariants": {
+        "summary": "Use 'devais' for scheduled plans or 'comptais' for personal intentions.",
+        "casual": "Je voulais appeler ma sœur, mais je me suis endormi.",
+        "neutral": "J'allais appeler ma sœur, mais je me suis endormi sur le canapé.",
+        "polite": "Je comptais vous appeler hier soir, mais un imprévu m'en a empêché."
+      },
+      "framingTraps": [
+        "Using passé composé ('je suis allé appeler') — that means you actually went and called.",
+        "Overusing conditional ('j'aurais appelé') when expressing a simple interrupted intention."
+      ],
+      "slotConstraints": [
+        "[INTENDED_ACTION] takes the infinitive immediately after 'allais / devais / comptais'."
+      ]
+    },
+    {
+      "nodeId": 5,
+      "nodeSlug": "PAST_HABIT",
+      "defaultFrame": {
+        "pattern": "[TIMEFRAME], + [ACTION] (imparfait)",
+        "example": "Au lycée, je jouais ici tous les week-ends."
+      },
+      "registerVariants": {
+        "summary": "French encodes 'used to' purely in the imparfait — no extra auxiliary needed.",
+        "casual": "Avant, je venais jouer ici tous les week-ends.",
+        "neutral": "Au lycée, j'y jouais tous les week-ends.",
+        "polite": "À l'époque du lycée, j'avais l'habitude d'y jouer chaque week-end."
+      },
+      "framingTraps": [
+        "Using 'utiliser' to translate 'used to' (classic L1 error).",
+        "Using passé composé ('j'ai joué tous les week-ends') instead of imparfait for open-ended habits."
+      ],
+      "slotConstraints": [
+        "[ACTION] must be conjugated in the imparfait.",
+        "[TIMEFRAME] can front the sentence or follow the verb."
+      ]
+    },
+    {
+      "nodeId": 6,
+      "nodeSlug": "PAST_EXPERIENCE",
+      "defaultFrame": {
+        "pattern": "avoir déjà + [ACTION]",
+        "example": "Vous avez déjà essayé le snowboard ?"
+      },
+      "registerVariants": {
+        "summary": "In questions, 'déjà' carries the exact meaning of English 'ever'.",
+        "casual": "T'as déjà fait du snowboard ?",
+        "neutral": "Tu as déjà essayé le snowboard ?",
+        "polite": "Avez-vous déjà eu l'occasion de faire du snowboard ?"
+      },
+      "framingTraps": [
+        "Translating 'ever' as 'jamais' in a neutral question ('as-tu jamais essayé' sounds archaic or overly dramatic).",
+        "Placing 'déjà' at the end of the sentence instead of between 'avoir' and the past participle."
+      ],
+      "slotConstraints": [
+        "[ACTION] takes the past participle (participe passé) after 'avoir/être déjà'."
+      ]
+    },
+    {
+      "nodeId": 7,
+      "nodeSlug": "CHANGE_OF_STATE",
+      "defaultFrame": {
+        "pattern": "[SUBJECT] + devenir / se rafraîchir + [NEW_STATE]",
+        "example": "L'air est devenu glacial d'un coup."
+      },
+      "registerVariants": {
+        "summary": "For weather, French strongly prefers impersonal 'il' or reflexive verbs over 'devenir'.",
+        "casual": "Il fait super froid d'un coup !",
+        "neutral": "L'air s'est rafraîchi d'un coup, il fait glacial.",
+        "polite": "La température a brutalement chuté ce soir."
+      },
+      "framingTraps": [
+        "Using 'obtenir' or 'prendre' to translate 'got cold'.",
+        "Forgetting that 'devenir' takes 'être' as its auxiliary in passé composé ('est devenu')."
+      ],
+      "slotConstraints": [
+        "[NEW_STATE] adjective agrees in gender and number with [SUBJECT].",
+        "Reflexive change verbs ('se refroidir', 's'énerver') also take 'être'."
+      ]
+    },
+    {
+      "nodeId": 8,
+      "nodeSlug": "TEMPORAL_SEQUENCE",
+      "defaultFrame": {
+        "pattern": "[EVENT_B] + après avoir + [EVENT_A]",
+        "example": "Je prends ma douche après avoir répondu à ce mail."
+      },
+      "registerVariants": {
+        "summary": "Spoken French often chains clauses with 'une fois que' or 'dès que'.",
+        "casual": "Je finis ce mail et je file sous la douche.",
+        "neutral": "Je vais prendre ma douche dès que j'aurai fini ce mail.",
+        "polite": "Je m'en occuperai dès que j'aurai terminé ce courriel."
+      },
+      "framingTraps": [
+        "Using a plain infinitive after 'après' ('après finir') — French requires the past infinitive ('après avoir fini').",
+        "Using 'avant de' with a conjugated verb instead of 'avant que + subjunctive' when subjects differ."
+      ],
+      "slotConstraints": [
+        "Same subject after 'après': use past infinitive ('après avoir/être + past participle').",
+        "Same subject after 'avant de': use present infinitive ('avant de partir')."
+      ]
+    },
+    {
+      "nodeId": 9,
+      "nodeSlug": "DIRECT_CAUSE",
+      "defaultFrame": {
+        "pattern": "[EFFECT] + parce que + [REASON]",
+        "example": "Je suis en retard parce que le métro est tombé en panne."
+      },
+      "registerVariants": {
+        "summary": "Put the reason first with 'comme'; use 'puisque' when the listener already knows the reason.",
+        "casual": "Désolé, le métro a eu un problème.",
+        "neutral": "Je suis en retard parce que le métro est tombé en panne.",
+        "polite": "Veuillez m'excuser pour ce retard, le métro a subi une panne.",
+        "alternatives": ["Comme [REASON], [EFFECT]", "[EFFECT] à cause de + [NOUN]"]
+      },
+      "framingTraps": [
+        "Starting a sentence with 'parce que' as a standalone explanation instead of 'comme'.",
+        "Using 'parce que' before a noun phrase instead of 'à cause de' (negative) or 'grâce à' (positive)."
+      ],
+      "slotConstraints": [
+        "[REASON] is a full conjugated clause after 'parce que / comme / puisque'.",
+        "Use 'à cause de + noun' when [REASON] is just a noun ('à cause d'une panne')."
+      ]
+    },
+    {
+      "nodeId": 10,
+      "nodeSlug": "PURPOSE_GOAL",
+      "defaultFrame": {
+        "pattern": "[ACTION] + pour + [GOAL]",
+        "example": "Je me lève à 6 heures pour éviter les bouchons."
+      },
+      "registerVariants": {
+        "summary": "Same subject uses 'pour + infinitive'; different subjects require 'pour que + subjunctive'.",
+        "casual": "Je me lève à 6 h histoire d'éviter les bouchons.",
+        "neutral": "Je me lève à 6 heures pour éviter les bouchons.",
+        "polite": "Je pars tôt afin d'éviter les embouteillages du matin."
+      },
+      "framingTraps": [
+        "Using 'pour que' when the subject is the same ('je me lève pour que j'évite' is ungrammatical).",
+        "Using indicative instead of subjunctive after 'pour que' / 'afin que'."
+      ],
+      "slotConstraints": [
+        "Same subject: 'pour / afin de / histoire de' + infinitive [GOAL].",
+        "Different subject: 'pour que' + subjunctive [GOAL]."
+      ]
+    },
+    {
+      "nodeId": 11,
+      "nodeSlug": "CONTRAST_CONCESSION",
+      "defaultFrame": {
+        "pattern": "même si + [OBSTACLE], + [OUTCOME]",
+        "example": "Même s'il pleuvait des cordes, je suis quand même allé courir."
+      },
+      "registerVariants": {
+        "summary": "'Même si' takes the indicative and is the conversational default; 'bien que' takes the subjunctive.",
+        "casual": "Il pleuvait à verse mais je suis allé courir quand même.",
+        "neutral": "Même s'il pleuvait tout l'après-midi, je suis allé courir.",
+        "polite": "Bien qu'il ait plu toute l'après-midi, je suis tout de même allé courir."
+      },
+      "framingTraps": [
+        "Using subjunctive after 'même si' ('même si' ALWAYS takes the indicative).",
+        "Using 'malgré' directly before a verb clause instead of a noun ('malgré la pluie' is right; 'malgré il pleut' is wrong)."
+      ],
+      "slotConstraints": [
+        "'même si' elides to 'même s'' only before 'il / ils'.",
+        "Add 'quand même' in [OUTCOME] for natural conversational punch."
+      ]
+    },
+    {
+      "nodeId": 12,
+      "nodeSlug": "ACCIDENTAL_OUTCOME",
+      "defaultFrame": {
+        "pattern": "[AGENT] + finir par / avoir oublié + [EVENT]",
+        "example": "J'ai oublié mes clés, elles ne sont pas dans ma poche."
+      },
+      "registerVariants": {
+        "summary": "French uses 'j'ai laissé / oublié' or 'sans faire exprès' rather than a dedicated accidental clitic.",
+        "casual": "Mince, j'ai laissé mes clés chez moi sans faire exprès.",
+        "neutral": "Je viens de réaliser que j'ai oublié mes clés.",
+        "polite": "Je suis désolé, j'ai malheureusement égaré mes clés."
+      },
+      "framingTraps": [
+        "Trying to force Spanish-style 'se me olvidaron' literally ('il s'est oublié à moi' does not exist).",
+        "Using 'manquer' instead of 'oublier' or 'laisser' for leaving an object behind."
+      ],
+      "slotConstraints": [
+        "Add 'sans faire exprès' or 'par accident' to mark unintentional [EVENT].",
+        "Use 'laisser' when specifying the location ('j'ai laissé mes clés sur la table')."
+      ]
+    },
+    {
+      "nodeId": 13,
+      "nodeSlug": "RESULT_CONSEQUENCE",
+      "defaultFrame": {
+        "pattern": "[PREMISE], du coup + [RESULT]",
+        "example": "Le dernier train est déjà parti, du coup je vais devoir prendre un taxi."
+      },
+      "registerVariants": {
+        "summary": "'Du coup' dominates everyday spoken French; 'donc' is neutral and 'par conséquent' is formal.",
+        "casual": "Le dernier train est passé, du coup je rentre en taxi.",
+        "neutral": "Le dernier train est déjà parti, donc je dois prendre un taxi.",
+        "polite": "Le dernier train étant déjà parti, je vais devoir prendre un taxi."
+      },
+      "framingTraps": [
+        "Translating 'so' as 'si' (which means 'if' or 'so' before adjectives, not 'therefore').",
+        "Using 'du coup' in formal essays or business emails where 'donc' or 'par conséquent' fits better."
+      ],
+      "slotConstraints": [
+        "[PREMISE] and [RESULT] are both full independent clauses."
+      ]
+    },
+    {
+      "nodeId": 14,
+      "nodeSlug": "COMPARISON_DEGREE",
+      "defaultFrame": {
+        "pattern": "[ITEM_A] + être plus + [QUALITY] + que + [ITEM_B]",
+        "example": "Le deuxième appartement est plus calme que le premier."
+      },
+      "registerVariants": {
+        "summary": "Use 'beaucoup plus' or 'bien plus' to intensify; 'moins... que' for less.",
+        "casual": "Le deuxième est carrément plus calme que le premier.",
+        "neutral": "Le deuxième appartement est plus calme que le premier.",
+        "polite": "Le second appartement s'avère nettement plus calme que le premier."
+      },
+      "framingTraps": [
+        "Using 'plus bon' instead of 'meilleur' (and 'plus bien' instead of 'mieux').",
+        "Adding 'de' instead of 'que' before [ITEM_B] (save 'de' for numbers: 'plus de 10 minutes')."
+      ],
+      "slotConstraints": [
+        "[QUALITY] adjective agrees in gender and number with [ITEM_A].",
+        "Superlative: add the definite article before 'plus' ('le plus calme')."
+      ]
+    },
+    {
+      "nodeId": 15,
+      "nodeSlug": "DEPENDENCE_FACTOR",
+      "defaultFrame": {
+        "pattern": "[OUTCOME] + ça dépend de + [VARIABLE]",
+        "example": "Pour samedi à la plage, ça dépend de la météo."
+      },
+      "registerVariants": {
+        "summary": "'Ça dépend' works standalone or followed by 'de + noun' or 'si + clause'.",
+        "casual": "Ça dépend du temps qu'il fait samedi.",
+        "neutral": "Pour la plage samedi, ça dépend de la météo.",
+        "polite": "Cela dépendra principalement des conditions météorologiques."
+      },
+      "framingTraps": [
+        "Using 'sur' to translate 'depends on' ('dépendre sur' is wrong — always 'dépendre de').",
+        "Forgetting to contract 'de + le' into 'du' ('ça dépend du temps')."
+      ],
+      "slotConstraints": [
+        "Before a noun [VARIABLE]: 'ça dépend de' (+ article).",
+        "Before a clause: 'ça dépend si...' ('ça dépend s'il fait beau')."
+      ]
+    },
+    {
+      "nodeId": 16,
+      "nodeSlug": "SOFTENED_OPINION",
+      "defaultFrame": {
+        "pattern": "je trouve que + [PROPOSITION]",
+        "example": "Je trouve que c'est un peu cher pour ce que c'est."
+      },
+      "registerVariants": {
+        "summary": "'Je trouve que' is the idiomatic way to give a personal impression; 'j'ai l'impression que' softens further.",
+        "casual": "Franchement, je trouve ça un peu cher.",
+        "neutral": "Je trouve que c'est un peu cher.",
+        "polite": "J'ai le sentiment que les prix sont un peu élevés."
+      },
+      "framingTraps": [
+        "Overusing 'je pense que' for sensory/taste reactions where French natives say 'je trouve que'.",
+        "Using 'je sens que' to translate 'I feel like' (in French 'je sens que' means 'I sense/foresee')."
+      ],
+      "slotConstraints": [
+        "Affirmative 'je trouve que' takes the indicative.",
+        "Negative 'je ne trouve pas que' typically triggers the subjunctive."
+      ]
+    },
+    {
+      "nodeId": 17,
+      "nodeSlug": "PARTIAL_AGREEMENT",
+      "defaultFrame": {
+        "pattern": "c'est vrai que + [THEIR_POINT], mais + [COUNTER]",
+        "example": "C'est vrai que le design est élégant, mais c'est difficile à lire sur mobile."
+      },
+      "registerVariants": {
+        "summary": "'Je vois ce que tu veux dire, mais...' validates the speaker warmly before pivoting.",
+        "casual": "Ouais c'est clair que c'est joli, mais sur téléphone c'est galère à lire.",
+        "neutral": "Je comprends ton point de vue, mais c'est difficile à lire sur mobile.",
+        "polite": "Vous avez tout à fait raison sur l'esthétique ; toutefois, la lisibilité sur mobile pose problème."
+      },
+      "framingTraps": [
+        "Saying 'tu as raison, mais...' too abruptly — adding 'd'un côté' or 'c'est vrai que' softens the pivot.",
+        "Forgetting 'que' after 'c'est vrai'."
+      ],
+      "slotConstraints": [
+        "Both [THEIR_POINT] and [COUNTER] are full indicative clauses."
+      ]
+    },
+    {
+      "nodeId": 18,
+      "nodeSlug": "UNCERTAINTY_GUESS",
+      "defaultFrame": {
+        "pattern": "il se peut que / on dirait que + [EVENT]",
+        "example": "On dirait qu'il va pleuvoir avant qu'on rentre."
+      },
+      "registerVariants": {
+        "summary": "Spoken French favors 'peut-être que' + indicative or 'risquer de' + infinitive.",
+        "casual": "Ça risque de pleuvoir avant qu'on arrive.",
+        "neutral": "Il va peut-être pleuvoir avant qu'on rentre.",
+        "polite": "Il se pourrait qu'il pleuve avant notre retour."
+      },
+      "framingTraps": [
+        "Forgetting 'que' after 'peut-être' at the start of a clause ('peut-être qu'il va pleuvoir').",
+        "Using 'pouvoir' literally for weather ('il peut pleuvoir' means 'it is capable of raining' rather than 'it might')."
+      ],
+      "slotConstraints": [
+        "'peut-être que' and 'on dirait que' take the indicative.",
+        "'il se peut que' / 'il se pourrait que' take the subjunctive."
+      ]
+    },
+    {
+      "nodeId": 19,
+      "nodeSlug": "REALIZATION",
+      "defaultFrame": {
+        "pattern": "se rendre compte que + [FACT]",
+        "example": "Je viens de me rendre compte que mon passeport est resté sur la table."
+      },
+      "registerVariants": {
+        "summary": "'Se rendre compte que' is far more idiomatic than 'réaliser que' in Metropolitan French.",
+        "casual": "Oh non, je réalise que j'ai laissé mon passeport sur la table !",
+        "neutral": "Je viens de me rendre compte que mon passeport est toujours sur la table.",
+        "polite": "Je viens de m'apercevoir que j'ai oublié mon passeport à la maison."
+      },
+      "framingTraps": [
+        "Forgetting the reflexive pronoun ('me / te / se') in 'se rendre compte'.",
+        "Confusing 'se rendre compte de + noun' with 'se rendre compte que + clause'."
+      ],
+      "slotConstraints": [
+        "Before a clause [FACT]: 'se rendre compte que' + indicative.",
+        "Before a noun: 'se rendre compte de' + noun ('je m'en suis rendu compte')."
+      ]
+    },
+    {
+      "nodeId": 20,
+      "nodeSlug": "REPORTED_INFO",
+      "defaultFrame": {
+        "pattern": "d'après + [SOURCE], + [CLAIM]",
+        "example": "D'après mon voisin, la boulangerie ferme le mois prochain."
+      },
+      "registerVariants": {
+        "summary": "Use 'apparemment' when the source is vague; journalistic French uses the conditional for unverified claims.",
+        "casual": "Mon voisin m'a dit que la boulangerie allait fermer le mois prochain.",
+        "neutral": "Apparemment, d'après mon voisin, la boulangerie ferme le mois prochain.",
+        "polite": "Selon un voisin, la boulangerie fermerait le mois prochain."
+      },
+      "framingTraps": [
+        "Using 'selon moi' (which sounds awkward/bookish — use 'à mon avis' for your own opinion).",
+        "Forgetting 'que' in indirect speech ('il a dit que...')."
+      ],
+      "slotConstraints": [
+        "[SOURCE] follows 'd'après' or 'selon' directly with no 'de'.",
+        "Optional conditional in [CLAIM] signals hearsay ('fermerait')."
+      ]
+    },
+    {
+      "nodeId": 21,
+      "nodeSlug": "EMPHASIS_INTENSITY",
+      "defaultFrame": {
+        "pattern": "ne + [TARGET] + [DEGREE] (à peine / carrément)",
+        "example": "J'ai à peine dormi cette nuit."
+      },
+      "registerVariants": {
+        "summary": "'À peine' means 'barely'; 'carrément / complètement / vraiment' dial up intensity.",
+        "casual": "J'ai pratiquement pas dormi cette nuit.",
+        "neutral": "J'ai à peine dormi cette nuit.",
+        "polite": "Je n'ai guère dormi cette nuit."
+      },
+      "framingTraps": [
+        "Adding 'pas' with 'à peine' ('je n'ai pas à peine dormi' is a double negative — drop 'pas').",
+        "Placing 'à peine' at the end of the sentence instead of between auxiliary and past participle."
+      ],
+      "slotConstraints": [
+        "In compound tenses, [DEGREE] adverbs like 'à peine' sit between 'avoir/être' and the past participle."
+      ]
+    },
+    {
+      "nodeId": 22,
+      "nodeSlug": "PREFERENCE_RANKING",
+      "defaultFrame": {
+        "pattern": "préférer + [OPTION_A] + plutôt que de + [OPTION_B]",
+        "example": "Je préfère rester cuisiner plutôt que de sortir ce soir."
+      },
+      "registerVariants": {
+        "summary": "'J'aimerais mieux' or 'je préférerais' softens the preference with the conditional.",
+        "casual": "Perso, je préfère cuisiner à la maison plutôt que de sortir.",
+        "neutral": "Je préfère rester cuisiner plutôt que de sortir ce soir.",
+        "polite": "Je préférerais dîner à la maison plutôt que de sortir ce soir."
+      },
+      "framingTraps": [
+        "Using 'plus que' after 'préférer' ('je préfère cuisiner plus que sortir' — 'préférer' already means 'like more').",
+        "Using 'que' alone before an infinitive instead of 'plutôt que de' (for nouns, use 'à': 'je préfère le thé au café')."
+      ],
+      "slotConstraints": [
+        "Comparing two verbs: 'préférer [INF_A] plutôt que de [INF_B]'.",
+        "Comparing two nouns: 'préférer [NOUN_A] à [NOUN_B]'."
+      ]
+    },
+    {
+      "nodeId": 23,
+      "nodeSlug": "POLITE_REQUEST",
+      "defaultFrame": {
+        "pattern": "est-ce que tu pourrais / vous pourriez + [ACTION] ?",
+        "example": "Est-ce que vous pourriez ouvrir un peu la fenêtre, s'il vous plaît ?"
+      },
+      "registerVariants": {
+        "summary": "Conditional 'pourrais / pourriez' is the gold standard for low-friction requests.",
+        "casual": "Tu peux ouvrir un peu la fenêtre, s'il te plaît ?",
+        "neutral": "Tu pourrais ouvrir la fenêtre, s'il te plaît ?",
+        "polite": "Auriez-vous l'amabilité d'ouvrir légèrement la fenêtre ?"
+      },
+      "framingTraps": [
+        "Using bare imperatives ('Ouvrez la fenêtre !') with strangers — sounds bossy even with 's'il vous plaît'.",
+        "Translating 'would you mind' literally with 'est-ce que ça vous dérangerait' when a simple 'vous pourriez' is warmer."
+      ],
+      "slotConstraints": [
+        "[ACTION] takes the infinitive directly after 'pourrais / pourriez'."
+      ]
+    },
+    {
+      "nodeId": 24,
+      "nodeSlug": "PERMISSION_CHECK",
+      "defaultFrame": {
+        "pattern": "est-ce que je peux + [ACTION] ?",
+        "example": "Excusez-moi, est-ce que je peux prendre cette chaise ?"
+      },
+      "registerVariants": {
+        "summary": "Add 'ça vous dérange si...' when checking whether you're intruding on a stranger.",
+        "casual": "Ça te dérange si je prends cette chaise ?",
+        "neutral": "Excusez-moi, elle est libre cette chaise ? Je peux la prendre ?",
+        "polite": "Cela vous dérangerait-il si je prenais cette chaise ?"
+      },
+      "framingTraps": [
+        "Forgetting to open with 'Excusez-moi' or 'Bonjour' when approaching a stranger in France.",
+        "Using 'si + future/conditional' after 'ça vous dérange' ('si je prendrais' is ungrammatical — use present or imparfait)."
+      ],
+      "slotConstraints": [
+        "After 'est-ce que je peux': infinitive [ACTION].",
+        "After 'ça vous dérange si': present tense (or imparfait after 'dérangerait')."
+      ]
+    },
+    {
+      "nodeId": 25,
+      "nodeSlug": "SOFT_REFUSAL",
+      "defaultFrame": {
+        "pattern": "j'aimerais bien + [INVITATION], mais + [EXCUSE]",
+        "example": "J'aimerais bien venir boire un verre, mais je suis crevé ce soir."
+      },
+      "registerVariants": {
+        "summary": "Pair conditional 'j'aurais adoré / j'aimerais bien' with a raincheck ('une prochaine fois').",
+        "casual": "Ça m'aurait trop dit, mais là je suis KO. On se fait ça bientôt ?",
+        "neutral": "J'aimerais bien, mais je suis vraiment fatigué ce soir. Une prochaine fois !",
+        "polite": "C'est très gentil de proposer, mais je ne pourrai malheureusement pas ce soir."
+      },
+      "framingTraps": [
+        "Saying 'je ne veux pas' (too blunt) instead of 'je ne peux pas' or 'je suis crevé'.",
+        "Using 'j'aime' (present) instead of conditional 'j'aimerais bien'."
+      ],
+      "slotConstraints": [
+        "[INVITATION] can be an infinitive or omitted entirely ('j'aimerais bien, mais...').",
+        "[EXCUSE] is a full indicative clause."
+      ]
+    },
+    {
+      "nodeId": 26,
+      "nodeSlug": "SUGGESTION_PIVOT",
+      "defaultFrame": {
+        "pattern": "et si on + [PROPOSAL] (imparfait) ?",
+        "example": "Et si on prenait plutôt des tacos juste à côté ?"
+      },
+      "registerVariants": {
+        "summary": "'On pourrait...' and 'Ça te dit de...' are equally ubiquitous everyday pivots.",
+        "casual": "Sinon on se prend des tacos juste à côté ?",
+        "neutral": "Et si on prenait des tacos à côté plutôt ?",
+        "polite": "Que diriez-vous d'aller plutôt manger des tacos juste à côté ?"
+      },
+      "framingTraps": [
+        "Using present tense instead of imparfait after 'et si on' (imparfait makes it sound like a gentle suggestion).",
+        "Using 'nous' in casual speech where natives overwhelmingly say 'on'."
+      ],
+      "slotConstraints": [
+        "After 'et si on': conjugate [PROPOSAL] in the 3rd-person singular imparfait.",
+        "After 'ça te dit de': use the infinitive."
+      ]
+    },
+    {
+      "nodeId": 27,
+      "nodeSlug": "OBLIGATION_NEED",
+      "defaultFrame": {
+        "pattern": "[AGENT] + devoir / il faut que + [TASK]",
+        "example": "Il faut que je parte tôt pour ne pas rater mon avion."
+      },
+      "registerVariants": {
+        "summary": "Spoken French loves 'il faut que + subjunctive' (often shortened to 'faut que') over 'devoir'.",
+        "casual": "Bon, faut que je file sinon je vais rater mon avion.",
+        "neutral": "Je dois partir tôt pour prendre mon avion.",
+        "polite": "Je vais malheureusement devoir vous quitter tôt pour prendre mon vol."
+      },
+      "framingTraps": [
+        "Using 'avoir à' literally for 'have to' (sounds stiff; use 'devoir' or 'il faut').",
+        "Using indicative instead of subjunctive after 'il faut que' ('il faut que je pars' is wrong — use 'parte')."
+      ],
+      "slotConstraints": [
+        "'devoir' + infinitive [TASK].",
+        "'il faut que' + [AGENT] + subjunctive [TASK]."
+      ]
+    },
+    {
+      "nodeId": 28,
+      "nodeSlug": "ADVICE_WARNING",
+      "defaultFrame": {
+        "pattern": "[RECIPIENT] + devrait / ferait mieux de + [ACTION]",
+        "example": "Tu devrais aller voir un médecin bientôt."
+      },
+      "registerVariants": {
+        "summary": "'Devrais' is friendly advice; 'ferais mieux de' adds urgency ('you'd better').",
+        "casual": "Tu ferais mieux d'aller voir un médecin vite fait.",
+        "neutral": "Tu devrais aller voir un médecin bientôt.",
+        "polite": "Je vous conseillerais de consulter un médecin rapidement."
+      },
+      "framingTraps": [
+        "Using present 'tu dois' when giving friendly advice — conditional 'tu devrais' keeps it supportive.",
+        "Forgetting 'de' after 'ferais mieux' ('tu ferais mieux d'y aller')."
+      ],
+      "slotConstraints": [
+        "[ACTION] takes the infinitive after 'devrais' or 'ferais mieux de'."
+      ]
+    },
+    {
+      "nodeId": 29,
+      "nodeSlug": "APOLOGY_REPAIR",
+      "defaultFrame": {
+        "pattern": "désolé de + [OFFENSE]",
+        "example": "Désolé de ne pas t'avoir répondu plus tôt !"
+      },
+      "registerVariants": {
+        "summary": "Match 'désolé' to gender in writing (désolé/désolée); use 'pardon' for quick bumps.",
+        "casual": "Pardon, j'ai complètement zappé de te répondre !",
+        "neutral": "Désolé de ne pas t'avoir répondu pendant trois jours.",
+        "polite": "Je vous prie de bien vouloir m'excuser pour cette réponse tardive."
+      },
+      "framingTraps": [
+        "Saying 'je m'excuse' in formal contexts (strictly speaking, ask the other person to excuse you: 'excusez-moi').",
+        "Using 'pour' instead of 'de' before an infinitive ('désolé pour oublier' → 'désolé d'avoir oublié')."
+      ],
+      "slotConstraints": [
+        "Before a past action [OFFENSE]: 'désolé de + past infinitive' ('de ne pas avoir répondu').",
+        "Before a noun: 'désolé pour + noun' ('désolé pour le retard')."
+      ]
+    },
+    {
+      "nodeId": 30,
+      "nodeSlug": "OPEN_CONDITION",
+      "defaultFrame": {
+        "pattern": "si + [CONDITION] (présent), + [RESULT] (futur / présent)",
+        "example": "Si je finis le travail tôt, je te retrouve au parc."
+      },
+      "registerVariants": {
+        "summary": "Present + present or present + futur proche ('je vais te retrouver') are natural in speech.",
+        "casual": "Si je finis tôt, je te rejoins au parc.",
+        "neutral": "Si je finis le travail tôt, je te retrouverai au parc.",
+        "polite": "Si je termine plus tôt que prévu, je vous rejoindrai au parc."
+      },
+      "framingTraps": [
+        "Putting the future tense right after 'si' ('si je finirai' is NEVER grammatical in French).",
+        "Eliding 'si' before 'elle' ('s'elle' is wrong — 'si' only elides to 's'' before 'il / ils')."
+      ],
+      "slotConstraints": [
+        "[CONDITION] after 'si' must be in the present tense.",
+        "[RESULT] takes present, futur proche, or futur simple."
+      ]
+    },
+    {
+      "nodeId": 31,
+      "nodeSlug": "COUNTERFACTUAL",
+      "defaultFrame": {
+        "pattern": "si + [UNREAL_COND] (imparfait), + [OUTCOME] (conditionnel)",
+        "example": "Si j'avais plus de temps libre, j'apprendrais à faire du surf."
+      },
+      "registerVariants": {
+        "summary": "This classic 'si + imparfait → conditionnel présent' pair works identically across all registers.",
+        "casual": "Si j'avais plus de temps, je me mettrais au surf.",
+        "neutral": "Si j'avais plus de temps libre, j'apprendrais à faire du surf.",
+        "polite": "Si je disposais de davantage de temps libre, j'apprendrais volontiers le surf."
+      },
+      "framingTraps": [
+        "Putting the conditional inside the 'si' clause ('si j'aurais' — the #1 French learner/childhood error: 'les si n'aiment pas les -rais').",
+        "Using subjunctive after 'si' (unlike Spanish 'si tuviera', French uses plain imparfait)."
+      ],
+      "slotConstraints": [
+        "[UNREAL_COND] takes the imparfait.",
+        "[OUTCOME] takes the conditionnel présent."
+      ]
+    },
+    {
+      "nodeId": 32,
+      "nodeSlug": "PAST_REGRET",
+      "defaultFrame": {
+        "pattern": "j'aurais dû + [PAST_ACTION]",
+        "example": "J'aurais dû prendre un parapluie."
+      },
+      "registerVariants": {
+        "summary": "Pair with 'si j'avais su' ('if I'd known') for extra hindsight emphasis.",
+        "casual": "J'aurais trop dû prendre un parapluie !",
+        "neutral": "J'aurais dû prendre un parapluie.",
+        "polite": "Si j'avais su, j'aurais emporté un parapluie."
+      },
+      "framingTraps": [
+        "Using 'je devrais avoir pris' instead of 'j'aurais dû prendre' (the past conditional goes on 'devoir', not the main verb).",
+        "Forgetting the circumflex on 'dû' (masculine singular past participle of 'devoir')."
+      ],
+      "slotConstraints": [
+        "[PAST_ACTION] stays in the plain infinitive after 'aurais dû'."
+      ]
+    },
+    {
+      "nodeId": 33,
+      "nodeSlug": "BOUNDARY_CONDITION",
+      "defaultFrame": {
+        "pattern": "[OUTCOME] + à condition que + [CONDITION]",
+        "example": "Je te prête ma voiture à condition que tu fasses le plein."
+      },
+      "registerVariants": {
+        "summary": "Use 'tant que' (+ indicative) for 'as long as', and 'à moins que' (+ subjunctive) for 'unless'.",
+        "casual": "Je te la prête tant que tu fais le plein.",
+        "neutral": "Je te prête ma voiture à condition que tu fasses le plein.",
+        "polite": "Je consens à vous la prêter à condition que vous fassiez le plein."
+      },
+      "framingTraps": [
+        "Using indicative instead of subjunctive after 'à condition que' or 'à moins que'.",
+        "Using 'aussi longtemps que' literally for conditional 'as long as' instead of 'tant que'."
+      ],
+      "slotConstraints": [
+        "'à condition que' and 'à moins que' require the subjunctive in [CONDITION].",
+        "Same subject shortcut: 'à condition de' + infinitive."
+      ]
+    },
+    {
+      "nodeId": 34,
+      "nodeSlug": "ABILITY_POSSIBILITY",
+      "defaultFrame": {
+        "pattern": "[AGENT] + pouvoir / arriver à + [ACTION]",
+        "example": "On peut payer par carte ici ?"
+      },
+      "registerVariants": {
+        "summary": "Use 'on peut' for general permission/possibility, and 'arriver à' for 'manage to'.",
+        "casual": "On peut payer en carte ici ?",
+        "neutral": "Est-ce qu'on peut payer par carte ici ?",
+        "polite": "Est-il possible de régler par carte bancaire ?"
+      },
+      "framingTraps": [
+        "Using 'pouvoir' for learned skills ('je peux nager') instead of 'savoir' ('je sais nager').",
+        "Using 'pouvoir' for 'manage to' when 'arriver à' or 'réussir à' is what natives say."
+      ],
+      "slotConstraints": [
+        "[ACTION] takes the infinitive after 'pouvoir' (no preposition) or 'arriver à'."
+      ]
+    },
+    {
+      "nodeId": 35,
+      "nodeSlug": "CLARIFICATION_CHECK",
+      "defaultFrame": {
+        "pattern": "attends, tu veux dire + [UNCLEAR_POINT] ?",
+        "example": "Attends, tu veux dire ce vendredi ou vendredi prochain ?"
+      },
+      "registerVariants": {
+        "summary": "'Tu veux dire...' is the universal spoken check; 'Si je comprends bien...' is great at work.",
+        "casual": "Attends, c'est ce vendredi ou la semaine pro ?",
+        "neutral": "Attends, tu veux dire ce vendredi ou vendredi prochain ?",
+        "polite": "Pour bien confirmer, vous parlez de ce vendredi ou de vendredi prochain ?"
+      },
+      "framingTraps": [
+        "Translating 'did you mean' literally with 'signifier' ('qu'est-ce que tu signifies' is wrong — always 'vouloir dire').",
+        "Using 'vendredi prochain' without clarifying — even native speakers often specify 'ce vendredi' vs 'vendredi en huit'."
+      ],
+      "slotConstraints": [
+        "[UNCLEAR_POINT] can be a noun phrase directly after 'tu veux dire', or 'que + clause'."
+      ]
+    },
+    {
+      "nodeId": 36,
+      "nodeSlug": "SELF_CORRECTION",
+      "defaultFrame": {
+        "pattern": "enfin, je veux dire + [CORRECTION]",
+        "example": "La réunion est mardi — enfin, non, mercredi."
+      },
+      "registerVariants": {
+        "summary": "'Enfin' (pronounced 'fin' in fast speech) is the ultimate French mid-sentence repair marker.",
+        "casual": "C'est mardi — fin non, mercredi pardon.",
+        "neutral": "La réunion est mardi — enfin, je veux dire mercredi.",
+        "polite": "La réunion a lieu mardi — pardon, mercredi plus exactement."
+      },
+      "framingTraps": [
+        "Using 'actuellement' to translate 'actually' ('actuellement' means 'currently', not 'in fact' — use 'en fait' or 'enfin').",
+        "Translating 'enfin' only as 'finally' — mid-sentence it means 'I mean / well'."
+      ],
+      "slotConstraints": [
+        "Drop [CORRECTION] right after 'enfin', 'je veux dire', or 'pardon'."
+      ]
+    },
+    {
+      "nodeId": 37,
+      "nodeSlug": "REPHRASING_SUMMARY",
+      "defaultFrame": {
+        "pattern": "en gros, + [CORE_POINT]",
+        "example": "En gros, on n'a pas encore le budget."
+      },
+      "registerVariants": {
+        "summary": "'En gros' is the everyday 'basically'; 'en résumé' or 'autrement dit' elevate the register.",
+        "casual": "En gros, on n'a pas encore les sous.",
+        "neutral": "En gros, on n'a pas encore le budget.",
+        "polite": "Pour résumer, nous ne disposons pas encore des fonds nécessaires."
+      },
+      "framingTraps": [
+        "Using 'basiquement' (anglicism) instead of 'en gros' or 'en fait'.",
+        "Using 'gros' without 'en'."
+      ],
+      "slotConstraints": [
+        "[CORE_POINT] is a crisp, standalone clause."
+      ]
+    },
+    {
+      "nodeId": 38,
+      "nodeSlug": "TOPIC_SHIFT",
+      "defaultFrame": {
+        "pattern": "au fait / à propos, + [NEW_TOPIC]",
+        "example": "Au fait, comment est ton nouvel appartement ?"
+      },
+      "registerVariants": {
+        "summary": "'Au fait' introduces a sudden reminder ('by the way'); 'en parlant de ça' links to what was just said.",
+        "casual": "Au fait, il est comment ton nouvel appart ?",
+        "neutral": "Au fait, comment est ton nouvel appartement ?",
+        "polite": "À propos, comment vous plaisez-vous dans votre nouvel appartement ?"
+      },
+      "framingTraps": [
+        "Translating 'by the way' literally as 'par le chemin'.",
+        "Confusing 'au fait' ('by the way') with 'en fait' ('actually / in fact')."
+      ],
+      "slotConstraints": [
+        "[NEW_TOPIC] follows directly as a question or statement."
+      ]
+    },
+    {
+      "nodeId": 39,
+      "nodeSlug": "BUYING_TIME",
+      "defaultFrame": {
+        "pattern": "alors, voyons... / comment dire...",
+        "example": "Alors, comment dire... c'est une décision assez délicate."
+      },
+      "registerVariants": {
+        "summary": "Combine 'alors', 'du coup', or 'comment dire' to hold the floor naturally while thinking.",
+        "casual": "Euh, attends... comment je pourrais dire ça...",
+        "neutral": "Alors, comment dire... laisse-moi réfléchir une seconde.",
+        "polite": "C'est une excellente question ; permettez-moi d'y réfléchir un instant."
+      },
+      "framingTraps": [
+        "Filling pauses with English 'um / like' instead of French 'euh / alors / ben'.",
+        "Translating 'let's see' as 'laissons voir' instead of 'voyons' or 'voyons voir'."
+      ],
+      "slotConstraints": [
+        "No slots required — drop naturally at the start of your turn to buy thinking time."
+      ]
+    },
+    {
+      "nodeId": 40,
+      "nodeSlug": "CIRCUMLOCUTION_FILL",
+      "defaultFrame": {
+        "pattern": "le + [CATEGORY] + qui sert à + [FUNCTION]",
+        "example": "Le truc en métal qui sert à ouvrir les bouteilles de vin."
+      },
+      "registerVariants": {
+        "summary": "'Le truc / le machin qui sert à...' is the ultimate spoken survival phrase when you blank on a noun.",
+        "casual": "Tu sais, le truc en métal pour ouvrir le vin.",
+        "neutral": "L'outil en métal qui sert à ouvrir les bouteilles de vin.",
+        "polite": "L'accessoire métallique qui permet d'ouvrir les bouteilles de vin."
+      },
+      "framingTraps": [
+        "Using 'qui utilise pour' instead of 'qui sert à' or 'qu'on utilise pour'.",
+        "Forgetting 'à' after 'servir' ('qui sert à + infinitive')."
+      ],
+      "slotConstraints": [
+        "[CATEGORY] is a broad noun ('truc', 'outil', 'appareil', 'chose').",
+        "[FUNCTION] takes the infinitive after 'qui sert à' or 'pour'."
+      ]
+    }
+  ]
+}

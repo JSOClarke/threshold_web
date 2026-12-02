@@ -27,7 +27,9 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
 
   const navItems = [
     { to: "/catalogue", label: "Catalogue", match: (p: string) => p === "/catalogue" || p.startsWith("/media/") || p.startsWith("/work/") },
-    { to: "/epub", label: "EPUB Reader", match: (p: string) => p === "/epub" },
+    { to: "/epub", label: "EPUB Reader", match: (p: string) => p === "/epub" || p.startsWith("/epub/") },
+    { to: "/output", label: "Output", match: (p: string) => p === "/output" },
+    { to: "/reviews", label: "Reviews", match: (p: string) => p === "/reviews" },
     { to: "/dictionary", label: "Dictionary", match: (p: string) => p === "/dictionary" },
     { to: "/saved", label: `Saved (${savedCount})`, match: (p: string) => p === "/saved" },
     { to: "/known-words", label: "Known Words", match: (p: string) => p === "/known-words" },
@@ -35,6 +37,8 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
   const drawerItems = [
     { to: "/catalogue", label: "Catalogue" },
     { to: "/epub", label: "EPUB Reader" },
+    { to: "/output", label: "Output" },
+    { to: "/reviews", label: "Reviews" },
     { to: "/dictionary", label: "Dictionary" },
     { to: "/saved", label: "Saved", count: savedCount },
     { to: "/known-words", label: "Known Words" },

@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
 import { fetchAllUserVocabulary, persistUserWordStatus } from "@/api/vocabulary.api";
+import { showToast } from "@/lib/toast";
 import type { UserProfile, UserVocabStatus } from "@/types/vocabulary.types";
 
 const VOCAB_CACHE_PREFIX = "eleno_index_vocab_";
@@ -73,8 +74,12 @@ export function useUserVocabulary(user: UserProfile | null, language = "es") {
 
       try {
         await persistUserWordStatus(user.id, canonicalId, status);
-      } catch (err) {
+      } catch (err: any) {
         console.error("[useUserVocabulary] Failed to persist word status:", err);
+        showToast("Couldn't save word status", {
+          tone: "error",
+          detail: err?.message || "Please try again.",
+        });
         loadVocab();
       }
     },

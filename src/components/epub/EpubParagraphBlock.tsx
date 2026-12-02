@@ -2,6 +2,7 @@ import React, { useMemo, useRef } from "react";
 import { computeComprehensionHints } from "@/lib/epub/comprehensionHints";
 import { computeIPlusOneMap, getTokenHighlightClass, I1_SENTENCE_WASH_CLS } from "@/lib/epub/epubHighlightUtils";
 import { buildFuriganaSegments } from "@/lib/epub/furiganaUtils";
+import { useHintTierLayout } from "@/lib/epub/hintLayout";
 import type { EpubHighlightMode, EpubTheme, ParsedBlockResult, ParsedToken, SelectedWordContext } from "@/types/epubReader.types";
 import type { UserVocabStatus } from "@/types/vocabulary.types";
 
@@ -39,6 +40,7 @@ function extractSentence(text: string, start: number, end: number): string {
 export const EpubParagraphBlock: React.FC<EpubParagraphBlockProps> = ({
   rawText, parsed, statusMap, highlightMode, showIPlusOneWash = true, comprehensionTarget = 0, theme = "light", showFurigana = true, selectedWordStart, onSelectWord, onOpenWheel,
 }) => {
+  const pRef = useRef<HTMLParagraphElement | null>(null);
   const holdTimerRef = useRef<number | null>(null);
   const holdStartRef = useRef<{ x: number; y: number } | null>(null);
   const holdFiredRef = useRef(false);
@@ -51,6 +53,7 @@ export const EpubParagraphBlock: React.FC<EpubParagraphBlockProps> = ({
     () => (parsed && comprehensionTarget > 0 ? computeComprehensionHints(parsed.tokens || [], statusMap, comprehensionTarget) : new Map<number, string>()),
     [parsed, statusMap, comprehensionTarget]
   );
+  useHintTierLayout(pRef, hintMap.size);
 
   const lineCls = comprehensionTarget > 0 ? "leading-[1.85]" : "leading-relaxed";
 
@@ -124,7 +127,7 @@ export const EpubParagraphBlock: React.FC<EpubParagraphBlockProps> = ({
           }}
           onTouchEnd={clearHold}
           onTouchCancel={clearHold}
-          className={`cursor-pointer select-none transition-colors ${cls}`}
+          className={`relative cursor-pointer select-none transition-colors ${cls}`}
         >{(() => {
           const segs = showFurigana ? buildFuriganaSegments(surface, tok.reading || tok.canonical?.reading, tok.canonical?.lemma || tok.lemma) : null;
           const baseContent = segs
@@ -132,7 +135,10 @@ export const EpubParagraphBlock: React.FC<EpubParagraphBlockProps> = ({
             : surface;
           const hint = hintMap.get(idx);
           if (!hint) return baseContent;
-          return <ruby className="leading-none">{baseContent}<rt className="text-[0.52em] font-sans font-normal leading-none whitespace-nowrap select-none pointer-events-none opacity-75 px-0.5">{hint}</rt></ruby>;
+          const hasFurigana = Boolean(segs?.some((s) => s.ruby));
+          return (
+            <>{baseContent}<span data-hint-overlay="" aria-hidden="true" className={`pointer-events-none select-none absolute left-1/2 whitespace-nowrap text-[0.52em] font-sans font-normal leading-none opacity-75 ${hasFurigana ? "bottom-[calc(100%+0.65em)]" : "bottom-full mb-[1px]"}`}>{hint}</span></>
+          );
         })()}</span>
       );
     }
@@ -140,5 +146,5 @@ export const EpubParagraphBlock: React.FC<EpubParagraphBlockProps> = ({
   });
 
   if (cursor < parsed.text.length) parts.push(<span key="tail">{parsed.text.slice(cursor)}</span>);
-  return <p className={`mb-4 ${lineCls}`}>{parts}</p>;
+  return <p ref={pRef} className={`mb-4 ${lineCls}`}>{parts}</p>;
 };

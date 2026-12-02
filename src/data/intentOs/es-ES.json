@@ -1,0 +1,847 @@
+{
+  "$schema": "../../schemas/language-module.schema.json",
+  "schemaVersion": "1.0.0",
+  "languageCode": "es-ES",
+  "name": "Spanish (Castellano)",
+  "nativeName": "Español (Castellano)",
+  "notes": "Peninsular Spanish (Spain) defaults: uses present perfect (pretérito perfecto compuesto) for recent/relevant past and vosotros for plural informal.",
+  "registers": ["casual", "neutral", "polite"],
+  "implementations": [
+    {
+      "nodeId": 1,
+      "nodeSlug": "ONGOING_DURATION",
+      "defaultFrame": {
+        "pattern": "llevar + [DURATION] + [ACTION]",
+        "example": "Llevo 40 minutos esperando."
+      },
+      "registerVariants": {
+        "summary": "Same structure across registers; shift verb person (llevas / lleva).",
+        "alternatives": ["Hace [DURATION] que + present (Hace 40 minutos que espero)."]
+      },
+      "framingTraps": [
+        "Translating 'have been' literally with 'he estado' (sounds finished or clunky).",
+        "Inserting 'por' before the duration ('por 40 minutos')."
+      ],
+      "slotConstraints": [
+        "[ACTION] takes the gerund (-ando / -iendo).",
+        "Drop the gerund for pure locations/states (Llevo dos años en Londres)."
+      ]
+    },
+    {
+      "nodeId": 2,
+      "nodeSlug": "RECENT_COMPLETION",
+      "defaultFrame": {
+        "pattern": "acabar de + [ACTION]",
+        "example": "Acabo de comer."
+      },
+      "registerVariants": {
+        "summary": "Universal across registers; conjugated in present for 'just did' and imperfect (acababa de) for 'had just done'.",
+        "alternatives": ["Present perfect + 'ahora mismo' (He comido ahora mismo)."]
+      },
+      "framingTraps": [
+        "Translating 'just' literally with 'solo' or 'justo' ('Solo comí' means 'I only ate').",
+        "Using preterite 'acabé de' instead of present 'acabo de' for something finished moments ago."
+      ],
+      "slotConstraints": [
+        "[ACTION] must be in the infinitive form after 'de'.",
+        "Always requires the preposition 'de' between 'acabar' and [ACTION]."
+      ]
+    },
+    {
+      "nodeId": 3,
+      "nodeSlug": "IMMINENT_ACTION",
+      "defaultFrame": {
+        "pattern": "estar a punto de + [ACTION]",
+        "example": "Estoy a punto de salir."
+      },
+      "registerVariants": {
+        "summary": "Natural across all registers; casual speech also uses 'ya mismo' or 'ahora mismo' + present.",
+        "casual": "Justo salgo ahora / Ya salgo.",
+        "polite": "Estaba justo a punto de salir."
+      },
+      "framingTraps": [
+        "Using 'sobre' for 'about to' ('estoy sobre salir' is ungrammatical).",
+        "Using plain future 'saldré' when the action is literally seconds away."
+      ],
+      "slotConstraints": [
+        "[ACTION] takes the infinitive after 'de'.",
+        "Shift 'estar' to imperfect ('estaba a punto de') for 'was about to'."
+      ]
+    },
+    {
+      "nodeId": 4,
+      "nodeSlug": "INTERRUPTED_PLAN",
+      "defaultFrame": {
+        "pattern": "iba a + [INTENDED_ACTION], pero...",
+        "example": "Iba a llamar a mi hermana, pero me quedé dormido en el sofá."
+      },
+      "registerVariants": {
+        "summary": "Same core frame across registers; 'tenía pensado + infinitive' adds slightly more premeditation.",
+        "neutral": "Tenía pensado llamar a mi hermana, pero al final me quedé dormido."
+      },
+      "framingTraps": [
+        "Using preterite 'fui a llamar' (implies you actually went and made the call).",
+        "Overcomplicating with conditional 'habría llamado' when simple 'iba a' is the default."
+      ],
+      "slotConstraints": [
+        "[INTENDED_ACTION] takes the infinitive after 'iba a'.",
+        "The interrupting event after 'pero' takes preterite or present perfect (in Spain for same-day events)."
+      ]
+    },
+    {
+      "nodeId": 5,
+      "nodeSlug": "PAST_HABIT",
+      "defaultFrame": {
+        "pattern": "[TIMEFRAME] + soler (imperfect) + [ACTION]",
+        "example": "En el instituto solía jugar aquí todos los fines de semana."
+      },
+      "registerVariants": {
+        "summary": "Imperfect alone ('jugaba') is the everyday default; 'solía' emphasizes the habitual nature explicitly.",
+        "casual": "En el instituto jugaba aquí todos los findes.",
+        "neutral": "De joven solía venir aquí cada fin de semana."
+      },
+      "framingTraps": [
+        "Translating 'used to' with 'usar' or 'acostumbrarse' ('usaba jugar').",
+        "Using preterite ('jugué') for repeated open-ended past habits."
+      ],
+      "slotConstraints": [
+        "[ACTION] takes the infinitive after 'solía', or conjugates directly in imperfect if omitting 'soler'.",
+        "[TIMEFRAME] typically anchors the period ('de pequeño', 'antes', 'en el instituto')."
+      ]
+    },
+    {
+      "nodeId": 6,
+      "nodeSlug": "PAST_EXPERIENCE",
+      "defaultFrame": {
+        "pattern": "¿alguna vez + haber (present) + [ACTION]?",
+        "example": "¿Alguna vez habéis probado el snowboard?"
+      },
+      "registerVariants": {
+        "summary": "In Spain, present perfect ('has / habéis + participle') is standard for life experience.",
+        "casual": "¿Has probado alguna vez el snowboard?",
+        "polite": "¿Ha probado usted alguna vez el snowboard?"
+      },
+      "framingTraps": [
+        "Translating 'ever' with 'siempre' instead of 'alguna vez'.",
+        "Using 'tener' instead of auxiliary 'haber' ('¿tienes probado?')."
+      ],
+      "slotConstraints": [
+        "[ACTION] takes the past participle (-ado / -ido) after 'haber'.",
+        "In negative replies, use 'nunca' + present perfect ('Nunca lo he probado')."
+      ]
+    },
+    {
+      "nodeId": 7,
+      "nodeSlug": "CHANGE_OF_STATE",
+      "defaultFrame": {
+        "pattern": "[SUBJECT] + ponerse / volverse / quedarse + [NEW_STATE]",
+        "example": "De repente se ha puesto a hacer un frío horrible."
+      },
+      "registerVariants": {
+        "summary": "Spanish splits 'become/get' by permanence and trigger rather than register.",
+        "alternatives": [
+          "ponerse + adjective (sudden/temporary mood or weather)",
+          "quedarse + adjective (resulting state after an event)",
+          "hacerse + noun/adj (voluntary or gradual change)"
+        ]
+      },
+      "framingTraps": [
+        "Using 'convertirse en' for everyday adjective changes ('se convirtió frío' is wrong).",
+        "Using 'obtener' for 'get' ('obtuvo frío')."
+      ],
+      "slotConstraints": [
+        "[NEW_STATE] must agree in gender and number with [SUBJECT] when an adjective.",
+        "Choose the verb of becoming by aspect: 'ponerse' (sudden), 'volverse' (lasting personality), 'quedarse' (aftermath), 'llegar a ser' (culmination)."
+      ]
+    },
+    {
+      "nodeId": 8,
+      "nodeSlug": "TEMPORAL_SEQUENCE",
+      "defaultFrame": {
+        "pattern": "[EVENT_B] + después de / antes de + [EVENT_A]",
+        "example": "Me doy una ducha después de terminar este correo."
+      },
+      "registerVariants": {
+        "summary": "Same connectors across registers; shift between infinitive (same subject) and 'que + subjunctive' (future/different subject).",
+        "alternatives": ["En cuanto termine este correo, me ducho (as soon as)."]
+      },
+      "framingTraps": [
+        "Using 'después' without 'de' before an infinitive or noun ('después terminar').",
+        "Using indicative instead of subjunctive in 'antes de que' or future 'después de que' clauses."
+      ],
+      "slotConstraints": [
+        "Use infinitive for [EVENT_A] when both events share the same subject ('después de terminar').",
+        "Use 'que + subjunctive' when subjects differ or the trigger is future ('antes de que llegue')."
+      ]
+    },
+    {
+      "nodeId": 9,
+      "nodeSlug": "DIRECT_CAUSE",
+      "defaultFrame": {
+        "pattern": "[EFFECT] + porque + [REASON]",
+        "example": "He llegado tarde a la reunión porque se ha averiado el metro."
+      },
+      "registerVariants": {
+        "summary": "Use 'porque' mid-sentence; front-load the reason with 'como' (never start a sentence with 'porque' in standard narration).",
+        "casual": "Como se ha estropeado el metro, he llegado tarde.",
+        "polite": "Disculpen el retraso; debido a una avería en el metro no he podido llegar antes."
+      },
+      "framingTraps": [
+        "Starting a sentence with 'Porque...' instead of 'Como...' ('Como estaba lloviendo, nos quedamos').",
+        "Using 'por' + full conjugated clause instead of 'porque' (or 'por' + noun/infinitive)."
+      ],
+      "slotConstraints": [
+        "[REASON] takes indicative after 'porque' and 'como' (unless negated: 'no porque + subjunctive').",
+        "Use 'por + noun' when [REASON] is a noun phrase ('por el tráfico')."
+      ]
+    },
+    {
+      "nodeId": 10,
+      "nodeSlug": "PURPOSE_GOAL",
+      "defaultFrame": {
+        "pattern": "[ACTION] + para + [GOAL]",
+        "example": "Me levanto a las seis para evitar el atasco de la mañana."
+      },
+      "registerVariants": {
+        "summary": "Universal 'para' across registers; 'con el fin de' / 'a fin de' for formal writing.",
+        "polite": "Me levanto temprano con el fin de evitar el tráfico."
+      },
+      "framingTraps": [
+        "Confusing 'por' and 'para' ('me levanto temprano por evitar el tráfico' is wrong).",
+        "Using infinitive when the subject changes ('para él venir' instead of 'para que venga')."
+      ],
+      "slotConstraints": [
+        "[GOAL] takes the infinitive after 'para' when both clauses share the same subject.",
+        "[GOAL] must take 'para que + subjunctive' whenever the subject changes."
+      ]
+    },
+    {
+      "nodeId": 11,
+      "nodeSlug": "CONTRAST_CONCESSION",
+      "defaultFrame": {
+        "pattern": "aunque + [OBSTACLE], [OUTCOME]",
+        "example": "Aunque estuvo lloviendo a cántaros toda la tarde, salí a correr."
+      },
+      "registerVariants": {
+        "summary": "Use 'aunque' universally; 'a pesar de que' adds slightly heavier emphasis.",
+        "casual": "Llovió a mares, pero aun así salí a correr.",
+        "polite": "A pesar de la intensa lluvia, decidí salir a correr."
+      },
+      "framingTraps": [
+        "Putting 'pero' after 'aunque' in the same sentence ('Aunque llovió, pero salí').",
+        "Using subjunctive for a known factual obstacle (use indicative for known facts, subjunctive for hypothetical/dismissed 'even if')."
+      ],
+      "slotConstraints": [
+        "[OBSTACLE] takes indicative when stating a confirmed fact, subjunctive when hypothetical ('aunque llueva').",
+        "'A pesar de' takes a noun or infinitive; add 'que' before a conjugated verb."
+      ]
+    },
+    {
+      "nodeId": 12,
+      "nodeSlug": "ACCIDENTAL_OUTCOME",
+      "defaultFrame": {
+        "pattern": "se + [AGENT] + [VERB] + [OBJECT]",
+        "example": "Se me han olvidado las llaves."
+      },
+      "registerVariants": {
+        "summary": "Universal across registers. In Spain, present perfect ('se me han olvidado') is the default for immediate relevance."
+      },
+      "framingTraps": [
+        "Making yourself the active subject ('Olvidé mis llaves' sounds blunt or intentional).",
+        "Using possessive 'mis' instead of the definite article 'las'."
+      ],
+      "slotConstraints": [
+        "Verb agrees with [OBJECT] (singular/plural), not [AGENT].",
+        "[AGENT] must be an indirect object pronoun (me, te, le, nos, os, les)."
+      ],
+      "slotMapping": {
+        "EVENT": ["VERB", "OBJECT"]
+      }
+    },
+    {
+      "nodeId": 13,
+      "nodeSlug": "RESULT_CONSEQUENCE",
+      "defaultFrame": {
+        "pattern": "[PREMISE], así que + [RESULT]",
+        "example": "Ya se ha ido el último tren, así que nos toca coger un taxi."
+      },
+      "registerVariants": {
+        "summary": "'Así que' is the spoken workhorse; 'por lo tanto' / 'por consiguiente' belong to formal register.",
+        "casual": "Se ha ido el último tren, o sea que toca taxi.",
+        "polite": "El último tren ya ha partido, por lo que tendremos que coger un taxi."
+      },
+      "framingTraps": [
+        "Overusing 'entonces' as a direct substitute for 'so' (often sounds like 'then' sequentially rather than logical consequence).",
+        "Confusing 'así que' (so) with 'tan' (so + adjective)."
+      ],
+      "slotConstraints": [
+        "[RESULT] takes the indicative mood after 'así que'.",
+        "In Spain, 'coger un taxi' is standard neutral usage."
+      ]
+    },
+    {
+      "nodeId": 14,
+      "nodeSlug": "COMPARISON_DEGREE",
+      "defaultFrame": {
+        "pattern": "[ITEM_A] + ser/estar + más [QUALITY] que + [ITEM_B]",
+        "example": "El segundo piso es más tranquilo que el primero."
+      },
+      "registerVariants": {
+        "summary": "Same core comparative frame across registers; superlative uses 'el/la más [QUALITY] de'.",
+        "alternatives": ["Tan [QUALITY] como (equality)", "El más tranquilo del edificio (superlative)"]
+      },
+      "framingTraps": [
+        "Using 'más bueno / más malo' instead of irregular 'mejor / peor'.",
+        "Using 'que' before a number instead of 'de' ('más de diez euros', not 'más que diez')."
+      ],
+      "slotConstraints": [
+        "[QUALITY] agrees in gender and number with [ITEM_A].",
+        "Use 'de lo que' when comparing against a full clause ('es más caro de lo que pensaba')."
+      ]
+    },
+    {
+      "nodeId": 15,
+      "nodeSlug": "DEPENDENCE_FACTOR",
+      "defaultFrame": {
+        "pattern": "[OUTCOME] + depender de + [VARIABLE]",
+        "example": "Ir a la playa el sábado depende del tiempo."
+      },
+      "registerVariants": {
+        "summary": "Universal across registers; standalone 'Depende' or 'Depende de...' is extremely frequent in conversation.",
+        "casual": "Pues depende del tiempo que haga.",
+        "polite": "Eso dependerá de las condiciones meteorológicas."
+      },
+      "framingTraps": [
+        "Using 'en' instead of 'de' ('depende en el tiempo' is a direct English calque).",
+        "Forgetting to contract 'de + el' into 'del'."
+      ],
+      "slotConstraints": [
+        "'Depender' always pairs with 'de' before a noun, question word, or 'si' ('depende de si llueve').",
+        "When [VARIABLE] is an open/unknown relative clause, use subjunctive ('depende del tiempo que haga')."
+      ]
+    },
+    {
+      "nodeId": 16,
+      "nodeSlug": "SOFTENED_OPINION",
+      "defaultFrame": {
+        "pattern": "me da la sensación de que / diría que + [PROPOSITION]",
+        "example": "Diría que es un poco caro para lo que ofrece."
+      },
+      "registerVariants": {
+        "summary": "Conditional 'diría que' and 'me parece que' soften bluntness across all registers.",
+        "casual": "A mí me da que es un pelín caro, ¿no?",
+        "polite": "Personalmente, me parece que el precio es algo elevado."
+      },
+      "framingTraps": [
+        "Saying 'Siento que es caro' (sounds emotionally heavy rather than English 'I feel like').",
+        "Using bare 'Es caro' without a softener when hedging is expected."
+      ],
+      "slotConstraints": [
+        "[PROPOSITION] takes indicative in affirmative hedges ('me parece que es...').",
+        "Negating the opinion frame triggers subjunctive ('no me parece que sea tan caro')."
+      ]
+    },
+    {
+      "nodeId": 17,
+      "nodeSlug": "PARTIAL_AGREEMENT",
+      "defaultFrame": {
+        "pattern": "entiendo [THEIR_POINT], pero + [COUNTER]",
+        "example": "Entiendo que el diseño queda muy limpio, pero en móvil cuesta leerlo."
+      },
+      "registerVariants": {
+        "summary": "Validate with 'tienes razón en que...' or 'es verdad que...' before pivoting with 'pero'.",
+        "casual": "Sí, queda muy chulo, pero en el móvil no hay quien lo lea.",
+        "polite": "Comprendo perfectamente su punto, pero en dispositivos móviles resulta difícil de leer."
+      },
+      "framingTraps": [
+        "Translating 'I see your point' literally as 'Veo tu punto' (unnatural in Spanish).",
+        "Leading with 'Pero...' without first conceding [THEIR_POINT]."
+      ],
+      "slotConstraints": [
+        "'Es verdad que' / 'tienes razón en que' take indicative for [THEIR_POINT].",
+        "Keep 'pero' directly introducing [COUNTER] with indicative."
+      ]
+    },
+    {
+      "nodeId": 18,
+      "nodeSlug": "UNCERTAINTY_GUESS",
+      "defaultFrame": {
+        "pattern": "a lo mejor / puede que + [EVENT]",
+        "example": "A lo mejor llueve antes de que lleguemos a casa."
+      },
+      "registerVariants": {
+        "summary": "'A lo mejor' is the everyday Peninsular spoken default; 'puede que' and 'quizás' are slightly more formal.",
+        "casual": "Igual llueve antes de llegar a casa.",
+        "polite": "Es posible que llueva antes de que lleguemos."
+      },
+      "framingTraps": [
+        "Using subjunctive after 'a lo mejor' or 'igual' (both strictly take indicative!).",
+        "Using indicative after 'puede que' (always requires subjunctive)."
+      ],
+      "slotConstraints": [
+        "'A lo mejor' / 'igual' + indicative; 'puede que' / 'es posible que' + subjunctive.",
+        "Future of conjecture is also idiomatic for present guesses ('Estará en casa' = He's probably home)."
+      ]
+    },
+    {
+      "nodeId": 19,
+      "nodeSlug": "REALIZATION",
+      "defaultFrame": {
+        "pattern": "darse cuenta de que + [FACT]",
+        "example": "¡Hostia! Me acabo de dar cuenta de que el pasaporte está en la mesa."
+      },
+      "registerVariants": {
+        "summary": "'Darse cuenta de que' is universal; 'caer en la cuenta' / 'caer en que' is very common in Spain.",
+        "casual": "¡Ostras, acabo de caer en que me he dejado el pasaporte en casa!",
+        "polite": "Acabo de darme cuenta de que el pasaporte se ha quedado sobre la mesa."
+      },
+      "framingTraps": [
+        "Using 'realizar' for 'realize' ('realizar' means to carry out/accomplish, not to notice!).",
+        "Dropping 'de' before 'que' ('me di cuenta que...' is colloquial/non-standard dequeísmo's twin, queísmo)."
+      ],
+      "slotConstraints": [
+        "Always reflexive ('me doy cuenta', 'te diste cuenta') + 'de que' + indicative.",
+        "For sudden on-the-spot realization, pair with 'acabar de' ('me acabo de dar cuenta')."
+      ]
+    },
+    {
+      "nodeId": 20,
+      "nodeSlug": "REPORTED_INFO",
+      "defaultFrame": {
+        "pattern": "por lo visto / según [SOURCE], [CLAIM]",
+        "example": "Según el vecino, por lo visto la panadería cierra el mes que viene."
+      },
+      "registerVariants": {
+        "summary": "'Por lo visto' and 'al parecer' mark hearsay; 'dicen que' covers unspecified sources.",
+        "casual": "Me ha dicho un vecino que la panadería cierra el mes que viene.",
+        "polite": "Al parecer, según comentan los vecinos, la panadería cerrará el próximo mes."
+      },
+      "framingTraps": [
+        "Overusing 'aparentemente' when 'por lo visto' or 'al parecer' sounds much more natural.",
+        "Using 'según de' ('según' never takes 'de')."
+      ],
+      "slotConstraints": [
+        "[CLAIM] stays in indicative after 'por lo visto', 'al parecer', and 'según'.",
+        "'Según' attaches directly to a noun or pronoun ('según él', 'según el vecino')."
+      ]
+    },
+    {
+      "nodeId": 21,
+      "nodeSlug": "EMPHASIS_INTENSITY",
+      "defaultFrame": {
+        "pattern": "[DEGREE] + [TARGET]",
+        "example": "Anoche apenas dormí."
+      },
+      "registerVariants": {
+        "summary": "Dial intensity with 'apenas / casi no' (barely) vs. 'totalmente / un montón / mogollón' (totally/a ton).",
+        "casual": "Anoche no pegué ojo / casi ni dormí.",
+        "polite": "Anoche apenas pude descansar."
+      },
+      "framingTraps": [
+        "Adding 'no' after 'apenas' when 'apenas' precedes the verb ('apenas no dormí' is double negation).",
+        "Overusing 'muy' with verbs ('dormí muy' -> use 'mucho' or 'un montón')."
+      ],
+      "slotConstraints": [
+        "'Apenas' before the verb needs no 'no'; placed after, pair with 'no' ('no dormí apenas').",
+        "Adjective intensifiers ('súper', 'bastante', 'muy') precede adjectives; verb intensifiers ('mucho', 'nada') follow verbs."
+      ]
+    },
+    {
+      "nodeId": 22,
+      "nodeSlug": "PREFERENCE_RANKING",
+      "defaultFrame": {
+        "pattern": "preferir + [OPTION_A] + a / antes que + [OPTION_B]",
+        "example": "Esta noche prefiero quedarme en casa y cocinar antes que salir a cenar."
+      },
+      "registerVariants": {
+        "summary": "Present 'prefiero' is direct; conditional 'preferiría' softens the choice.",
+        "casual": "Me apetece más quedarme en casa a cocinar que salir.",
+        "polite": "Si no le importa, preferiría cenar en casa esta noche."
+      },
+      "framingTraps": [
+        "Using 'que' instead of 'a' between two nouns ('prefiero el té que el café' -> 'prefiero el té al café').",
+        "Translating 'would rather' word-for-word with 'querría bastante'."
+      ],
+      "slotConstraints": [
+        "For nouns, use 'preferir [OPTION_A] a [OPTION_B]'; for infinitives, use 'antes que' or 'en vez de'.",
+        "If preferring that someone else do something, switch to 'preferir que + subjunctive'."
+      ]
+    },
+    {
+      "nodeId": 23,
+      "nodeSlug": "POLITE_REQUEST",
+      "defaultFrame": {
+        "pattern": "¿te importaría + [ACTION]?",
+        "example": "¿Te importaría abrir un poco la ventana?"
+      },
+      "registerVariants": {
+        "summary": "Shift indirect object pronoun for register: '¿te importaría?' (tú) vs. '¿le importaría?' (usted).",
+        "casual": "¿Puedes abrir un poco la ventana, porfa?",
+        "polite": "¿Le importaría abrir un poco la ventana, por favor?"
+      },
+      "framingTraps": [
+        "Answering 'Sí' when you mean 'No, I don't mind' (in Spanish, 'No, para nada / Claro' avoids ambiguity).",
+        "Using raw imperative ('Abre la ventana') with strangers or colleagues."
+      ],
+      "slotConstraints": [
+        "[ACTION] takes the infinitive after 'importaría'.",
+        "Conditional '¿podrías + infinitive?' is an equally polite everyday alternative."
+      ]
+    },
+    {
+      "nodeId": 24,
+      "nodeSlug": "PERMISSION_CHECK",
+      "defaultFrame": {
+        "pattern": "¿te importa si + [ACTION]?",
+        "example": "Perdona, ¿te importa si cojo esta silla?"
+      },
+      "registerVariants": {
+        "summary": "Use present '¿te importa si...?' for everyday checks, or conditional '¿le importaría si...?' for high politeness.",
+        "casual": "Oye, ¿puedo coger esta silla?",
+        "polite": "Disculpe, ¿le importaría si me llevara esta silla?"
+      },
+      "framingTraps": [
+        "Using subjunctive after present '¿te importa si...?' ('si' + present takes indicative, not present subjunctive!).",
+        "Forgetting an opening softener like 'Perdona' or 'Disculpe' with strangers."
+      ],
+      "slotConstraints": [
+        "Present '¿te importa si + [ACTION]?' takes present indicative ('si cojo').",
+        "Conditional '¿te importaría si + [ACTION]?' takes imperfect subjunctive ('si cogiera')."
+      ]
+    },
+    {
+      "nodeId": 25,
+      "nodeSlug": "SOFT_REFUSAL",
+      "defaultFrame": {
+        "pattern": "Me encantaría, pero es que + [EXCUSE]",
+        "example": "Me encantaría, pero es que hoy estoy muerto."
+      },
+      "registerVariants": {
+        "summary": "Buffer the refusal with enthusiasm + 'pero es que' before giving the excuse.",
+        "casual": "Ojalá pudiera, pero es que... / Hoy me viene fatal.",
+        "polite": "Me encantaría, pero lamentablemente no voy a poder."
+      },
+      "framingTraps": [
+        "Dropping 'es que' (makes the excuse sound cold or defensive).",
+        "Over-apologizing with 'Lo siento mucho' for casual plans."
+      ],
+      "slotConstraints": [
+        "'Es que' takes an indicative clause and acts as a soft 'the thing is...' buffer.",
+        "[INVITATION] can be echoed optionally ('Me encantaría tomar algo, pero es que...')."
+      ]
+    },
+    {
+      "nodeId": 26,
+      "nodeSlug": "SUGGESTION_PIVOT",
+      "defaultFrame": {
+        "pattern": "¿y si + [PROPOSAL]?",
+        "example": "¿Y si vamos mejor a por unos tacos aquí al lado?"
+      },
+      "registerVariants": {
+        "summary": "'¿Y si...?' and '¿Qué tal si...?' are natural pivots across registers.",
+        "casual": "Oye, ¿y si pillamos unos tacos aquí al lado?",
+        "polite": "¿Qué le parece si probamos el sitio de tacos de al lado?"
+      },
+      "framingTraps": [
+        "Using '¿Cómo sobre...?' (literal calque of 'How about...?').",
+        "Using present subjunctive after '¿y si...?' (always present indicative for open suggestions, or imperfect subjunctive for tentative ones)."
+      ],
+      "slotConstraints": [
+        "[PROPOSAL] takes present indicative (usually 1st person plural 'vamos') after '¿y si...?'.",
+        "Add 'mejor' to signal a pivot away from the original plan."
+      ]
+    },
+    {
+      "nodeId": 27,
+      "nodeSlug": "OBLIGATION_NEED",
+      "defaultFrame": {
+        "pattern": "[AGENT] + tener que + [TASK]",
+        "example": "Me tengo que ir ya para no perder el vuelo."
+      },
+      "registerVariants": {
+        "summary": "'Tener que' is personal obligation; 'hay que' is impersonal ('one must').",
+        "casual": "Chicos, me tengo que pirar ya que pierdo el vuelo.",
+        "polite": "Disculpen, debo marcharme pronto para llegar al aeropuerto."
+      },
+      "framingTraps": [
+        "Using 'hay que' with a specific personal subject ('yo hay que ir' is ungrammatical).",
+        "Dropping 'que' after 'tener' ('tengo ir')."
+      ],
+      "slotConstraints": [
+        "[TASK] takes the infinitive after 'tener que' or 'deber'.",
+        "Reflexive pronouns of [TASK] can attach to the infinitive or precede 'tener' ('me tengo que ir' / 'tengo que irme')."
+      ]
+    },
+    {
+      "nodeId": 28,
+      "nodeSlug": "ADVICE_WARNING",
+      "defaultFrame": {
+        "pattern": "deberías / más vale que + [ACTION]",
+        "example": "Deberías ir al médico cuanto antes con esa tos."
+      },
+      "registerVariants": {
+        "summary": "'Deberías' is gentle advice; 'más te vale que' is a firmer warning.",
+        "casual": "Yo que tú iba al médico ya.",
+        "polite": "Le recomendaría que consultara con un médico pronto."
+      },
+      "framingTraps": [
+        "Using indicative after 'más vale que' (always requires subjunctive: 'más vale que vayas').",
+        "Using 'tú mejor + infinitive' (direct calque of 'you'd better')."
+      ],
+      "slotConstraints": [
+        "'Deberías' / 'tendrías que' take an infinitive for [ACTION] with [RECIPIENT] encoded in the verb person.",
+        "'Más vale que' / 'te recomiendo que' require subjunctive for [ACTION]."
+      ]
+    },
+    {
+      "nodeId": 29,
+      "nodeSlug": "APOLOGY_REPAIR",
+      "defaultFrame": {
+        "pattern": "perdona por + [OFFENSE]",
+        "example": "Perdona por haber tardado tres días en contestarte."
+      },
+      "registerVariants": {
+        "summary": "Use 'perdona' (tú) / 'perdone' (usted) or 'disculpa' for everyday repairs; reserve 'lo siento' for genuine regret/sympathy.",
+        "casual": "Oye, perdona por no haberte contestado antes, ¡se me pasó!",
+        "polite": "Le pido disculpas por la demora en responder a su mensaje."
+      },
+      "framingTraps": [
+        "Using 'Lo siento' for every minor bump or delay (sounds overly dramatic in Spain compared to 'perdona').",
+        "Using 'para' instead of 'por' after 'perdona' ('perdona para tardar')."
+      ],
+      "slotConstraints": [
+        "[OFFENSE] takes a noun or infinitive (often perfect infinitive 'haber + participle') after 'por'.",
+        "If followed by a conjugated clause, use 'que + subjunctive' ('perdona que haya tardado')."
+      ]
+    },
+    {
+      "nodeId": 30,
+      "nodeSlug": "OPEN_CONDITION",
+      "defaultFrame": {
+        "pattern": "si + [CONDITION] (present), [RESULT] (present/future)",
+        "example": "Si termino pronto de trabajar, nos vemos en el parque."
+      },
+      "registerVariants": {
+        "summary": "Same grammatical frame across registers; spoken Spanish strongly prefers present indicative in [RESULT] over morphological future.",
+        "neutral": "Si acabo temprano, iré al parque."
+      },
+      "framingTraps": [
+        "Using present subjunctive after 'si' ('Si termine...' is never grammatical in Spanish!).",
+        "Using future tense inside the 'si' clause ('Si terminaré...')."
+      ],
+      "slotConstraints": [
+        "[CONDITION] after 'si' takes present indicative for real/open conditions.",
+        "[RESULT] takes present indicative, future, 'ir a + inf', or imperative."
+      ]
+    },
+    {
+      "nodeId": 31,
+      "nodeSlug": "COUNTERFACTUAL",
+      "defaultFrame": {
+        "pattern": "si + [UNREAL_COND] (imperfect subj.), [OUTCOME] (conditional)",
+        "example": "Si tuviera más tiempo libre, aprendería a hacer surf."
+      },
+      "registerVariants": {
+        "summary": "Standard across all registers; '-ra' (tuviera) and '-se' (tuviese) are interchangeable, with '-ra' dominant in speech.",
+        "casual": "Si tuviera más tiempo, me apuntaría a surf."
+      },
+      "framingTraps": [
+        "Putting conditional in the 'si' clause ('Si tendría más tiempo...' is a classic error).",
+        "Using present tense instead of imperfect subjunctive for an unreal present."
+      ],
+      "slotConstraints": [
+        "[UNREAL_COND] must use imperfect subjunctive (-ra / -se).",
+        "[OUTCOME] uses simple conditional (-ía)."
+      ]
+    },
+    {
+      "nodeId": 32,
+      "nodeSlug": "PAST_REGRET",
+      "defaultFrame": {
+        "pattern": "debería haber + [PAST_ACTION]",
+        "example": "Debería haber traído el paraguas."
+      },
+      "registerVariants": {
+        "summary": "'Debería haber' and 'tendría que haber' are interchangeable; 'ojalá hubiera...' expresses pure wishing.",
+        "casual": "¡Qué tonto! Tenía que haber cogido el paraguas.",
+        "polite": "Debería haber previsto la lluvia y haber traído un paraguas."
+      },
+      "framingTraps": [
+        "Using 'debo haber' (means 'I must have' — speculation, not regret!).",
+        "Conjugating [PAST_ACTION] instead of using the invariable past participle."
+      ],
+      "slotConstraints": [
+        "[PAST_ACTION] takes the past participle (-ado / -ido) after 'haber'.",
+        "'Ojalá + pluperfect subjunctive' ('Ojalá hubiera traído...') is the direct frame for 'I wish I had...'."
+      ]
+    },
+    {
+      "nodeId": 33,
+      "nodeSlug": "BOUNDARY_CONDITION",
+      "defaultFrame": {
+        "pattern": "[OUTCOME] + siempre y cuando / a menos que + [CONDITION]",
+        "example": "Te dejo el coche siempre y cuando llenes el depósito."
+      },
+      "registerVariants": {
+        "summary": "'Con tal de que' and 'siempre que' are everyday alternatives to 'siempre y cuando'.",
+        "casual": "Te dejo el coche, pero solo si le llenas el depósito.",
+        "polite": "Puedo prestárselo siempre y cuando lo devuelva con el depósito lleno."
+      },
+      "framingTraps": [
+        "Using indicative after 'siempre y cuando', 'con tal de que', or 'a menos que' (they ALWAYS trigger subjunctive).",
+        "Using 'mientras' (while) when you mean 'siempre que' (as long as)."
+      ],
+      "slotConstraints": [
+        "[CONDITION] must be in the subjunctive after 'siempre y cuando', 'con tal de que', and 'a menos que'.",
+        "'Solo si' is the exception: it takes indicative for real conditions ('solo si llenas')."
+      ]
+    },
+    {
+      "nodeId": 34,
+      "nodeSlug": "ABILITY_POSSIBILITY",
+      "defaultFrame": {
+        "pattern": "[AGENT] + poder / se puede + [ACTION]",
+        "example": "¿Se puede pagar con tarjeta aquí?"
+      },
+      "registerVariants": {
+        "summary": "Use impersonal '¿se puede...?' for general rules/availability and personal 'poder' for individual ability.",
+        "casual": "Oye, ¿puedo pagar con tarjeta?",
+        "polite": "Disculpe, ¿es posible abonar con tarjeta?"
+      },
+      "framingTraps": [
+        "Using 'puedes' for impersonal 'can one/you pay here?' instead of 'se puede'.",
+        "Using 'poder' instead of 'saber' for learned skills ('Sé nadar', not 'Puedo nadar')."
+      ],
+      "slotConstraints": [
+        "[ACTION] takes the infinitive after 'poder' or 'se puede'.",
+        "For 'manage to' after effort, use 'conseguir / lograr + infinitive' instead of 'poder'."
+      ]
+    },
+    {
+      "nodeId": 35,
+      "nodeSlug": "CLARIFICATION_CHECK",
+      "defaultFrame": {
+        "pattern": "espera, ¿quieres decir + [UNCLEAR_POINT]?",
+        "example": "Espera, ¿quieres decir este viernes o el que viene?"
+      },
+      "registerVariants": {
+        "summary": "Use '¿quieres decir...?' (tú) or '¿se refiere a...?' (usted) to verify meaning smoothly.",
+        "casual": "A ver, ¿te refieres a este viernes o al siguiente?",
+        "polite": "Disculpe, ¿se refiere usted a este viernes o al próximo?"
+      },
+      "framingTraps": [
+        "Saying '¿Qué significa tú?' (direct calque of 'What do you mean?').",
+        "Using bare '¿Qué?' to ask someone to repeat (sounds blunt; use '¿Cómo?' or '¿Perdona?')."
+      ],
+      "slotConstraints": [
+        "'Querer decir' takes a noun phrase or 'que + indicative' for [UNCLEAR_POINT].",
+        "'Referirse' always requires 'a' ('¿te refieres a...?')."
+      ]
+    },
+    {
+      "nodeId": 36,
+      "nodeSlug": "SELF_CORRECTION",
+      "defaultFrame": {
+        "pattern": "digo / o sea, [CORRECTION]",
+        "example": "La reunión es el martes... digo, el miércoles."
+      },
+      "registerVariants": {
+        "summary": "Quick 'digo' or 'perdón' fixes slips on the fly; 'mejor dicho' works in formal speech.",
+        "casual": "Es el martes — bueno, no, el miércoles.",
+        "polite": "La reunión es el martes; perdón, quiero decir el miércoles."
+      },
+      "framingTraps": [
+        "Translating 'actually' as 'actualmente' ('actualmente' means 'currently', not 'actually'!).",
+        "Overusing 'significo' for 'I mean' (always 'quiero decir' or 'digo')."
+      ],
+      "slotConstraints": [
+        "[CORRECTION] directly replaces the misspoken phrase with matching syntax.",
+        "Use 'en realidad' or 'la verdad es que' when correcting a misconception rather than a slip of the tongue."
+      ]
+    },
+    {
+      "nodeId": 37,
+      "nodeSlug": "REPHRASING_SUMMARY",
+      "defaultFrame": {
+        "pattern": "en resumen / vamos, que + [CORE_POINT]",
+        "example": "Vamos, que todavía no tenemos el dinero."
+      },
+      "registerVariants": {
+        "summary": "'Vamos, que...' and 'básicamente' dominate Spanish conversation; 'en otras palabras' is more structured.",
+        "casual": "Total, que todavía no hay pasta.",
+        "polite": "En resumidas cuentas, aún no disponemos del presupuesto."
+      },
+      "framingTraps": [
+        "Using 'en conclusión' in casual chat (sounds like a school essay).",
+        "Dropping 'que' after conversational 'vamos' or 'total' when introducing a full clause."
+      ],
+      "slotConstraints": [
+        "[CORE_POINT] takes indicative after 'vamos, que', 'básicamente', and 'en otras palabras'.",
+        "'Vamos' here is a discourse particle ('basically / in short'), not the verb 'to go'."
+      ]
+    },
+    {
+      "nodeId": 38,
+      "nodeSlug": "TOPIC_SHIFT",
+      "defaultFrame": {
+        "pattern": "por cierto / hablando de eso, [NEW_TOPIC]",
+        "example": "Por cierto, ¿qué tal tu piso nuevo?"
+      },
+      "registerVariants": {
+        "summary": "'Por cierto' handles any sudden pivot; 'a propósito de' ties back to something just mentioned.",
+        "casual": "Oye, cambiando de tema, ¿qué tal el piso nuevo?",
+        "polite": "Por cierto, aprovecho para preguntarle qué tal su nuevo piso."
+      },
+      "framingTraps": [
+        "Translating 'by the way' literally as 'por el camino'.",
+        "Using 'hablando de' when there is no logical link to the previous topic (use 'por cierto' instead)."
+      ],
+      "slotConstraints": [
+        "'Por cierto' stands before any question or statement introducing [NEW_TOPIC].",
+        "'Hablando de + noun' requires a topical bridge noun ('Hablando de pisos...')."
+      ]
+    },
+    {
+      "nodeId": 39,
+      "nodeSlug": "BUYING_TIME",
+      "defaultFrame": {
+        "pattern": "a ver... / ¿cómo te diría?",
+        "example": "A ver... pues mira, es que no sabría decirte así de golpe."
+      },
+      "registerVariants": {
+        "summary": "Stacking soft fillers ('a ver...', 'pues...', 'es que...') keeps the floor naturally in Spanish.",
+        "casual": "A ver, pues... déjame pensar un segundo.",
+        "polite": "Bueno, veamos... ¿cómo se lo explicaría?"
+      },
+      "framingTraps": [
+        "Using silent pauses or English 'um/uh' too long (Spanish speakers use 'ehhh...' and 'pues...').",
+        "Translating 'let's see' as 'vamos a ver' every time when crisp 'a ver' is the natural default."
+      ],
+      "slotConstraints": [
+        "No required slots; acts as a turn-holding preface before any substantive clause.",
+        "Intonation stays level or slightly rising to signal you have not finished speaking."
+      ]
+    },
+    {
+      "nodeId": 40,
+      "nodeSlug": "CIRCUMLOCUTION_FILL",
+      "defaultFrame": {
+        "pattern": "ese/esa [CATEGORY] que sirve para + [FUNCTION]",
+        "example": "Ese cacharro de metal que sirve para abrir botellas de vino."
+      },
+      "registerVariants": {
+        "summary": "'Que sirve para' and 'que se usa para' work across all registers; 'cacharro' / 'chisme' are colloquial wildcard nouns in Spain.",
+        "casual": "El chisme ese de metal para abrir el vino, ¿cómo se llama?",
+        "polite": "Ese utensilio metálico que se utiliza para abrir botellas de vino."
+      },
+      "framingTraps": [
+        "Using 'para' without 'que sirve / que se usa' when the clause needs a verb anchor.",
+        "Defaulting to 'cosa' for every object when 'cacharro' (gadget), 'sitio' (place), or 'material' adds clarity."
+      ],
+      "slotConstraints": [
+        "[FUNCTION] takes the infinitive after 'sirve para' or 'se usa para'.",
+        "Demonstrative ('ese / esa') agrees in gender with [CATEGORY]."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,406 @@
+{
+  "$schema": "../schemas/core-os.schema.json",
+  "schemaVersion": "1.0.0",
+  "name": "40-Node Core OS Intent Map",
+  "description": "Language-agnostic inventory of 40 core communicative intents organized across 6 universal functional domains.",
+  "domains": [
+    {
+      "id": 1,
+      "slug": "TIME_ASPECT_PLANS",
+      "title": "Time, Aspect & Plans",
+      "description": "Situating actions in time, duration, completion, habits, transitions, and sequences."
+    },
+    {
+      "id": 2,
+      "slug": "CAUSE_CONTRAST_AGENCY",
+      "title": "Cause, Contrast & Agency",
+      "description": "Linking reasons, goals, obstacles, unintentional mishaps, consequences, comparisons, and dependencies."
+    },
+    {
+      "id": 3,
+      "slug": "STANCE_HEDGING_COGNITION",
+      "title": "Stance, Hedging & Cognition",
+      "description": "Softening opinions, calibrating certainty, reporting information, realizing facts, emphasizing, and ranking preferences."
+    },
+    {
+      "id": 4,
+      "slug": "SOCIAL_NAVIGATION_ACTION",
+      "title": "Social Navigation & Action",
+      "description": "Managing social friction: requests, permission, refusals, proposals, obligations, warnings, and apologies."
+    },
+    {
+      "id": 5,
+      "slug": "HYPOTHETICALS_MODALITY",
+      "title": "Hypotheticals & Modality",
+      "description": "Reasoning about conditions, counterfactuals, past regrets, strict boundaries, and ability or possibility."
+    },
+    {
+      "id": 6,
+      "slug": "CONVERSATIONAL_GLUE_REPAIR",
+      "title": "Conversational Glue & Repair",
+      "description": "Real-time discourse management: clarifying, self-correcting, summarizing, shifting topics, buying time, and circumlocution."
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "slug": "ONGOING_DURATION",
+      "domainId": 1,
+      "job": "Action started in the past and is still happening",
+      "englishGloss": "been doing X for Y",
+      "slots": ["ACTION", "DURATION"],
+      "scenarioPrompt": "Your friend arrives late to a café; you've been sitting there waiting for 40 minutes."
+    },
+    {
+      "id": 2,
+      "slug": "RECENT_COMPLETION",
+      "domainId": 1,
+      "job": "Action finished moments ago",
+      "englishGloss": "just did X",
+      "slots": ["ACTION"],
+      "scenarioPrompt": "Someone asks if you want lunch, but you finished eating five minutes ago."
+    },
+    {
+      "id": 3,
+      "slug": "IMMINENT_ACTION",
+      "domainId": 1,
+      "job": "Action about to happen",
+      "englishGloss": "about to X",
+      "slots": ["ACTION"],
+      "scenarioPrompt": "A coworker calls just as you have your coat on and hand on the front door to leave."
+    },
+    {
+      "id": 4,
+      "slug": "INTERRUPTED_PLAN",
+      "domainId": 1,
+      "job": "Intended to do X, but didn't or got cut off",
+      "englishGloss": "was going to X, but...",
+      "slots": ["INTENDED_ACTION"],
+      "scenarioPrompt": "You planned to call your sister after dinner, but you fell asleep on the couch."
+    },
+    {
+      "id": 5,
+      "slug": "PAST_HABIT",
+      "domainId": 1,
+      "job": "Repeated past action that no longer happens",
+      "englishGloss": "used to X",
+      "slots": ["ACTION", "TIMEFRAME"],
+      "scenarioPrompt": "You pass a basketball court and mention that you played there every weekend in high school."
+    },
+    {
+      "id": 6,
+      "slug": "PAST_EXPERIENCE",
+      "domainId": 1,
+      "job": "Having done something at least once",
+      "englishGloss": "have you ever / I've tried...",
+      "slots": ["ACTION"],
+      "scenarioPrompt": "Friends are talking about winter sports and you ask if anyone has ever tried snowboarding."
+    },
+    {
+      "id": 7,
+      "slug": "CHANGE_OF_STATE",
+      "domainId": 1,
+      "job": "Transition into a new state",
+      "englishGloss": "became / got / ended up...",
+      "slots": ["SUBJECT", "NEW_STATE"],
+      "scenarioPrompt": "You step outside in the evening and notice the air has suddenly turned freezing cold."
+    },
+    {
+      "id": 8,
+      "slug": "TEMPORAL_SEQUENCE",
+      "domainId": 1,
+      "job": "Anchoring one event before, after, or during another",
+      "englishGloss": "before / after / while",
+      "slots": ["EVENT_A", "EVENT_B"],
+      "scenarioPrompt": "You tell your roommate you'll take a shower after you finish answering this email."
+    },
+    {
+      "id": 9,
+      "slug": "DIRECT_CAUSE",
+      "domainId": 2,
+      "job": "Explaining why something happened",
+      "englishGloss": "because / since...",
+      "slots": ["EFFECT", "REASON"],
+      "scenarioPrompt": "You arrive late to a meeting because the metro broke down."
+    },
+    {
+      "id": 10,
+      "slug": "PURPOSE_GOAL",
+      "domainId": 2,
+      "job": "Doing X in order to achieve Y",
+      "englishGloss": "so that / in order to...",
+      "slots": ["ACTION", "GOAL"],
+      "scenarioPrompt": "You explain that you wake up at 6 a.m. so you can beat the morning traffic."
+    },
+    {
+      "id": 11,
+      "slug": "CONTRAST_CONCESSION",
+      "domainId": 2,
+      "job": "Unexpected outcome despite an obstacle",
+      "englishGloss": "even though / although...",
+      "slots": ["OBSTACLE", "OUTCOME"],
+      "scenarioPrompt": "It was pouring rain all afternoon, yet you still went for a run."
+    },
+    {
+      "id": 12,
+      "slug": "ACCIDENTAL_OUTCOME",
+      "domainId": 2,
+      "job": "Unintentional mishap or blame-shifting",
+      "englishGloss": "slipped my mind / dropped",
+      "slots": ["AGENT", "EVENT"],
+      "scenarioPrompt": "You reach the station and realize your keys aren't in your pocket."
+    },
+    {
+      "id": 13,
+      "slug": "RESULT_CONSEQUENCE",
+      "domainId": 2,
+      "job": "Drawing a practical conclusion",
+      "englishGloss": "so / which means...",
+      "slots": ["PREMISE", "RESULT"],
+      "scenarioPrompt": "The last train already left, so you'll have to take a taxi home."
+    },
+    {
+      "id": 14,
+      "slug": "COMPARISON_DEGREE",
+      "domainId": 2,
+      "job": "Measuring X against Y or setting a superlative",
+      "englishGloss": "more X than Y / the most X",
+      "slots": ["ITEM_A", "ITEM_B", "QUALITY"],
+      "scenarioPrompt": "You're comparing two apartments and say the second one is quieter than the first."
+    },
+    {
+      "id": 15,
+      "slug": "DEPENDENCE_FACTOR",
+      "domainId": 2,
+      "job": "Stating that an outcome hinges on a variable",
+      "englishGloss": "it depends on...",
+      "slots": ["OUTCOME", "VARIABLE"],
+      "scenarioPrompt": "A friend asks whether you're going to the beach on Saturday; it depends on the weather."
+    },
+    {
+      "id": 16,
+      "slug": "SOFTENED_OPINION",
+      "domainId": 3,
+      "job": "Sharing a view without sounding absolute",
+      "englishGloss": "I feel like / I'd say...",
+      "slots": ["PROPOSITION"],
+      "scenarioPrompt": "A friend asks what you thought of a new restaurant; you feel it's a bit overpriced."
+    },
+    {
+      "id": 17,
+      "slug": "PARTIAL_AGREEMENT",
+      "domainId": 3,
+      "job": "Validating a point before pivoting",
+      "englishGloss": "I see your point, but...",
+      "slots": ["THEIR_POINT", "COUNTER"],
+      "scenarioPrompt": "A teammate says the new design looks sleek, and you agree, but point out it's hard to read on mobile."
+    },
+    {
+      "id": 18,
+      "slug": "UNCERTAINTY_GUESS",
+      "domainId": 3,
+      "job": "Speculating with low-to-medium confidence",
+      "englishGloss": "might / seems like...",
+      "slots": ["EVENT"],
+      "scenarioPrompt": "Dark clouds roll in and you guess it might rain before you get home."
+    },
+    {
+      "id": 19,
+      "slug": "REALIZATION",
+      "domainId": 3,
+      "job": "Noticing or remembering something on the spot",
+      "englishGloss": "realized / noticed",
+      "slots": ["FACT"],
+      "scenarioPrompt": "Halfway to the airport you suddenly realize your passport is still on the kitchen table."
+    },
+    {
+      "id": 20,
+      "slug": "REPORTED_INFO",
+      "domainId": 3,
+      "job": "Passing along secondhand info",
+      "englishGloss": "apparently / they said...",
+      "slots": ["SOURCE", "CLAIM"],
+      "scenarioPrompt": "You heard from a neighbor that the bakery down the street is closing next month."
+    },
+    {
+      "id": 21,
+      "slug": "EMPHASIS_INTENSITY",
+      "domainId": 3,
+      "job": "Dialing up or down how much something matters",
+      "englishGloss": "barely / totally",
+      "slots": ["TARGET", "DEGREE"],
+      "scenarioPrompt": "After an exhausting week, you tell a friend you barely slept last night."
+    },
+    {
+      "id": 22,
+      "slug": "PREFERENCE_RANKING",
+      "domainId": 3,
+      "job": "Choosing X over Y",
+      "englishGloss": "I'd rather / I prefer...",
+      "slots": ["OPTION_A", "OPTION_B"],
+      "scenarioPrompt": "Someone asks if you want to eat out or cook; you'd rather stay in and cook tonight."
+    },
+    {
+      "id": 23,
+      "slug": "POLITE_REQUEST",
+      "domainId": 4,
+      "job": "Asking someone to do something with low friction",
+      "englishGloss": "would you mind...",
+      "slots": ["ACTION"],
+      "scenarioPrompt": "The room is stuffy and you ask the person sitting near the window to open it."
+    },
+    {
+      "id": 24,
+      "slug": "PERMISSION_CHECK",
+      "domainId": 4,
+      "job": "Asking if it's okay to do something",
+      "englishGloss": "mind if I...?",
+      "slots": ["ACTION"],
+      "scenarioPrompt": "You're at a busy café and ask a stranger if you can take the empty chair at their table."
+    },
+    {
+      "id": 25,
+      "slug": "SOFT_REFUSAL",
+      "domainId": 4,
+      "job": "Declining an offer without sounding blunt",
+      "englishGloss": "I'd love to, but...",
+      "slots": ["INVITATION", "EXCUSE"],
+      "scenarioPrompt": "A friend invites you out for drinks tonight, but you're exhausted."
+    },
+    {
+      "id": 26,
+      "slug": "SUGGESTION_PIVOT",
+      "domainId": 4,
+      "job": "Proposing a plan or changing direction",
+      "englishGloss": "let's just / how about...",
+      "slots": ["PROPOSAL"],
+      "scenarioPrompt": "The restaurant you wanted has an hour-long wait, so you suggest grabbing tacos next door instead."
+    },
+    {
+      "id": 27,
+      "slug": "OBLIGATION_NEED",
+      "domainId": 4,
+      "job": "Expressing what must or needs to be done",
+      "englishGloss": "have to / need to",
+      "slots": ["AGENT", "TASK"],
+      "scenarioPrompt": "You check your watch and tell your friends you have to leave early to catch your flight."
+    },
+    {
+      "id": 28,
+      "slug": "ADVICE_WARNING",
+      "domainId": 4,
+      "job": "Telling someone what they should or shouldn't do",
+      "englishGloss": "you'd better...",
+      "slots": ["RECIPIENT", "ACTION"],
+      "scenarioPrompt": "Your friend has a bad cough and you advise them to see a doctor soon."
+    },
+    {
+      "id": 29,
+      "slug": "APOLOGY_REPAIR",
+      "domainId": 4,
+      "job": "Owning a mistake or smoothing over friction",
+      "englishGloss": "sorry for / my bad",
+      "slots": ["OFFENSE"],
+      "scenarioPrompt": "You forgot to reply to a friend's message for three days and want to apologize."
+    },
+    {
+      "id": 30,
+      "slug": "OPEN_CONDITION",
+      "domainId": 5,
+      "job": "Real-world cause and effect",
+      "englishGloss": "if X happens, Y",
+      "slots": ["CONDITION", "RESULT"],
+      "scenarioPrompt": "You tell your friend that if you finish work early, you'll meet them at the park."
+    },
+    {
+      "id": 31,
+      "slug": "COUNTERFACTUAL",
+      "domainId": 5,
+      "job": "Imagining a different present",
+      "englishGloss": "if I had X, I would Y",
+      "slots": ["UNREAL_COND", "OUTCOME"],
+      "scenarioPrompt": "You're stuck in a busy week and say that if you had more free time, you'd learn to surf."
+    },
+    {
+      "id": 32,
+      "slug": "PAST_REGRET",
+      "domainId": 5,
+      "job": "Hindsight or wishing the past went differently",
+      "englishGloss": "should have / if I'd known",
+      "slots": ["PAST_ACTION"],
+      "scenarioPrompt": "It starts pouring and you regret not bringing an umbrella."
+    },
+    {
+      "id": 33,
+      "slug": "BOUNDARY_CONDITION",
+      "domainId": 5,
+      "job": "Setting a strict limit",
+      "englishGloss": "as long as / unless / only if",
+      "slots": ["CONDITION", "OUTCOME"],
+      "scenarioPrompt": "You agree to lend your car to your brother as long as he fills up the tank."
+    },
+    {
+      "id": 34,
+      "slug": "ABILITY_POSSIBILITY",
+      "domainId": 5,
+      "job": "Expressing whether something is doable or allowed",
+      "englishGloss": "can / manage to",
+      "slots": ["AGENT", "ACTION"],
+      "scenarioPrompt": "Someone asks if you can pay by card at a small street stall."
+    },
+    {
+      "id": 35,
+      "slug": "CLARIFICATION_CHECK",
+      "domainId": 6,
+      "job": "Asking someone to repeat or confirm meaning",
+      "englishGloss": "wait, did you mean...?",
+      "slots": ["UNCLEAR_POINT"],
+      "scenarioPrompt": "A colleague gives a quick date for the deadline and you want to confirm whether they meant this Friday or next."
+    },
+    {
+      "id": 36,
+      "slug": "SELF_CORRECTION",
+      "domainId": 6,
+      "job": "Fixing what you just said mid-stream",
+      "englishGloss": "I mean / actually...",
+      "slots": ["CORRECTION"],
+      "scenarioPrompt": "You say the meeting is on Tuesday, then immediately catch yourself and correct it to Wednesday."
+    },
+    {
+      "id": 37,
+      "slug": "REPHRASING_SUMMARY",
+      "domainId": 6,
+      "job": "Explaining your point a simpler way",
+      "englishGloss": "basically / in other words...",
+      "slots": ["CORE_POINT"],
+      "scenarioPrompt": "After a long explanation of a budget delay, you boil it down to: we don't have the money yet."
+    },
+    {
+      "id": 38,
+      "slug": "TOPIC_SHIFT",
+      "domainId": 6,
+      "job": "Pivoting to a new or related subject",
+      "englishGloss": "speaking of / by the way...",
+      "slots": ["NEW_TOPIC"],
+      "scenarioPrompt": "You're chatting about travel and suddenly remember to ask how their new apartment is."
+    },
+    {
+      "id": 39,
+      "slug": "BUYING_TIME",
+      "domainId": 6,
+      "job": "Holding the floor while thinking",
+      "englishGloss": "let's see / how do I put this...",
+      "slots": [],
+      "scenarioPrompt": "Someone asks for your honest take on a tricky decision and you need a second to gather your thoughts."
+    },
+    {
+      "id": 40,
+      "slug": "CIRCUMLOCUTION_FILL",
+      "domainId": 6,
+      "job": "Describing an unknown word by category or function",
+      "englishGloss": "that thing you use to...",
+      "slots": ["CATEGORY", "FUNCTION"],
+      "scenarioPrompt": "You forget the word for 'corkscrew' at dinner and describe it as the metal tool you use to open wine bottles."
+    }
+  ]
+}

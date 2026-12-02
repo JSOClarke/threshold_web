@@ -1,4 +1,5 @@
 import React from "react";
+import { getReadingFlowBarColor } from "@/lib/coverageMetrics";
 
 interface CatalogueFlowBarProps {
   flowPct: number;
@@ -12,7 +13,7 @@ export const CatalogueFlowBar: React.FC<CatalogueFlowBarProps> = ({
 }) => (
   <div className="flex h-2 w-full overflow-hidden rounded-full bg-slate-100">
     <div
-      className={`h-full bg-emerald-500 transition-all duration-300 ${learnFlowPct > 0 ? "" : "rounded-r-full"}`}
+      className={`h-full ${getReadingFlowBarColor(flowPct)} transition-all duration-300 ${learnFlowPct > 0 ? "" : "rounded-r-full"}`}
       style={{ width: `${Math.min(100, flowPct)}%` }}
     />
     {learnFlowPct > 0 && (

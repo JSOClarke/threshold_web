@@ -1,0 +1,854 @@
+{
+  "$schema": "../../schemas/language-module.schema.json",
+  "schemaVersion": "1.0.0",
+  "languageCode": "ja-JP",
+  "name": "Japanese",
+  "nativeName": "日本語",
+  "notes": "Standard Tokyo Japanese. Default frames show plain (dictionary/casual) form unless politeness is intrinsic to the intent, with explicit casual and polite register variants.",
+  "registers": ["casual", "neutral", "polite"],
+  "implementations": [
+    {
+      "nodeId": 1,
+      "nodeSlug": "ONGOING_DURATION",
+      "defaultFrame": {
+        "pattern": "[DURATION] + [ACTION]",
+        "example": "40分待っている。"
+      },
+      "registerVariants": {
+        "summary": "Shift the auxiliary いる for register: 〜てる (casual) vs. 〜ています (polite).",
+        "casual": "40分待ってる。",
+        "polite": "40分待っています。"
+      },
+      "framingTraps": [
+        "Hunting for a separate 'have been' tense marker instead of plain 〜ている.",
+        "Overusing 〜間 (40分間) when duration is already obvious from context."
+      ],
+      "slotConstraints": [
+        "[ACTION] takes て-form + いる.",
+        "For pure existence (being somewhere), use plain non-past (ここに40分いる)."
+      ]
+    },
+    {
+      "nodeId": 2,
+      "nodeSlug": "RECENT_COMPLETION",
+      "defaultFrame": {
+        "pattern": "[ACTION] + たばかり",
+        "example": "さっき食べたばかりだ。"
+      },
+      "registerVariants": {
+        "summary": "Attach だ/∅ in casual speech and です in polite speech; 〜たところ emphasizes literally moments ago.",
+        "casual": "今食べたばっか。",
+        "polite": "ちょうど今食べたところです。"
+      },
+      "framingTraps": [
+        "Using ただ ('only') to translate English 'just' ('ただ食べた' means 'I merely ate').",
+        "Using non-past verb before ばかり (must be た-form for recent completion)."
+      ],
+      "slotConstraints": [
+        "[ACTION] must be in past plain form (た-form) before ばかり or ところ.",
+        "〜たばかり reflects subjective recency (minutes or even months); 〜たところ is strictly objective seconds/minutes."
+      ]
+    },
+    {
+      "nodeId": 3,
+      "nodeSlug": "IMMINENT_ACTION",
+      "defaultFrame": {
+        "pattern": "ちょうど + [ACTION] + ところ",
+        "example": "ちょうど今出るところだ。"
+      },
+      "registerVariants": {
+        "summary": "Plain 〜ところだ for casual; 〜ところです for polite; 〜ようとしている emphasizes the very brink of action.",
+        "casual": "今ちょうど出るとこ！",
+        "polite": "ちょうどこれから出るところです。"
+      },
+      "framingTraps": [
+        "Using た-form instead of dictionary form before ところ (出たところ means 'just left', not 'about to leave').",
+        "Translating 'about to' with 〜について ('about/regarding')."
+      ],
+      "slotConstraints": [
+        "[ACTION] takes the non-past dictionary form (る-form) before ところ.",
+        "Add ちょうど or 今から to sharpen the immediacy."
+      ]
+    },
+    {
+      "nodeId": 4,
+      "nodeSlug": "INTERRUPTED_PLAN",
+      "defaultFrame": {
+        "pattern": "[INTENDED_ACTION] + つもりだったけど、...",
+        "example": "姉に電話するつもりだったけど、ソファで寝ちゃった。"
+      },
+      "registerVariants": {
+        "summary": "Use 〜つもりだったけど (casual) or 〜つもりだったんですが (polite); 〜ようと思っていた softens the commitment.",
+        "casual": "電話しようと思ってたんだけど、寝落ちしちゃった。",
+        "polite": "お電話するつもりだったのですが、うっかり眠ってしまいました。"
+      },
+      "framingTraps": [
+        "Using present 〜つもりだ instead of past 〜つもりだった for an abandoned plan.",
+        "Ending abruptly without the trailing けど / が pivot into what actually happened."
+      ],
+      "slotConstraints": [
+        "[INTENDED_ACTION] takes dictionary form before つもりだった, or volitional form (〜よう) before と思っていた.",
+        "Follow with けど / が to introduce the interruption."
+      ]
+    },
+    {
+      "nodeId": 5,
+      "nodeSlug": "PAST_HABIT",
+      "defaultFrame": {
+        "pattern": "[TIMEFRAME] + よく + [ACTION + ていた]",
+        "example": "高校の頃、毎週末ここでよくバスケをしていた。"
+      },
+      "registerVariants": {
+        "summary": "Combine よく with past progressive 〜ていた (casual 〜てた / polite 〜ていました); 〜ものだ adds nostalgia.",
+        "casual": "高校のとき、毎週末ここでバスケしてたんだよね。",
+        "polite": "高校時代、毎週末こちらでよくバスケをしていました。"
+      },
+      "framingTraps": [
+        "Using plain past 〜た alone without よく or 〜ていた (sounds like a one-time event rather than a recurring habit).",
+        "Translating 'used to' with 使う ('to use')."
+      ],
+      "slotConstraints": [
+        "[ACTION] takes て-form + いた to express repeated past states/habits.",
+        "[TIMEFRAME] usually appears first with の頃 / のとき / 時代."
+      ]
+    },
+    {
+      "nodeId": 6,
+      "nodeSlug": "PAST_EXPERIENCE",
+      "defaultFrame": {
+        "pattern": "[ACTION] + たことがある",
+        "example": "スノボをやったことがある？"
+      },
+      "registerVariants": {
+        "summary": "Shift ある to あります for polite; drop が casually (やったことある？).",
+        "casual": "スノボやったことある？",
+        "polite": "スノーボードをされたことはありますか。"
+      },
+      "framingTraps": [
+        "Using dictionary form instead of た-form before ことがある (する + ことがある means 'sometimes do', not 'have ever done'!).",
+        "Over-inserting いつか for 'ever' (not needed in Japanese)."
+      ],
+      "slotConstraints": [
+        "[ACTION] must be in past plain form (た-form) before ことがある.",
+        "Negate with たことがない ('have never done')."
+      ]
+    },
+    {
+      "nodeId": 7,
+      "nodeSlug": "CHANGE_OF_STATE",
+      "defaultFrame": {
+        "pattern": "[SUBJECT] + が + [NEW_STATE] + なる",
+        "example": "急にすごく寒くなった。"
+      },
+      "registerVariants": {
+        "summary": "Use 〜なった (casual) / 〜なりました (polite); add 〜てきた for gradual ongoing transition.",
+        "casual": "うわ、急にめっちゃ寒くなってきた。",
+        "polite": "急に冷え込んでまいりましたね。"
+      },
+      "framingTraps": [
+        "Putting に after an い-adjective ('寒いになる' is ungrammatical — must be 寒くなる).",
+        "Omitting 〜てきた when describing a change unfolding right now."
+      ],
+      "slotConstraints": [
+        "い-adjectives drop い and add く + なる (寒くなる); な-adjectives and nouns take に + なる (静かになる).",
+        "For verb-to-state change ('came to be able to'), use dictionary form + ようになる."
+      ]
+    },
+    {
+      "nodeId": 8,
+      "nodeSlug": "TEMPORAL_SEQUENCE",
+      "defaultFrame": {
+        "pattern": "[EVENT_A] + た後で / てから、 [EVENT_B]",
+        "example": "このメールを返し終わってから、シャワーを浴びるね。"
+      },
+      "registerVariants": {
+        "summary": "〜てから focuses on the natural next step; 〜た後で is neutral chronological 'after'; 〜前に is 'before'.",
+        "casual": "メール返してからシャワー浴びるわ。",
+        "polite": "こちらのメールを返信してから、シャワーを浴びます。"
+      },
+      "framingTraps": [
+        "Using past tense before 前に ('食べた前に' is wrong — 前に ALWAYS takes dictionary form, even in the past!).",
+        "Using non-past before 後で ('食べる後で' is wrong — 後で requires た-form or noun + の)."
+      ],
+      "slotConstraints": [
+        "For 'after': [EVENT_A] takes て-form + から, or た-form + 後で.",
+        "For 'before': [EVENT_A] always takes non-past dictionary form + 前に regardless of main-clause tense."
+      ]
+    },
+    {
+      "nodeId": 9,
+      "nodeSlug": "DIRECT_CAUSE",
+      "defaultFrame": {
+        "pattern": "[REASON] + から / ので、 [EFFECT]",
+        "example": "地下鉄が止まったので、会議に遅れました。"
+      },
+      "registerVariants": {
+        "summary": "から is subjective/direct (casual); ので is objective/softer (preferred in polite apologies and explanations).",
+        "casual": "地下鉄が止まっちゃったから遅れた。",
+        "polite": "地下鉄が運転見合わせになったため、遅刻いたしました。"
+      },
+      "framingTraps": [
+        "Putting [EFFECT] before [REASON] like English 'I was late because...' (Japanese puts [REASON] first by default).",
+        "Using から in formal apologies, which can sound defensive compared to ので or ため."
+      ],
+      "slotConstraints": [
+        "With nouns/な-adjectives, から attaches to だ (雨だから) while ので attaches to な (雨なので).",
+        "For noun causes, 〜のせいで implies blame/negative result; 〜のおかげで implies gratitude."
+      ]
+    },
+    {
+      "nodeId": 10,
+      "nodeSlug": "PURPOSE_GOAL",
+      "defaultFrame": {
+        "pattern": "[GOAL] + ために / ように、 [ACTION]",
+        "example": "朝の渋滞を避けるために、6時に起きている。"
+      },
+      "registerVariants": {
+        "summary": "Put [GOAL] before [ACTION]; shift main verb politeness (起きている / 起きています).",
+        "casual": "渋滞を避けるために6時に起きてるんだ。",
+        "polite": "朝の混雑を避けるため、毎朝6時に起きております。"
+      },
+      "framingTraps": [
+        "Using ために with a non-volitional / potential verb ('渋滞に巻き込まれないために' -> prefer ように for non-volitional goals).",
+        "Placing [GOAL] after [ACTION] in English order."
+      ],
+      "slotConstraints": [
+        "Use dictionary form + ために when [GOAL] is a volitional action by the same subject.",
+        "Use dictionary/potential/negative form + ように when [GOAL] is non-volitional or has a different subject."
+      ]
+    },
+    {
+      "nodeId": 11,
+      "nodeSlug": "CONTRAST_CONCESSION",
+      "defaultFrame": {
+        "pattern": "[OBSTACLE] + のに、 [OUTCOME]",
+        "example": "午後ずっと土砂降りだったのに、走りに行った。"
+      },
+      "registerVariants": {
+        "summary": "のに carries surprise/frustration; けれど / ても is more neutral.",
+        "casual": "めっちゃ土砂降りだったのに走りに行ったよ。",
+        "polite": "強い雨が降っていたにもかかわらず、走りに行きました。"
+      },
+      "framingTraps": [
+        "Using のに with imperatives, requests, or suggestions in [OUTCOME] (use けど / ても instead).",
+        "Forgetting な before のに for nouns and な-adjectives (雨なのに, not 雨のに)."
+      ],
+      "slotConstraints": [
+        "[OBSTACLE] takes plain form before のに (nouns/な-adjectives add な).",
+        "For hypothetical 'even if', switch to て-form + も (雨が降っても)."
+      ]
+    },
+    {
+      "nodeId": 12,
+      "nodeSlug": "ACCIDENTAL_OUTCOME",
+      "defaultFrame": {
+        "pattern": "[OBJECT] + を + [ACTION + てしまう]",
+        "example": "鍵を忘れてしまった。"
+      },
+      "registerVariants": {
+        "summary": "Contract てしまう to ちゃう/ちゃった in casual speech; use てしまいました in polite speech.",
+        "casual": "鍵、忘れちゃった。",
+        "polite": "鍵を忘れてしまいました。"
+      },
+      "framingTraps": [
+        "Using plain past tense (忘れた), which sounds flat and matter-of-fact rather than regrettable or accidental.",
+        "Explicitly naming [AGENT] (私は) when the speaker is obviously the subject."
+      ],
+      "slotConstraints": [
+        "[ACTION] takes て-form + しまう (or で-form + しまう -> じゃう in casual).",
+        "Works identically for both transitive (忘れちゃった) and intransitive (壊れちゃった) verbs."
+      ],
+      "slotMapping": {
+        "EVENT": ["OBJECT", "ACTION"]
+      }
+    },
+    {
+      "nodeId": 13,
+      "nodeSlug": "RESULT_CONSEQUENCE",
+      "defaultFrame": {
+        "pattern": "[PREMISE]。だから / というわけで、 [RESULT]",
+        "example": "終電もう行っちゃった。だからタクシーで帰るしかないね。"
+      },
+      "registerVariants": {
+        "summary": "だから is casual/direct; そのため / ですので is polite; つまり draws a tight logical conclusion.",
+        "casual": "終電逃したから、タクシーで帰るしかないな。",
+        "polite": "終電が終わってしまいましたので、タクシーで帰ることにします。"
+      },
+      "framingTraps": [
+        "Overusing だから in polite conversation (can sound blunt or impatient; prefer ですので or そのため).",
+        "Using そして ('and then') when expressing a logical consequence rather than a sequence."
+      ],
+      "slotConstraints": [
+        "[PREMISE] completes before だから / ですので, or links directly via ので into [RESULT].",
+        "Pair [RESULT] with 〜しかない ('have no choice but') for practical forced conclusions."
+      ]
+    },
+    {
+      "nodeId": 14,
+      "nodeSlug": "COMPARISON_DEGREE",
+      "defaultFrame": {
+        "pattern": "[ITEM_A] + のほうが + [ITEM_B] + より + [QUALITY]",
+        "example": "2つ目の部屋のほうが1つ目より静かだ。"
+      },
+      "registerVariants": {
+        "summary": "Add です for polite; for superlatives use [GROUP] の中で [ITEM_A] が一番 [QUALITY].",
+        "casual": "2つ目のほうが1つ目より静かだね。",
+        "polite": "2つ目の物件のほうが、1つ目よりも静かです。"
+      },
+      "framingTraps": [
+        "Adding もっと ('more') in basic A-vs-B comparisons when のほうが...より already encodes 'more' (もっと means 'even more').",
+        "Attaching より to [ITEM_A] instead of the baseline [ITEM_B]."
+      ],
+      "slotConstraints": [
+        "より always marks the baseline [ITEM_B]; のほうが marks the higher-degree [ITEM_A].",
+        "In questions between two choices, use どっちのほうが (casual) / どちらのほうが (polite)."
+      ]
+    },
+    {
+      "nodeId": 15,
+      "nodeSlug": "DEPENDENCE_FACTOR",
+      "defaultFrame": {
+        "pattern": "[OUTCOME] + は + [VARIABLE] + 次第 / による",
+        "example": "土曜日に海に行くかは天気次第だ。"
+      },
+      "registerVariants": {
+        "summary": "〜次第 (noun + 次第) is crisp and idiomatic; 〜による / 〜によって変わる works with any variable.",
+        "casual": "海行くかどうかは天気次第かな。",
+        "polite": "土曜日の予定は天気次第でございます / 天気によります。"
+      },
+      "framingTraps": [
+        "Trying to translate 'it depends' with a pronoun ('それはよる' — just say 場合による or 天気次第).",
+        "Adding の between [VARIABLE] and 次第 (attach 次第 directly to the noun: 天気次第)."
+      ],
+      "slotConstraints": [
+        "[VARIABLE] is a noun attaching directly to 次第, or followed by に + よる.",
+        "For 'it depends on whether...', use [CLAUSE] かどうかによる."
+      ]
+    },
+    {
+      "nodeId": 16,
+      "nodeSlug": "SOFTENED_OPINION",
+      "defaultFrame": {
+        "pattern": "[PROPOSITION] + 気がする / んじゃないかな",
+        "example": "ちょっと高い気がするな。"
+      },
+      "registerVariants": {
+        "summary": "気がする ('I get the feeling') and と思う ('I think') soften assertions; かな adds a gentle reflective tone.",
+        "casual": "ちょっと高めな気がするかな。",
+        "polite": "少しお値段が高めのように感じます。"
+      },
+      "framingTraps": [
+        "Stating a bare adjective ('高いです') when giving a critique, which can feel blunt in Japanese.",
+        "Using 私は思います at the start like English 'I think...' (always sentence-final と思う / 気がする)."
+      ],
+      "slotConstraints": [
+        "[PROPOSITION] takes plain modifier form before 気がする (い-adj stays plain; な-adj takes な; nouns take の).",
+        "Softening adverbs like ちょっと / 少し almost always co-occur with critical opinions."
+      ]
+    },
+    {
+      "nodeId": 17,
+      "nodeSlug": "PARTIAL_AGREEMENT",
+      "defaultFrame": {
+        "pattern": "[THEIR_POINT] + のはわかるけど、 [COUNTER]",
+        "example": "デザインがすっきりしてるのはわかるけど、スマホだとちょっと読みにくいかも。"
+      },
+      "registerVariants": {
+        "summary": "Validate with 確かに...けど ('certainly... but') before introducing [COUNTER] softly.",
+        "casual": "確かにオシャレなんだけど、スマホだと見づらいんだよね。",
+        "polite": "おっしゃる通り洗練されていますが、モバイルでは少し読みにくいかもしれません。"
+      },
+      "framingTraps": [
+        "Starting with でも ('But...') before acknowledging [THEIR_POINT].",
+        "Making [COUNTER] too categorical instead of hedging with かも / ちょっと."
+      ],
+      "slotConstraints": [
+        "[THEIR_POINT] is nominalized with のはわかる or framed with 確かに〜が / けど.",
+        "In polite speech, 確かに + polite clause + が is the gold-standard diplomatic pivot."
+      ]
+    },
+    {
+      "nodeId": 18,
+      "nodeSlug": "UNCERTAINTY_GUESS",
+      "defaultFrame": {
+        "pattern": "[EVENT] + かもしれない / そうだ",
+        "example": "家に着く前に雨が降るかもしれない。"
+      },
+      "registerVariants": {
+        "summary": "Contract かもしれない to かも in casual speech; use かもしれません in polite speech.",
+        "casual": "帰る前に雨降りそう / 降るかも。",
+        "polite": "帰宅前に雨が降るかもしれません。"
+      },
+      "framingTraps": [
+        "Confusing appearance そうだ (verb stem + そうだ: 降りそうだ = 'looks about to rain') with hearsay そうだ (plain form + そうだ: 降るそうだ = 'I heard it will rain').",
+        "Using だ before かもしれない for nouns/な-adjectives (雨かもしれない, never 雨だかもしれない)."
+      ],
+      "slotConstraints": [
+        "[EVENT] takes plain form before かもしれない (drop だ on nouns and な-adjectives).",
+        "Use verb stem + そうだ when guessing from direct visual evidence (dark clouds -> 降りそう)."
+      ]
+    },
+    {
+      "nodeId": 19,
+      "nodeSlug": "REALIZATION",
+      "defaultFrame": {
+        "pattern": "[FACT] + ことに気づいた / あっ、...",
+        "example": "あっ、パスポートをテーブルに置いてきたことに今気づいた！"
+      },
+      "registerVariants": {
+        "summary": "Spoken real-time realization often uses an interjection (あっ！) + 〜てしまった / ことに気づいた.",
+        "casual": "やばい、パスポート家に忘れた！今気づいた！",
+        "polite": "パスポートをテーブルに置いたままだったことに、今気づきました。"
+      },
+      "framingTraps": [
+        "Using わかる ('understand') instead of 気づく ('notice/realize').",
+        "Forgetting to nominalize a verb clause with ことに before 気づく."
+      ],
+      "slotConstraints": [
+        "気づく marks its target with に (noun + に気づく, or plain clause + ことに気づく).",
+        "Pair with 今 or さっき to emphasize sudden on-the-spot realization."
+      ]
+    },
+    {
+      "nodeId": 20,
+      "nodeSlug": "REPORTED_INFO",
+      "defaultFrame": {
+        "pattern": "[SOURCE] + によると、 [CLAIM] + そうだ / らしい",
+        "example": "近所の人によると、あのパン屋、来月閉まるらしいよ。"
+      },
+      "registerVariants": {
+        "summary": "〜らしい and 〜って (casual quotative) dominate conversation; 〜そうだ / 〜とのことです are more formal.",
+        "casual": "近所の人が言ってたんだけど、あのパン屋来月閉まるって。",
+        "polite": "近隣の方のお話ですと、あのパン屋さんは来月閉店されるそうです。"
+      },
+      "framingTraps": [
+        "Omitting the hearsay marker at the end (stating [CLAIM] as a bare fact makes you sound like the eyewitness).",
+        "Using verb stem + そうだ instead of plain form + そうだ for reported info."
+      ],
+      "slotConstraints": [
+        "[SOURCE] attaches to によると or の話では.",
+        "[CLAIM] takes plain form before そうだ / らしい / って (keep だ on nouns/な-adjectives before そうだ, drop だ before らしい)."
+      ]
+    },
+    {
+      "nodeId": 21,
+      "nodeSlug": "EMPHASIS_INTENSITY",
+      "defaultFrame": {
+        "pattern": "[DEGREE] + [TARGET]",
+        "example": "昨夜はほとんど寝られなかった。"
+      },
+      "registerVariants": {
+        "summary": "Scale down with ほとんど〜ない / 全然〜ない (barely/not at all); scale up with めっちゃ / すごく / 本当に.",
+        "casual": "昨日マジでほとんど寝れてない。",
+        "polite": "昨晩はほとんど眠れませんでした。"
+      },
+      "framingTraps": [
+        "Forgetting negative concord: ほとんど (barely), 全然 (not at all), and あまり (not very) require a negative verb at the end!",
+        "Using めっちゃ or マジで in formal/polite settings (use 非常に or 本当に instead)."
+      ],
+      "slotConstraints": [
+        "Negative polarity adverbs (ほとんど, あまり, 全然, めったに) must pair with a negative predicate for [TARGET].",
+        "Place [DEGREE] directly before the modified adjective or verb."
+      ]
+    },
+    {
+      "nodeId": 22,
+      "nodeSlug": "PREFERENCE_RANKING",
+      "defaultFrame": {
+        "pattern": "[OPTION_B] + より + [OPTION_A] + のほうがいい",
+        "example": "外で食べるより、今日は家で作るほうがいいな。"
+      },
+      "registerVariants": {
+        "summary": "のほうがいい is the natural everyday choice frame; むしろ / どちらかというと softens a preference.",
+        "casual": "外食より家で作りたい気分かな。",
+        "polite": "今夜は外食よりも、自宅で料理をするほうがよろしいかと思います。"
+      },
+      "framingTraps": [
+        "Overusing 好む ('prefer' — sounds stiff/written in casual Japanese compared to のほうがいい).",
+        "Using た-form instead of dictionary form when expressing a general preference (作るほうがいい vs. 作ったほうがいい = advice)."
+      ],
+      "slotConstraints": [
+        "[OPTION_A] takes dictionary form (or noun) + のほうがいい; [OPTION_B] is marked with より.",
+        "Add どちらかというと ('if I had to choose') to sound polite and non-pushy."
+      ]
+    },
+    {
+      "nodeId": 23,
+      "nodeSlug": "POLITE_REQUEST",
+      "defaultFrame": {
+        "pattern": "[ACTION] + てもらえる？ / ていただけますか",
+        "example": "ちょっと窓を開けてもらえますか。"
+      },
+      "registerVariants": {
+        "summary": "Scale politeness with the benefactive auxiliary: てくれる？ (casual) -> てもらえますか (polite) -> ていただけますか (formal).",
+        "casual": "ごめん、窓開けてくれる？",
+        "polite": "恐れ入りますが、窓を少し開けていただけますでしょうか。"
+      },
+      "framingTraps": [
+        "Using 〜てください with superiors or strangers (sounds like an instruction rather than a polite request).",
+        "Dropping the softener ちょっと or すみません before the request."
+      ],
+      "slotConstraints": [
+        "[ACTION] takes て-form before もらえる / くれる / いただける.",
+        "Adding negative question 〜てもらえませんか makes the request even softer and lower-friction."
+      ]
+    },
+    {
+      "nodeId": 24,
+      "nodeSlug": "PERMISSION_CHECK",
+      "defaultFrame": {
+        "pattern": "[ACTION] + てもいい？ / てもいいですか",
+        "example": "すみません、この椅子、使ってもいいですか。"
+      },
+      "registerVariants": {
+        "summary": "〜てもいい？ (casual), 〜てもいいですか (standard polite), 〜てもよろしいでしょうか (formal).",
+        "casual": "ここ座っていい？",
+        "polite": "失礼ですが、こちらの椅子をお借りしてもよろしいでしょうか。"
+      },
+      "framingTraps": [
+        "Using できますか ('am I able to?') when asking social permission instead of 〜てもいいですか.",
+        "Forgetting すみません / 失礼ですが when approaching a stranger."
+      ],
+      "slotConstraints": [
+        "[ACTION] takes て-form + もいい (casual speech often drops も: 使っていい？).",
+        "For negative permission ('is it okay if I don't...?'), use 〜なくてもいいですか."
+      ]
+    },
+    {
+      "nodeId": 25,
+      "nodeSlug": "SOFT_REFUSAL",
+      "defaultFrame": {
+        "pattern": "[EXCUSE] + から、ちょっと…",
+        "example": "今日はちょっと疲れてて…"
+      },
+      "registerVariants": {
+        "summary": "Trail off with ちょっと… and omit the explicit refusal verb across both casual and polite registers.",
+        "casual": "行きたいんだけど、今日はちょっと…",
+        "polite": "せっかくですが、今日はちょっと都合が悪くて…"
+      },
+      "framingTraps": [
+        "Explicitly saying 'No' (いいえ) or 'I can't' (行けません), which feels harsh in Japanese.",
+        "Finishing the sentence with a hard period instead of trailing off."
+      ],
+      "slotConstraints": [
+        "Pairs an incomplete て-form or けど clause with ちょっと, intentionally omitting the actual refusal verb.",
+        "[INVITATION] is acknowledged implicitly via 行きたいんだけど or せっかくですが."
+      ]
+    },
+    {
+      "nodeId": 26,
+      "nodeSlug": "SUGGESTION_PIVOT",
+      "defaultFrame": {
+        "pattern": "[PROPOSAL] + ない？ / のはどう？",
+        "example": "代わりに隣のタコス屋に行かない？"
+      },
+      "registerVariants": {
+        "summary": "Negative question 〜ない？ / 〜ませんか is softer and more inviting than volitional 〜ましょう.",
+        "casual": "じゃあ隣のタコス屋にしようよ！",
+        "polite": "よろしければ、お隣のタコスのお店にしませんか。"
+      },
+      "framingTraps": [
+        "Using 〜ましょう when proposing an unproven pivot (assumes agreement; 〜ませんか / 〜はどうですか leaves room to decline).",
+        "Forgetting a pivot marker like 代わりに ('instead') or いっそ ('might as well')."
+      ],
+      "slotConstraints": [
+        "[PROPOSAL] takes negative non-past (ない？ / ませんか) or noun + にする (タコスにしない？).",
+        "Use 〜たらどう？ only for suggesting what the other person should do, not joint plans."
+      ]
+    },
+    {
+      "nodeId": 27,
+      "nodeSlug": "OBLIGATION_NEED",
+      "defaultFrame": {
+        "pattern": "[TASK] + なければならない / なきゃ",
+        "example": "飛行機に間に合うように、もう出なきゃ。"
+      },
+      "registerVariants": {
+        "summary": "Casual speech heavily contracts なければならない to 〜なきゃ or 〜ないと; polite speech uses 〜なければなりません / 〜ないといけません.",
+        "casual": "ごめん、もう行かないと！",
+        "polite": "飛行機の時間がありますので、そろそろ失礼しなければなりません。"
+      },
+      "framingTraps": [
+        "Pronouncing full なければなりません in casual friend conversations (sounds robotic/textbook).",
+        "Over-stating [AGENT] (私は) when the obligation is obviously on the speaker."
+      ],
+      "slotConstraints": [
+        "[TASK] takes negative stem (ない-form minus い) + ければならない (or ないと).",
+        "In casual speech, dropping the second half (もう行かなきゃ / 行かないと) is completely standard."
+      ]
+    },
+    {
+      "nodeId": 28,
+      "nodeSlug": "ADVICE_WARNING",
+      "defaultFrame": {
+        "pattern": "[ACTION] + たほうがいい",
+        "example": "早めに病院に行ったほうがいいよ。"
+      },
+      "registerVariants": {
+        "summary": "〜たほうがいい is direct advice (can feel pushy to superiors); 〜たらどうですか / 〜をおすすめします soften it.",
+        "casual": "その咳、早く病院行ったほうがいいよ。",
+        "polite": "お早めに一度病院で診てもらわれたほうがよろしいかと思います。"
+      },
+      "framingTraps": [
+        "Using 〜たほうがいい directly to a boss or elder without heavy softening (sounds like lecturing).",
+        "Using dictionary form instead of た-form for affirmative advice (行くほうがいい is preference, 行ったほうがいい is advice!)."
+      ],
+      "slotConstraints": [
+        "Affirmative advice uses た-form + ほうがいい; negative warning ('better not') uses ない-form + ほうがいい.",
+        "[RECIPIENT] is usually omitted in direct 2nd-person advice."
+      ]
+    },
+    {
+      "nodeId": 29,
+      "nodeSlug": "APOLOGY_REPAIR",
+      "defaultFrame": {
+        "pattern": "[OFFENSE] + て、ごめん / すみません",
+        "example": "返信が遅くなって、本当にごめん！"
+      },
+      "registerVariants": {
+        "summary": "Scale apology strictly by relationship: ごめん (friends) -> すみません (neutral) -> 申し訳ありません (formal/business).",
+        "casual": "返事めっちゃ遅れてごめんね！",
+        "polite": "お返事が遅くなり、大変申し訳ございません。"
+      },
+      "framingTraps": [
+        "Using ごめんなさい in business/formal settings (sounds childish; use 申し訳ございません).",
+        "Omitting the て-form cause before the apology when repairing a specific mistake."
+      ],
+      "slotConstraints": [
+        "[OFFENSE] takes て-form (遅くなって) or noun + で (遅刻で) right before the apology.",
+        "Adding 本当に / 大変 calibrates sincerity."
+      ]
+    },
+    {
+      "nodeId": 30,
+      "nodeSlug": "OPEN_CONDITION",
+      "defaultFrame": {
+        "pattern": "[CONDITION] + たら、 [RESULT]",
+        "example": "仕事が早く終わったら、公園で合流しよう。"
+      },
+      "registerVariants": {
+        "summary": "〜たら is the safest all-purpose 'if/when' across registers; 〜ば and 〜なら have narrower constraints.",
+        "casual": "早く終わったら公園で会おうよ。",
+        "polite": "仕事が早く終わりましたら、公園でお会いしましょう。"
+      },
+      "framingTraps": [
+        "Using 〜と for volitional future plans ('早く終わると公園で会おう' is ungrammatical — と only works for natural/automatic results).",
+        "Confusing たら (once/if completed) with なら (given that/topic-based 'if')."
+      ],
+      "slotConstraints": [
+        "[CONDITION] takes た-form + ら (for verbs, adjectives, and nouns alike).",
+        "[RESULT] can freely be a suggestion, request, command, or future action after 〜たら."
+      ]
+    },
+    {
+      "nodeId": 31,
+      "nodeSlug": "COUNTERFACTUAL",
+      "defaultFrame": {
+        "pattern": "もし + [UNREAL_COND] + たら、 [OUTCOME] + のに",
+        "example": "もしもっと時間があったら、サーフィンを習うのに。"
+      },
+      "registerVariants": {
+        "summary": "Pair もし + 〜たら / 〜ば with sentence-final のに (or だろうに) to mark the present as unreal.",
+        "casual": "もっと時間があればサーフィン習えるのになあ。",
+        "polite": "もう少し時間に余裕がありましたら、サーフィンを習いたいところなのですが。"
+      },
+      "framingTraps": [
+        "Omitting のに at the end (without のに, the sentence reads as an open future condition rather than an unreal wish!).",
+        "Trying to conjugate a special 'would' verb ending."
+      ],
+      "slotConstraints": [
+        "[UNREAL_COND] takes たら or ば conditional form.",
+        "[OUTCOME] ends in plain form + のに (or のになあ) to signal counterfactual contrast with reality."
+      ]
+    },
+    {
+      "nodeId": 32,
+      "nodeSlug": "PAST_REGRET",
+      "defaultFrame": {
+        "pattern": "[PAST_ACTION] + ばよかった",
+        "example": "傘を持ってくればよかった。"
+      },
+      "registerVariants": {
+        "summary": "〜ばよかった / 〜たらよかった expresses 'should have'; add のに for stronger sighing regret.",
+        "casual": "うわ、傘持ってくればよかったなあ。",
+        "polite": "傘を持参すればよかったです。"
+      },
+      "framingTraps": [
+        "Using 〜たほうがいい (which means 'you should do X now', not past regret 'I should have done X').",
+        "Forgetting to negate for 'shouldn't have' (言わなければよかった = shouldn't have said)."
+      ],
+      "slotConstraints": [
+        "[PAST_ACTION] takes conditional ば-form (or たら-form) + よかった.",
+        "Works identically for self-regret and hindsight ('もっと早く知っていればよかった' = if only I'd known)."
+      ]
+    },
+    {
+      "nodeId": 33,
+      "nodeSlug": "BOUNDARY_CONDITION",
+      "defaultFrame": {
+        "pattern": "[CONDITION] + 限り / さえ〜ば、 [OUTCOME]",
+        "example": "ガソリンを満タンにしてくれさえすれば、車を貸してあげる。"
+      },
+      "registerVariants": {
+        "summary": "〜さえ〜ば ('as long as / only if'), 〜ない限り ('unless'), and 〜ならいいよ (casual condition).",
+        "casual": "ガソリン満タンにしてくれるなら、車貸していいよ。",
+        "polite": "ガソリンを満タンにしていただける限り、お貸しできます。"
+      },
+      "framingTraps": [
+        "Using だけ ('only') alone without a conditional ending (〜さえ〜ば encodes the strict boundary cleanly).",
+        "Using affirmative 限り when you mean 'unless' (must be negative 〜ない限り)."
+      ],
+      "slotConstraints": [
+        "For 'as long as': verb stem/て-form + さえすれば (or plain form + 限り).",
+        "For 'unless': negative plain form + 限り (雨が降らない限り = unless it rains)."
+      ]
+    },
+    {
+      "nodeId": 34,
+      "nodeSlug": "ABILITY_POSSIBILITY",
+      "defaultFrame": {
+        "pattern": "[ACTION] + ことができる / られる",
+        "example": "ここでカードで払えますか。"
+      },
+      "registerVariants": {
+        "summary": "Potential verb form (払える / 払えます) is the spoken default; 〜ことができる is slightly more formal/written.",
+        "casual": "ここ、カード使える？",
+        "polite": "こちらではクレジットカードでお支払いいただけますか。"
+      },
+      "framingTraps": [
+        "Using を with potential verbs in formal speech (potential forms canonically mark their object with が: カードが使える).",
+        "Using できる for 'manage to' when 〜てなんとかできた or ようやく〜た captures the effort."
+      ],
+      "slotConstraints": [
+        "Group 1 verbs shift -u to -e + る (払う -> 払える); Group 2 verbs replace る with られる (食べる -> 食べられる, casual 食べれる).",
+        "[AGENT] is omitted for general availability ('can one pay by card here?')."
+      ]
+    },
+    {
+      "nodeId": 35,
+      "nodeSlug": "CLARIFICATION_CHECK",
+      "defaultFrame": {
+        "pattern": "ちょっと待って、 [UNCLEAR_POINT] + ってこと？",
+        "example": "ちょっと待って、今週の金曜日ってこと？それとも来週？"
+      },
+      "registerVariants": {
+        "summary": "〜ってこと？ (casual) and 〜ということでしょうか (polite) check meaning without sounding confrontational.",
+        "casual": "えっ、今週の金曜って意味？",
+        "polite": "念のため確認ですが、今週の金曜日ということでしょうか。"
+      },
+      "framingTraps": [
+        "Translating 'What do you mean?' literally as 何を意味しますか (unnatural; use どういうことですか).",
+        "Asking はい？ or え？ flatly without softening when speaking to colleagues."
+      ],
+      "slotConstraints": [
+        "[UNCLEAR_POINT] takes plain form directly before ってこと？ or ということでしょうか.",
+        "Adding 念のため ('just to be sure') makes workplace clarification frictionless."
+      ]
+    },
+    {
+      "nodeId": 36,
+      "nodeSlug": "SELF_CORRECTION",
+      "defaultFrame": {
+        "pattern": "じゃなくて / っていうか、 [CORRECTION]",
+        "example": "会議は火曜日…あ、じゃなくて水曜日だ。"
+      },
+      "registerVariants": {
+        "summary": "じゃなくて fixes a factual slip instantly; 失礼しました、...です handles polite/business self-repairs.",
+        "casual": "火曜…あ、ごめん、水曜だった。",
+        "polite": "会議は火曜日…失礼いたしました、水曜日です。"
+      },
+      "framingTraps": [
+        "Translating 'actually' as 実際に (use いや、実は or じゃなくて depending on whether it's a slip or a nuance shift).",
+        "Over-explaining the mistake instead of cleanly replacing with じゃなくて."
+      ],
+      "slotConstraints": [
+        "じゃなくて directly negates the just-spoken item and slots in [CORRECTION] immediately after.",
+        "っていうか ('or rather') softens a re-framing rather than a hard factual error."
+      ]
+    },
+    {
+      "nodeId": 37,
+      "nodeSlug": "REPHRASING_SUMMARY",
+      "defaultFrame": {
+        "pattern": "つまり / 要するに、 [CORE_POINT] + ってこと",
+        "example": "要するに、まだ予算が足りないってことだよ。"
+      },
+      "registerVariants": {
+        "summary": "つまり and 要するに work across all registers; close with ってこと (casual) or ということです (polite).",
+        "casual": "まあ要するに、まだお金がないってこと。",
+        "polite": "要するに、現時点では予算が確保できていないということです。"
+      },
+      "framingTraps": [
+        "Omitting the closing nominalizer ってこと / ということです (leaving the summary floating without a wrap-up frame).",
+        "Using 結論として ('in conclusion') in everyday speech."
+      ],
+      "slotConstraints": [
+        "[CORE_POINT] takes plain form before ってこと / ということです.",
+        "言い換えると ('in other words') substitutes cleanly when rephrasing rather than condensing."
+      ]
+    },
+    {
+      "nodeId": 38,
+      "nodeSlug": "TOPIC_SHIFT",
+      "defaultFrame": {
+        "pattern": "ところで / そういえば、 [NEW_TOPIC]",
+        "example": "そういえば、新しいアパートはどう？"
+      },
+      "registerVariants": {
+        "summary": "そういえば ('speaking of which / now that you mention it') feels organic; ところで is a cleaner, more deliberate pivot.",
+        "casual": "あ、そういえば新しい部屋どう？",
+        "polite": "話が変わりますが、新しいお住まいはいかがですか。"
+      },
+      "framingTraps": [
+        "Using ところで mid-conversation too abruptly with friends (そういえば or 話は変わるけど feels much smoother).",
+        "Using そういえば when announcing a planned agenda shift (use ところで or 話は変わりますが)."
+      ],
+      "slotConstraints": [
+        "Stands sentence-initial before [NEW_TOPIC], often preceded by あっ in casual speech.",
+        "Mark the new topic noun with は (新しいアパートは...)."
+      ]
+    },
+    {
+      "nodeId": 39,
+      "nodeSlug": "BUYING_TIME",
+      "defaultFrame": {
+        "pattern": "えーっと… / うーん、なんていうか…",
+        "example": "うーん、なんていうか…ちょっと難しいですね。"
+      },
+      "registerVariants": {
+        "summary": "えーっと / うーん hold the floor casually; そうですね… / ええと… are polished polite fillers.",
+        "casual": "んー、なんて言ったらいいかな…",
+        "polite": "そうですね…どのように申し上げればよろしいでしょうか…"
+      },
+      "framingTraps": [
+        "Using あのー for thinking pauses (あのー is for getting someone's attention or hesitating before a request; えーっと / そうですね buys thinking time).",
+        "Going completely silent without a floor-holding filler, which signals you yielded the turn."
+      ],
+      "slotConstraints": [
+        "No required slots; stands at the start of a turn while formulating the main clause.",
+        "Elongate the final vowel (えーっと、そうですねー) with level pitch to signal you are still holding the floor."
+      ]
+    },
+    {
+      "nodeId": 40,
+      "nodeSlug": "CIRCUMLOCUTION_FILL",
+      "defaultFrame": {
+        "pattern": "[FUNCTION] + ときに使う + [CATEGORY]",
+        "example": "ワインを開けるときに使う、金属のあれ。"
+      },
+      "registerVariants": {
+        "summary": "Place the entire [FUNCTION] clause BEFORE [CATEGORY] (head-final relative clause); あれ / やつ work as casual wildcards.",
+        "casual": "ワインの栓を開けるときに使う、あの金属のやつ。",
+        "polite": "ワインのボトルを開ける際に使う、金属製の道具なのですが。"
+      },
+      "framingTraps": [
+        "Using English head-initial order ('道具、ワインを開けるために' — Japanese relative clauses ALWAYS precede the noun!).",
+        "Inserting a relative pronoun like 'which/that' (Japanese has none — attach the plain verb directly before the noun)."
+      ],
+      "slotConstraints": [
+        "[FUNCTION] is a plain-form verb clause directly modifying ときに使う or ための, placed BEFORE [CATEGORY].",
+        "Use あの〜やつ (casual) or 〜もの / 〜道具 (polite) as fallback [CATEGORY] nouns."
+      ]
+    }
+  ]
+}

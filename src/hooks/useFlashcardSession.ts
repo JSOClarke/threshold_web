@@ -27,6 +27,7 @@ export function useFlashcardSession(userId: string, language = "es") {
 
   const loadCards = useCallback(async () => {
     setLoading(true);
+    enrichingRef.current.clear();
     try {
       const [dueCards, totalDue, qSummary] = await Promise.all([
         fetchDueFlashcards(userId, 20, language),
@@ -70,7 +71,7 @@ export function useFlashcardSession(userId: string, language = "es") {
       const card = cards[i];
       if (
         card &&
-        card.sentence.startsWith("Esta palabra está") &&
+        (!card.sentence || card.sentence.startsWith("Esta palabra está")) &&
         !enrichingRef.current.has(card.canonical_id)
       ) {
         enrichingRef.current.add(card.canonical_id);

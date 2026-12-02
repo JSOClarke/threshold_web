@@ -30,6 +30,30 @@ rt {
   ruby-position: over;
 }
 
+p[data-hint-max-tier="1"] {
+  line-height: 2.25 !important;
+}
+
+p[data-hint-max-tier="2"] {
+  line-height: 2.6 !important;
+}
+
+[data-hint-overlay] {
+  transform: translateX(calc(-50% + var(--hint-dx, 0px))) translateY(calc(var(--hint-tier, 0) * -1.25em));
+}
+
+[data-hint-overlay][data-hint-tier="1"]::after,
+[data-hint-overlay][data-hint-tier="2"]::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: calc(50% - var(--hint-dx, 0px));
+  width: 1px;
+  height: calc(var(--hint-tier, 0) * 1.15em);
+  background: rgba(148, 163, 184, 0.45);
+  pointer-events: none;
+}
+
 .token-selected {
   background-color: #111111 !important;
   color: #B8FF01 !important;

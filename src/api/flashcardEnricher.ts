@@ -1,5 +1,18 @@
 import { fetchCanonicalSentences, fetchIPlusOneSentences } from "@/api/sentence.api";
-import type { UserFlashcard } from "@/types/flashcard.types";
+import type { FlashcardSentenceCandidate, UserFlashcard } from "@/types/flashcard.types";
+
+function toCandidates(list: any[], canonicalId: string, fallbackLemma: string, isI1: boolean): FlashcardSentenceCandidate[] {
+  const seen = new Set<string>();
+  const out: FlashcardSentenceCandidate[] = [];
+  for (const m of list) {
+    const s = String(m?.sentence || "").trim();
+    if (!s || seen.has(s)) continue;
+    seen.add(s);
+    const surface = m.tokens?.find((t: any) => t.canonical_id === canonicalId)?.surface || fallbackLemma;
+    out.push({ sentence: s, surface, source_context: m.source_context || null, is_i_plus_one: isI1 });
+  }
+  return out;
+}
 
 export async function enrichFlashcardSentence(
   card: UserFlashcard,
@@ -8,42 +21,35 @@ export async function enrichFlashcardSentence(
   const isPlaceholder = !card.sentence ||
     card.sentence.startsWith("Esta palabra está") ||
     card.sentence.startsWith("Ce mot est");
-  if (card.is_i_plus_one || (!isPlaceholder && card.sentence)) {
+  if ((card.sentence_candidates && card.sentence_candidates.length > 0) || (!isPlaceholder && card.sentence)) {
     return card;
   }
 
   try {
-    // 1. Try to find a comprehensible i+1 sentence (where all other words are known)
-    const i1List = await fetchIPlusOneSentences(card.canonical_id, userId, undefined, 1);
-    if (i1List.length > 0) {
-      const match = i1List[0];
-      const surface =
-        match.tokens.find((t) => t.canonical_id === card.canonical_id)?.surface ||
-        card.target_lemma;
+    const i1List = await fetchIPlusOneSentences(card.canonical_id, userId, undefined, 6);
+    let candidates = toCandidates(i1List, card.canonical_id, card.target_lemma, true);
 
-      return {
-        ...card,
-        sentence: match.sentence,
-        target_surface: surface,
-        source_context: match.source_context || card.source_context,
-        is_i_plus_one: true,
-      };
+    if (candidates.length < 3) {
+      const canonList = await fetchCanonicalSentences(card.canonical_id, undefined, 6);
+      const extra = toCandidates(canonList, card.canonical_id, card.target_lemma, false);
+      const seen = new Set(candidates.map((c) => c.sentence));
+      for (const c of extra) {
+        if (!seen.has(c.sentence)) {
+          seen.add(c.sentence);
+          candidates.push(c);
+        }
+      }
     }
 
-    // 2. Fallback to any authentic sentence in the sentence bank
-    const canonList = await fetchCanonicalSentences(card.canonical_id, undefined, 1);
-    if (canonList.length > 0) {
-      const match = canonList[0];
-      const surface =
-        match.tokens.find((t) => t.canonical_id === card.canonical_id)?.surface ||
-        card.target_lemma;
-
+    if (candidates.length > 0) {
+      const first = candidates[0];
       return {
         ...card,
-        sentence: match.sentence,
-        target_surface: surface,
-        source_context: match.source_context || card.source_context,
-        is_i_plus_one: false,
+        sentence: first.sentence,
+        target_surface: first.surface,
+        source_context: first.source_context || card.source_context,
+        is_i_plus_one: first.is_i_plus_one,
+        sentence_candidates: candidates,
       };
     }
   } catch (err) {

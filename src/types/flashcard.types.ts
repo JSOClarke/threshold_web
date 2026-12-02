@@ -1,14 +1,24 @@
 export type ReviewSessionMode = "auto" | "recognition" | "cloze";
 export type CardDisplayMode = "recognition" | "cloze";
 
+export interface FlashcardSentenceCandidate {
+  sentence: string;
+  surface: string;
+  source_context: string | null;
+  is_i_plus_one: boolean;
+}
+
 export interface UserFlashcard {
   id: string;
   user_id: string;
   canonical_id: string;
   sentence: string;
+  sentence_candidates?: FlashcardSentenceCandidate[];
   target_surface: string;
   target_lemma: string;
   target_pos: string | null;
+  cefr?: string | null;
+  global_rank?: number | null;
   english_definition: string;
   definitions?: string[];
   language?: string;
@@ -16,6 +26,9 @@ export interface UserFlashcard {
   source_context: string | null;
   level: number;
   interval_days: number;
+  stability?: number;
+  difficulty?: number;
+  lapses?: number;
   due_at: string;
   review_count: number;
   consecutive_correct: number;

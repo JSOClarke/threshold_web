@@ -23,12 +23,25 @@ export async function loadOrFetchEpubBook(bookId: string, userId?: string | null
   return book;
 }
 
+function hasStaleJaIds(cached: Record<number, ParsedBlockResult> | null): boolean {
+  if (!cached) return false;
+  for (const blk of Object.values(cached)) {
+    for (const tok of blk?.tokens || []) {
+      const id = tok.canonical?.id || tok.canonical?.canonical_id || "";
+      if (id.startsWith("jmdict:") || id === "026d82ff-c010-5df6-af73-31867a391e3c") return true;
+    }
+  }
+  return false;
+}
+
 export async function loadCachedOrRemoteChapter(
   bookId: string, chapterIndex: number, userId?: string | null
 ): Promise<Record<number, ParsedBlockResult> | null> {
   let cached = await loadParsedChapter(bookId, chapterIndex);
+  if (hasStaleJaIds(cached)) cached = null;
   if ((!cached || Object.keys(cached).length === 0) && userId) {
     cached = await fetchRemoteParsedChapter(userId, bookId, chapterIndex);
+    if (hasStaleJaIds(cached)) cached = null;
     if (cached && Object.keys(cached).length > 0) await saveParsedChapter(bookId, chapterIndex, cached);
   }
   return cached;

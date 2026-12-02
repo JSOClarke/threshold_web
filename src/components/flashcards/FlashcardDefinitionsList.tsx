@@ -74,17 +74,13 @@ export const FlashcardDefinitionsList: React.FC<FlashcardDefinitionsListProps> =
 
   return (
     <div className="space-y-2 pt-1">
-      <ol className="space-y-1.5 font-sans">
+      <ol className="space-y-2">
         {visibleList.map((def, idx) => (
           <li key={idx} className="flex items-start gap-2.5 text-sm sm:text-base leading-snug">
-            <span className="font-mono text-[11px] font-bold text-[#666666] bg-[#EEEEEC] border border-[#D8D8D4] px-1.5 py-0.5 select-none shrink-0 mt-0.5">
+            <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-slate-200/80 text-[11px] font-medium text-slate-600 select-none">
               {idx + 1}
             </span>
-            <span
-              className={`text-[#111111] ${
-                idx === 0 ? "font-semibold" : "font-normal text-[#333333]"
-              }`}
-            >
+            <span className={idx === 0 ? "font-medium text-slate-900" : "text-slate-600"}>
               {def}
             </span>
           </li>
@@ -94,9 +90,9 @@ export const FlashcardDefinitionsList: React.FC<FlashcardDefinitionsListProps> =
         <button
           type="button"
           onClick={() => setShowAll((prev) => !prev)}
-          className="font-mono text-xs text-[#555555] hover:text-[#111111] underline underline-offset-4 decoration-[#888888] cursor-pointer pt-1"
+          className="text-xs font-medium text-slate-500 hover:text-slate-900 underline underline-offset-4 cursor-pointer pt-1"
         >
-          {showAll ? "Show fewer senses" : `+ View ${remainingCount} more senses`}
+          {showAll ? "Show fewer senses" : `View ${remainingCount} more senses`}
         </button>
       )}
     </div>

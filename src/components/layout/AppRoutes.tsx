@@ -7,6 +7,7 @@ import { DictionaryPage } from "@/pages/DictionaryPage";
 import { InspectorPage } from "@/pages/InspectorPage";
 import { LandingPage } from "@/pages/LandingPage";
 import { EpubReaderPage } from "@/pages/EpubReaderPage";
+import { OutputNodesPage } from "@/pages/OutputNodesPage";
 import { AdminImportPage } from "@/pages/AdminImportPage";
 import { FlashcardReviewPage } from "@/pages/FlashcardReviewPage";
 import { WorkPage } from "@/pages/WorkPage";
@@ -51,6 +52,7 @@ export const AppRoutes: React.FC<AppRoutesProps> = ({
       <Route path="/catalogue" element={<CataloguePage mode="catalogue" {...sharedCataloguePageProps} />} />
       <Route path="/epub" element={<EpubReaderPage user={user} userId={user?.id} activeLanguage={activeLanguage} statusMap={statusMap} onSetWordStatus={onSetWordStatus} onRequireAuth={onRequireAuth} />} />
       <Route path="/epub/:bookId" element={<EpubReaderPage user={user} userId={user?.id} activeLanguage={activeLanguage} statusMap={statusMap} onSetWordStatus={onSetWordStatus} onRequireAuth={onRequireAuth} />} />
+      <Route path="/output" element={<OutputNodesPage userId={user?.id} activeLanguage={activeLanguage} />} />
       <Route path="/guide" element={<Navigate to="/" replace />} />
       <Route path="/saved" element={<CataloguePage mode="saved" {...sharedCataloguePageProps} />} />
       <Route

@@ -5,6 +5,7 @@ import { FeedbackHub } from "@/components/layout/FeedbackHub";
 import { TopNavBar } from "@/components/layout/TopNavBar";
 import { ReadflowTopNav } from "@/redesign/components/ReadflowTopNav";
 import { AppRoutes } from "@/components/layout/AppRoutes";
+import { AppToastHost } from "@/components/layout/AppToastHost";
 import { ReaderAuthGate } from "@/components/views/ReaderAuthGate";
 import { useAuth } from "@/hooks/useAuth";
 import { useCatalogueData } from "@/hooks/useCatalogueData";
@@ -143,6 +144,7 @@ export const App: React.FC = () => {
       {!isPreview && <FeedbackHub activeLanguage={activeLanguage} userId={auth.user?.id} />}
 
       <AuthModal isOpen={authModalOpen} onClose={() => setAuthModalOpen(false)} onSignIn={auth.signIn} onSignUp={auth.signUp} />
+      <AppToastHost />
     </div>
   );
 };

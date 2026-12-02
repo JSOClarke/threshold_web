@@ -1,7 +1,7 @@
+import { defaultFsrsState, scheduleFsrs, type FsrsRating } from "@/lib/fsrs";
 import { supabase } from "@/lib/supabase";
+import { showToast } from "@/lib/toast";
 import type { CreateFlashcardPayload, FlashcardQueueSummary, UserFlashcard } from "@/types/flashcard.types";
-
-const INTERVALS = [1, 3, 7, 14, 30, 60];
 
 function normalizeDynamicCard(row: any, userId: string): UserFlashcard {
   const defs = Array.isArray(row.definitions) && row.definitions.length > 0
@@ -17,121 +17,122 @@ function normalizeDynamicCard(row: any, userId: string): UserFlashcard {
     target_surface: String(row.target_surface || row.target_lemma || ""),
     target_lemma: String(row.target_lemma || ""),
     target_pos: row.target_pos ? String(row.target_pos) : null,
+    cefr: row.cefr ? String(row.cefr) : null,
+    global_rank: row.global_rank != null ? Number(row.global_rank) : null,
     english_definition: primaryDef,
     definitions: defs,
     language: row.language ? String(row.language) : undefined,
     source_media_title: row.source_media_title ? String(row.source_media_title) : null,
     source_context: row.source_context ? String(row.source_context) : null,
-    level: Number(row.level || row.srs_level || 1), interval_days: Number(row.interval_days || row.srs_interval_days || 1),
+    level: Number(row.level || row.srs_level || 1),
+    interval_days: Number(row.interval_days ?? row.srs_interval_days ?? 0),
+    stability: Number(row.stability ?? row.srs_stability ?? 0),
+    difficulty: Number(row.difficulty ?? row.srs_difficulty ?? 5.0),
+    lapses: Number(row.lapses ?? row.srs_lapses ?? 0),
     due_at: String(row.due_at || row.srs_due_at || new Date().toISOString()),
-    review_count: Number(row.review_count || row.srs_review_count || 0),
-    consecutive_correct: Number(row.consecutive_correct || row.srs_consecutive_correct || 0),
-    last_reviewed_at: row.last_reviewed_at ? String(row.last_reviewed_at) : null, is_i_plus_one: Boolean(row.is_i_plus_one),
+    review_count: Number(row.review_count ?? row.srs_review_count ?? 0),
+    consecutive_correct: Number(row.consecutive_correct ?? row.srs_consecutive_correct ?? 0),
+    last_reviewed_at: row.last_reviewed_at || row.srs_last_reviewed_at ? String(row.last_reviewed_at || row.srs_last_reviewed_at) : null,
+    is_i_plus_one: Boolean(row.is_i_plus_one),
   };
 }
 
-export async function fetchDueFlashcards(userId: string, limit = 20, language = "es"): Promise<UserFlashcard[]> {
-  const { data: vocabRows, error: vErr } = await supabase
-    .from("user_vocabulary")
-    .select(
-      `id, canonical_id, srs_level, srs_interval_days, srs_due_at, srs_review_count, srs_consecutive_correct, canonical_lexical_entity!inner (language, lemma, pos, definitions)`
-    )
-    .eq("user_id", userId)
-    .eq("canonical_lexical_entity.language", language)
-    .eq("status", "learning")
-    .lte("srs_due_at", new Date().toISOString())
-    .order("srs_review_count", { ascending: false })
-    .order("srs_due_at", { ascending: true })
-    .limit(limit);
+const CLE_JOIN = "canonical_lexical_entity!inner (language, lemma, pos, definitions, lexical_ranking (source, rank, cefr))";
+const FSRS_COLS = `id, canonical_id, srs_level, srs_interval_days, srs_stability, srs_difficulty, srs_lapses, srs_due_at, srs_review_count, srs_consecutive_correct, srs_last_reviewed_at, ${CLE_JOIN}`;
+const BASE_COLS = `id, canonical_id, srs_level, srs_interval_days, srs_due_at, srs_review_count, srs_consecutive_correct, srs_last_reviewed_at, ${CLE_JOIN}`;
 
+function extractRankAndLevel(rankings: any[]): { cefr: string | null; rank: number | null } {
+  const list = Array.isArray(rankings) ? rankings : [];
+  const cefrRow = list.find((r) => r?.cefr);
+  const rankRow = list.find((r) => (r?.source === "jpdb" || r?.source === "tubelex_v2025" || r?.source === "tubelex_ja" || r?.source === "lexique383") && r?.rank > 0)
+    || list.find((r) => r?.rank > 0);
+  return { cefr: cefrRow?.cefr ? String(cefrRow.cefr) : null, rank: rankRow?.rank ? Number(rankRow.rank) : null };
+}
+
+export async function fetchDueFlashcards(userId: string, limit = 20, language = "es"): Promise<UserFlashcard[]> {
+  const query = (cols: string) =>
+    supabase.from("user_vocabulary").select(cols)
+      .eq("user_id", userId).eq("canonical_lexical_entity.language", language)
+      .eq("status", "learning").lte("srs_due_at", new Date().toISOString())
+      .order("srs_due_at", { ascending: true }).limit(limit);
+
+  let { data: vocabRows, error: vErr } = await query(FSRS_COLS);
+  if (vErr && String(vErr.code || "") === "42703") {
+    const fb = await query(BASE_COLS);
+    vocabRows = fb.data;
+    vErr = fb.error;
+  }
   if (vErr || !vocabRows) return [];
   return vocabRows.map((r: any) => {
     const cle = r.canonical_lexical_entity || {};
     const lemma = String(cle.lemma || r.canonical_id);
-    const rawDefs = Array.isArray(cle.definitions) && cle.definitions.length > 0
-      ? cle.definitions.map(String).filter((d: string) => d.trim().length > 0)
-      : [];
-    const def = rawDefs[0] || "";
-
+    const rawDefs = Array.isArray(cle.definitions) ? cle.definitions.map(String).filter((d: string) => d.trim()) : [];
+    const { cefr, rank } = extractRankAndLevel(cle.lexical_ranking);
     return normalizeDynamicCard({
-      card_id: r.id,
-      canonical_id: r.canonical_id,
-      sentence: "",
-      target_surface: lemma,
-      target_lemma: lemma,
-      target_pos: cle.pos,
-      english_definition: def,
-      definitions: rawDefs,
-      language: cle.language || language,
-      level: Number(r.srs_level || 1),
-      interval_days: Number(r.srs_interval_days || 1),
-      due_at: r.srs_due_at,
-      review_count: Number(r.srs_review_count || 0),
-      consecutive_correct: Number(r.srs_consecutive_correct || 0),
-      is_i_plus_one: false,
+      card_id: r.id, canonical_id: r.canonical_id, sentence: "",
+      target_surface: lemma, target_lemma: lemma, target_pos: cle.pos, cefr, global_rank: rank,
+      english_definition: rawDefs[0] || "", definitions: rawDefs, language: cle.language || language,
+      level: Number(r.srs_level || 1), interval_days: Number(r.srs_interval_days ?? 0),
+      stability: Number(r.srs_stability ?? 0), difficulty: Number(r.srs_difficulty ?? 5.0),
+      lapses: Number(r.srs_lapses ?? 0), due_at: r.srs_due_at,
+      review_count: Number(r.srs_review_count || 0), consecutive_correct: Number(r.srs_consecutive_correct || 0),
+      last_reviewed_at: r.srs_last_reviewed_at || null, is_i_plus_one: false,
     }, userId);
   });
 }
 
 export async function fetchFlashcardQueueSummary(userId: string): Promise<FlashcardQueueSummary> {
-  const { data, error } = await supabase.rpc("get_flashcard_queue_summary", {
-    p_user_id: userId,
-  });
+  const { data, error } = await supabase.rpc("get_flashcard_queue_summary", { p_user_id: userId });
   if (!error && Array.isArray(data) && data[0]) {
-    return {
-      dueReviews: Number(data[0].due_reviews || 0),
-      newUnstarted: Number(data[0].new_unstarted || 0),
-      totalLearning: Number(data[0].total_learning || 0),
-    };
+    return { dueReviews: Number(data[0].due_reviews || 0), newUnstarted: Number(data[0].new_unstarted || 0), totalLearning: Number(data[0].total_learning || 0) };
   }
   return { dueReviews: 0, newUnstarted: 0, totalLearning: 0 };
 }
 
 export async function fetchDueCardCount(userId: string): Promise<number> {
-  const summary = await fetchFlashcardQueueSummary(userId);
-  if (summary.totalLearning > 0) {
-    return summary.dueReviews + Math.min(summary.newUnstarted, Math.max(20 - summary.dueReviews, 0));
-  }
+  const s = await fetchFlashcardQueueSummary(userId);
+  if (s.totalLearning > 0) return s.dueReviews + Math.min(s.newUnstarted, Math.max(20 - s.dueReviews, 0));
   const { data } = await supabase.rpc("get_due_flashcard_count");
   return typeof data === "number" ? data : 0;
 }
 
-export async function submitFlashcardReview(card: UserFlashcard, isCorrect: boolean): Promise<UserFlashcard> {
-  const { data: rpcData, error: rpcError } = await supabase.rpc("submit_flashcard_review", {
-    p_canonical_id: card.canonical_id,
-    p_is_correct: isCorrect,
-  });
-
-  if (!rpcError && rpcData) {
-    return {
-      ...card,
-      level: Number(rpcData.srs_level || 1),
-      interval_days: Number(rpcData.srs_interval_days || 1),
-      due_at: String(rpcData.srs_due_at || new Date().toISOString()),
-      review_count: Number(rpcData.srs_review_count || card.review_count + 1),
-      consecutive_correct: Number(rpcData.srs_consecutive_correct || 0),
-      last_reviewed_at: rpcData.srs_last_reviewed_at ? String(rpcData.srs_last_reviewed_at) : null,
-    };
-  }
-
+export async function submitFlashcardReview(card: UserFlashcard, ratingOrCorrect: FsrsRating | boolean): Promise<UserFlashcard> {
+  const rating: FsrsRating = typeof ratingOrCorrect === "boolean" ? (ratingOrCorrect ? 3 : 1) : ratingOrCorrect;
+  const isCorrect = rating >= 2;
+  const next = scheduleFsrs({
+    ...defaultFsrsState(card.interval_days, card.review_count),
+    stability: card.stability && card.stability > 0 ? card.stability : card.interval_days,
+    difficulty: card.difficulty ?? 5.0, lapses: card.lapses ?? 0, lastReviewedAt: card.last_reviewed_at,
+  }, rating);
   const nextLevel = isCorrect ? Math.min(card.level + 1, 6) : 1;
-  const nextInterval = isCorrect ? INTERVALS[nextLevel - 1] : 1;
-  const dueAt = new Date();
-  if (isCorrect) dueAt.setDate(dueAt.getDate() + nextInterval);
-  else dueAt.setMinutes(dueAt.getMinutes() + 10);
 
-  const updates = {
-    srs_level: nextLevel,
-    srs_interval_days: nextInterval,
-    srs_due_at: dueAt.toISOString(),
-    srs_review_count: card.review_count + 1,
-    srs_consecutive_correct: isCorrect ? card.consecutive_correct + 1 : 0,
-    last_reviewed_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
+  const baseUpdates = {
+    srs_level: nextLevel, srs_interval_days: Math.max(1, next.intervalDays), srs_due_at: next.dueAt,
+    srs_review_count: next.reps, srs_consecutive_correct: isCorrect ? card.consecutive_correct + 1 : 0,
+    srs_last_reviewed_at: next.lastReviewedAt, updated_at: next.lastReviewedAt,
   };
+  const fsrsUpdates = { ...baseUpdates, srs_stability: next.stability, srs_difficulty: next.difficulty, srs_lapses: next.lapses };
 
-  await supabase.from("user_vocabulary").update(updates).eq("user_id", card.user_id).eq("canonical_id", card.canonical_id);
-  return { ...card, ...updates, due_at: updates.srs_due_at, review_count: updates.srs_review_count, consecutive_correct: updates.srs_consecutive_correct };
+  let { error } = await supabase.from("user_vocabulary").update(fsrsUpdates).eq("user_id", card.user_id).eq("canonical_id", card.canonical_id);
+  if (error && String(error.code || "") === "42703") {
+    error = (await supabase.from("user_vocabulary").update(baseUpdates).eq("user_id", card.user_id).eq("canonical_id", card.canonical_id)).error;
+  }
+  if (error) showToast("Couldn't save review", { tone: "error", detail: error.message });
+
+  return {
+    ...card, level: nextLevel, interval_days: next.intervalDays, stability: next.stability,
+    difficulty: next.difficulty, lapses: next.lapses, due_at: next.dueAt, review_count: next.reps,
+    consecutive_correct: baseUpdates.srs_consecutive_correct, last_reviewed_at: next.lastReviewedAt || null,
+  };
+}
+
+export async function markFlashcardWordKnown(userId: string, canonicalId: string): Promise<void> {
+  const { error } = await supabase
+    .from("user_vocabulary")
+    .update({ status: "known", updated_at: new Date().toISOString() })
+    .eq("user_id", userId)
+    .eq("canonical_id", canonicalId);
+  if (error) showToast("Couldn't mark word known", { tone: "error", detail: error.message });
 }
 
 export async function upsertWordFlashcard(userId: string, payload: CreateFlashcardPayload): Promise<void> {
