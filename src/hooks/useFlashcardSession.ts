@@ -5,7 +5,10 @@ import {
   fetchFlashcardQueueSummary,
 } from "@/api/flashcards.api";
 import { enrichFlashcardSentence } from "@/api/flashcardEnricher";
-import { getDailyNewLimit, getRemainingNewToday, grantExtraNewCards, setDailyNewLimit } from "@/lib/dailyReviewBudget";
+import {
+  getDailyNewLimit, getNewCardSort, getRemainingNewToday,
+  grantExtraNewCards, setDailyNewLimit, setNewCardSort, type NewCardSort,
+} from "@/lib/dailyReviewBudget";
 import type {
   FlashcardQueueSummary,
   FlashcardSessionStats,
@@ -18,6 +21,7 @@ export function useFlashcardSession(userId: string, language = "es") {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [remainingDue, setRemainingDue] = useState(0);
   const [dailyNewLimit, setDailyNewLimitState] = useState(() => getDailyNewLimit(language));
+  const [newSort, setNewSortState] = useState<NewCardSort>(() => getNewCardSort());
   const [queueSummary, setQueueSummary] = useState<FlashcardQueueSummary | null>(null);
   const [stats, setStats] = useState<FlashcardSessionStats>({
     total: 0,
@@ -33,8 +37,9 @@ export function useFlashcardSession(userId: string, language = "es") {
     setDailyNewLimitState(getDailyNewLimit(language));
     try {
       const remainingNewToday = getRemainingNewToday(userId, language);
+      const sortMode = getNewCardSort();
       const [dueCards, totalDue, qSummary] = await Promise.all([
-        fetchDueFlashcards(userId, remainingNewToday, language),
+        fetchDueFlashcards(userId, remainingNewToday, language, sortMode),
         fetchDueCardCount(userId),
         fetchFlashcardQueueSummary(userId),
       ]);
@@ -104,6 +109,15 @@ export function useFlashcardSession(userId: string, language = "es") {
     [userId, language, loadCards]
   );
 
+  const updateNewSort = useCallback(
+    (nextSort: NewCardSort) => {
+      setNewCardSort(nextSort);
+      setNewSortState(nextSort);
+      void loadCards();
+    },
+    [loadCards]
+  );
+
   return {
     cards,
     setCards,
@@ -116,6 +130,8 @@ export function useFlashcardSession(userId: string, language = "es") {
     queueSummary,
     dailyNewLimit,
     updateDailyNewLimit,
+    newSort,
+    updateNewSort,
     studyExtraNew,
     loadCards,
   };

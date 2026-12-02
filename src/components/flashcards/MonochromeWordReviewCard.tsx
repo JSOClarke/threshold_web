@@ -131,7 +131,17 @@ export const MonochromeWordReviewCard: React.FC<MonochromeWordReviewCardProps> =
         </div>
       ) : (
         <div className="space-y-5 border-t border-slate-100 pt-5">
-          <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4">
+          <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4 space-y-2.5">
+            {(card.reading || card.ipa) && (
+              <div className="flex flex-wrap items-center gap-2 border-b border-slate-200/70 pb-2 text-xs text-slate-500">
+                {card.reading && (
+                  <span className="font-medium text-slate-800">{card.reading}</span>
+                )}
+                {card.ipa && (
+                  <span className="text-slate-500">{card.ipa}</span>
+                )}
+              </div>
+            )}
             <FlashcardDefinitionsList
               definitions={card.definitions}
               fallback={card.english_definition}

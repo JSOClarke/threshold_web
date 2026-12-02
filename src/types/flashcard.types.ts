@@ -19,6 +19,8 @@ export interface UserFlashcard {
   target_pos: string | null;
   cefr?: string | null;
   global_rank?: number | null;
+  ipa?: string | null;
+  reading?: string | null;
   english_definition: string;
   definitions?: string[];
   language?: string;

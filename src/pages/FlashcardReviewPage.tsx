@@ -18,7 +18,7 @@ interface FlashcardReviewPageProps {
 export const FlashcardReviewPage: React.FC<FlashcardReviewPageProps> = ({ userId, activeLanguage = "es" }) => {
   const {
     cards, setCards, loading, currentIndex, setCurrentIndex, stats, setStats,
-    dailyNewLimit, updateDailyNewLimit, studyExtraNew,
+    dailyNewLimit, updateDailyNewLimit, newSort, updateNewSort, studyExtraNew,
   } = useFlashcardSession(userId, activeLanguage);
   const [deckTab, setDeckTab] = useState<"words" | "output">("words");
   const [autoplay, setAutoplay] = useState(() => getAutoplayAudio());
@@ -99,6 +99,21 @@ export const FlashcardReviewPage: React.FC<FlashcardReviewPageProps> = ({ userId
               {autoplay ? <Volume2 className="h-3 w-3" /> : <VolumeX className="h-3 w-3" />}
               <span>Autoplay</span>
             </button>
+            <div className="flex items-center gap-1">
+              <span className="text-slate-400 mr-0.5">Order:</span>
+              {(["frequency", "added"] as const).map((mode) => (
+                <button
+                  key={mode}
+                  type="button"
+                  onClick={() => updateNewSort(mode)}
+                  className={`rounded-full px-2 py-0.5 text-[11px] font-medium transition cursor-pointer ${
+                    newSort === mode ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-500 hover:text-slate-900"
+                  }`}
+                >
+                  {mode === "frequency" ? "Rank" : "Added"}
+                </button>
+              ))}
+            </div>
             <div className="flex items-center gap-1">
               <span className="text-slate-400 mr-0.5">New/day:</span>
               {DAILY_NEW_PRESETS.map((n) => (

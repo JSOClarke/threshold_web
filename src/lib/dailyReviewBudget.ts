@@ -94,6 +94,25 @@ export function getAutoplayAudio(): boolean {
   }
 }
 
+export type NewCardSort = "frequency" | "added";
+const NEW_SORT_KEY = "threshold_srs_new_sort";
+
+export function getNewCardSort(): NewCardSort {
+  try {
+    return localStorage.getItem(NEW_SORT_KEY) === "added" ? "added" : "frequency";
+  } catch {
+    return "frequency";
+  }
+}
+
+export function setNewCardSort(sort: NewCardSort): void {
+  try {
+    localStorage.setItem(NEW_SORT_KEY, sort);
+  } catch {
+    // ignore
+  }
+}
+
 export function setAutoplayAudio(enabled: boolean): void {
   try {
     localStorage.setItem(AUTOPLAY_KEY, enabled ? "1" : "0");
