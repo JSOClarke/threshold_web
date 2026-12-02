@@ -167,7 +167,7 @@ export const FlashcardReviewPage: React.FC<FlashcardReviewPageProps> = ({ userId
             <span className="text-slate-300">·</span>
             <span><strong className="text-slate-900">{remainingNew}</strong> new left today</span>
           </div>
-          <MonochromeWordReviewCard card={currentCard} language={activeLanguage} autoplay={autoplay} onRate={handleRateWord} onMarkKnown={handleMarkKnown} />
+          <MonochromeWordReviewCard key={`${currentCard.canonical_id}-${currentIndex}`} card={currentCard} language={activeLanguage} autoplay={autoplay} onRate={handleRateWord} onMarkKnown={handleMarkKnown} />
         </div>
       )}
     </div>
