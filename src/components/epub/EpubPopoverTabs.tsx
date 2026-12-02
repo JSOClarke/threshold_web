@@ -32,9 +32,9 @@ export const EpubPopoverTabs: React.FC<EpubPopoverTabsProps> = ({
   tab, defLang, onChangeDefLang, enDefs, esDefs, phrases, iPlusOne, sentence, language,
   canonicalId, userId, statusMap, translation, translating, images, onTranslate, onExportAnki, adapter, sizePreset,
 }) => {
-  if (tab === "defs") {
-    return (
-      <div className="space-y-2.5">
+  return (
+    <>
+      <div className={tab === "defs" ? "space-y-2.5" : "hidden"}>
         {phrases.map((p, i) => {
           const kindLabel = p.type === "periphrasis" ? "Periphrasis" : p.type === "grammar" ? "Grammar" : "Idiom";
           const title = p.canonical_phrase || p.phrase || "";
@@ -68,7 +68,7 @@ export const EpubPopoverTabs: React.FC<EpubPopoverTabsProps> = ({
               </div>
             )}
           </div>
-          <ul className={`space-y-1.5 overflow-y-auto leading-[1.38] ${sizePreset.defsListClass}`}>
+          <ul className={`space-y-1.5 leading-[1.38] ${sizePreset.defsListClass}`}>
             {(defLang === "en" || defLang === "both" || esDefs.length === 0) && enDefs.slice(0, 5).map((d, i) => (
               <li key={`en-${i}`} className="flex items-start gap-2 text-[#0F172A]"><span className="text-[#94A3B8]">–</span><span>{d}</span></li>
             ))}
@@ -79,12 +79,8 @@ export const EpubPopoverTabs: React.FC<EpubPopoverTabsProps> = ({
           </ul>
         </div>
       </div>
-    );
-  }
 
-  if (tab === "ctx") {
-    return (
-      <div className="space-y-2.5">
+      <div className={tab === "ctx" ? "space-y-2.5" : "hidden"}>
         <p className={`font-serif leading-[1.55] text-[#0F172A] ${sizePreset.sentenceClass}`}>{sentence}</p>
         {translation && <p className={`border-t border-[#E2E8F0] pt-2 ${sizePreset.translationClass} leading-[1.5] text-[#64748B]`}>{translation}</p>}
         <div className="flex flex-wrap gap-1.5 pt-0.5 font-medium">
@@ -100,22 +96,22 @@ export const EpubPopoverTabs: React.FC<EpubPopoverTabsProps> = ({
           <EpubSentenceBankSection canonicalId={canonicalId} userId={userId} language={language} statusMap={statusMap} fetchSentences={adapter?.fetchSentences} speak={adapter?.speak} sizePreset={sizePreset} />
         )}
       </div>
-    );
-  }
 
-  return (
-    <div className="grid grid-cols-2 gap-2">
-      {!images && <div className="col-span-2 py-4 text-center text-[11.5px] text-[#64748B]">Loading Wikipedia visuals…</div>}
-      {images && !images.es && !images.en && <div className="col-span-2 py-4 text-center text-[11.5px] text-[#64748B]">No Wikipedia images found.</div>}
-      {[images?.es, images?.en].filter(Boolean).map((hit, i) => (
-        <a key={i} href={hit!.page_url} target="_blank" rel="noreferrer" className="flex flex-col overflow-hidden rounded-xl border border-[#E2E8F0] bg-white hover:border-[#CBD5E1]">
-          <div className="flex items-center justify-between gap-1 border-b border-[#E2E8F0] px-2 py-1 text-[10px] font-medium text-[#64748B]">
-            <span className="truncate">{hit!.source}</span>
-            <ExternalLink className="h-2.5 w-2.5 shrink-0" />
-          </div>
-          <img src={hit!.url} alt={hit!.title} className={`w-full bg-[#F8FAFC] object-cover ${sizePreset.imageClass}`} />
-        </a>
-      ))}
-    </div>
+      {tab === "img" && (
+        <div className="grid grid-cols-2 gap-2">
+          {!images && <div className="col-span-2 py-4 text-center text-[11.5px] text-[#64748B]">Loading Wikipedia visuals…</div>}
+          {images && !images.es && !images.en && <div className="col-span-2 py-4 text-center text-[11.5px] text-[#64748B]">No Wikipedia images found.</div>}
+          {[images?.es, images?.en].filter(Boolean).map((hit, i) => (
+            <a key={i} href={hit!.page_url} target="_blank" rel="noreferrer" className="flex flex-col overflow-hidden rounded-xl border border-[#E2E8F0] bg-white hover:border-[#CBD5E1]">
+              <div className="flex items-center justify-between gap-1 border-b border-[#E2E8F0] px-2 py-1 text-[10px] font-medium text-[#64748B]">
+                <span className="truncate">{hit!.source}</span>
+                <ExternalLink className="h-2.5 w-2.5 shrink-0" />
+              </div>
+              <img src={hit!.url} alt={hit!.title} className={`w-full bg-[#F8FAFC] object-cover ${sizePreset.imageClass}`} />
+            </a>
+          ))}
+        </div>
+      )}
+    </>
   );
 };

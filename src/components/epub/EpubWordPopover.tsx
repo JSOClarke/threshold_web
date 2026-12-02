@@ -121,16 +121,16 @@ export const EpubWordPopover: React.FC<EpubWordPopoverProps> = ({
             canonicalId={canonicalId} userId={userId} statusMap={statusMap} translation={translation}
             translating={translating} images={images} onTranslate={handleTranslate} onExportAnki={handleExportAnki}
             adapter={adapter} sizePreset={preset} />
-
-          {canonicalId && (
-            <div className="flex items-center gap-2 pt-1">
-              <button type="button" onClick={() => onSetWordStatus(canonicalId, status === "learning" ? null : "learning")} className={`flex-1 rounded-lg cursor-pointer transition ${preset.statusBtnClass} ${status === "learning" ? "bg-[#0F172A] font-semibold text-white hover:bg-[#1E293B]" : "bg-[#F1F5F9] font-medium text-[#475569] hover:bg-[#E2E8F0] hover:text-[#0F172A]"}`}>Learn</button>
-              <button type="button" onClick={() => onSetWordStatus(canonicalId, status === "known" ? null : "known")} className={`flex-1 rounded-lg cursor-pointer transition ${preset.statusBtnClass} ${status === "known" ? "bg-[#0F172A] font-semibold text-white hover:bg-[#1E293B]" : "bg-[#F1F5F9] font-medium text-[#475569] hover:bg-[#E2E8F0] hover:text-[#0F172A]"}`}>Known</button>
-            </div>
-          )}
         </div>
 
-        <div className="flex gap-1 border-t border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1.5">
+        {canonicalId && (
+          <div className="flex shrink-0 items-center gap-2 border-t border-[#E2E8F0] bg-white px-[18px] py-2">
+            <button type="button" onClick={() => onSetWordStatus(canonicalId, status === "learning" ? null : "learning")} className={`flex-1 rounded-lg cursor-pointer transition ${preset.statusBtnClass} ${status === "learning" ? "bg-[#0F172A] font-semibold text-white hover:bg-[#1E293B]" : "bg-[#F1F5F9] font-medium text-[#475569] hover:bg-[#E2E8F0] hover:text-[#0F172A]"}`}>Learn</button>
+            <button type="button" onClick={() => onSetWordStatus(canonicalId, status === "known" ? null : "known")} className={`flex-1 rounded-lg cursor-pointer transition ${preset.statusBtnClass} ${status === "known" ? "bg-[#0F172A] font-semibold text-white hover:bg-[#1E293B]" : "bg-[#F1F5F9] font-medium text-[#475569] hover:bg-[#E2E8F0] hover:text-[#0F172A]"}`}>Known</button>
+          </div>
+        )}
+
+        <div className="flex shrink-0 gap-1 border-t border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1.5">
           {([{ id: "defs", label: "Definitions", Icon: BookOpen }, { id: "ctx", label: "Sentence", Icon: FileText }, { id: "img", label: "Visual", Icon: ImageIcon }] as const).map(({ id, label, Icon }) => (
             <button key={id} type="button" onClick={() => setTab(id)}
               className={`flex-1 flex flex-col items-center justify-center gap-0.5 rounded-lg cursor-pointer transition ${preset.tabBtnClass} ${tab === id ? "bg-[#0F172A] font-semibold text-white shadow-xs" : "font-medium text-[#64748B] hover:bg-white hover:text-[#0F172A]"}`}>
