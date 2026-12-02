@@ -52,7 +52,7 @@ export const EpubParagraphBlock: React.FC<EpubParagraphBlockProps> = ({
     [parsed, statusMap, comprehensionTarget]
   );
 
-  const lineCls = comprehensionTarget > 0 ? "leading-[2.3]" : "leading-relaxed";
+  const lineCls = comprehensionTarget > 0 ? "leading-[1.85]" : "leading-relaxed";
 
   if (!parsed || !parsed.tokens?.length) {
     return <p className={`mb-4 ${lineCls}`}>{rawText}</p>;
@@ -132,7 +132,7 @@ export const EpubParagraphBlock: React.FC<EpubParagraphBlockProps> = ({
             : surface;
           const hint = hintMap.get(idx);
           if (!hint) return baseContent;
-          return <ruby className="leading-none">{baseContent}<rt className="text-[0.52em] font-sans font-normal leading-none select-none pointer-events-none opacity-75 px-0.5">{hint}</rt></ruby>;
+          return <ruby className="leading-none">{baseContent}<rt className="text-[0.52em] font-sans font-normal leading-none whitespace-nowrap select-none pointer-events-none opacity-75 px-0.5">{hint}</rt></ruby>;
         })()}</span>
       );
     }
