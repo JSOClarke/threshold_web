@@ -123,5 +123,5 @@ export async function gradeOutputNodeSrs(
 
 export function isOutputNodeDue(rec?: OutputNodeSrsRecord): boolean {
   if (!rec) return false;
-  return new Date(rec.dueAt).getTime() <= Date.now();
+  return new Date(rec.dueAt).getTime() <= Date.now() + 20 * 60_000;
 }

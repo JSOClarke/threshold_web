@@ -41,11 +41,12 @@ function extractRankAndLevel(rankings: any[]): { cefr: string | null; rank: numb
 }
 
 export async function fetchDueFlashcards(userId: string, newLimit = 20, language = "es"): Promise<UserFlashcard[]> {
-  const nowIso = new Date().toISOString();
+  // Anki-style 20-minute learn-ahead cutoff so "Again" (+10m) cards stay at the back of the deck across refreshes
+  const dueCutoffIso = new Date(Date.now() + 20 * 60_000).toISOString();
   const runSplit = async (cols: string) => {
     const revQ = supabase.from("user_vocabulary").select(cols)
       .eq("user_id", userId).eq("canonical_lexical_entity.language", language)
-      .eq("status", "learning").gt("srs_review_count", 0).lte("srs_due_at", nowIso)
+      .eq("status", "learning").gt("srs_review_count", 0).lte("srs_due_at", dueCutoffIso)
       .order("srs_due_at", { ascending: true }).range(0, 999);
     const newQ = newLimit > 0
       ? supabase.from("user_vocabulary").select(cols)
