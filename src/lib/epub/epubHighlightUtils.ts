@@ -73,9 +73,8 @@ export function computeIPlusOneMap(
 }
 
 export const I1_SENTENCE_WASH_CLS = "bg-[rgba(16,185,129,0.07)]";
-export const I1_TARGET_INK_LIGHT = "text-[#047857]";
-export const I1_TARGET_INK_DARK = "text-[#34D399]";
-const LEARNING_UNDERLINE_CLS = "underline decoration-solid decoration-[#D97706] decoration-2 underline-offset-4";
+export const I1_TARGET_DOT_CLS = "relative after:content-[''] after:absolute after:left-1/2 after:-translate-x-1/2 after:-bottom-[6px] after:h-[4px] after:w-[4px] after:rounded-full after:bg-[#EF4444] after:pointer-events-none";
+const LEARNING_UNDERLINE_CLS = "underline decoration-solid decoration-[#D97706] decoration-2 underline-offset-[3px]";
 const PHRASE_UNDERLINE_CLS = "underline decoration-dotted decoration-[rgba(100,116,139,0.85)] underline-offset-4";
 
 const CEFR_BG: Record<string, string> = {
@@ -142,7 +141,7 @@ export function getTokenHighlightClass(
     if (status === "learning") { classes.push(LEARNING_UNDERLINE_CLS); hasLearningUnderline = true; }
   }
 
-  if (i1?.isTarget) classes.push(theme === "dark" ? I1_TARGET_INK_DARK : I1_TARGET_INK_LIGHT);
+  if (i1?.isTarget) classes.push(I1_TARGET_DOT_CLS);
   if (inPhrase && !hasLearningUnderline) classes.push(PHRASE_UNDERLINE_CLS);
   return classes.filter(Boolean).join(" ");
 }

@@ -52,8 +52,8 @@ export const EpubHighlightLegend: React.FC<EpubHighlightLegendProps> = ({ mode, 
           <span className="rounded px-1.5 py-0.5 bg-[rgba(16,185,129,0.12)] text-slate-800">i+1 Sentence</span>
         )}
       </div>
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-slate-200/70 pt-1.5 text-[10px] text-slate-500">
-        <span className="text-[#047857]">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-slate-200/70 pt-1.5 pb-1 text-[10px] text-slate-500">
+        <span className="relative text-slate-700 after:content-[''] after:absolute after:left-1/2 after:-translate-x-1/2 after:-bottom-[5px] after:h-[4px] after:w-[4px] after:rounded-full after:bg-[#EF4444]">
           i+1 Target
         </span>
         {mode !== "status" && (
