@@ -97,7 +97,9 @@ src/
    - Segmented `All Examples | i+1 Comprehensible Only` filter calls `get_i_plus_one_sentences` to surface sentences where the target word is the only unknown.
    - Migration: [`eleno_backend/supabase/migrations/20261103090000_open_tokenized_sentence_bank.sql`](file:///home/drjopari/Documents/eleno_backend/supabase/migrations/20261103090000_open_tokenized_sentence_bank.sql).
 6. **BYO EPUB Reader (`/epub`) & Shared Extension UI**:
-   - Client-side `.epub` parsing (`src/lib/epub/`), progressive viewport-first NLP parsing, native `CSS.highlights`, right-click Action Wheel (`EpubActionWheel.tsx`), and word popover (`EpubWordPopover.tsx`, `EpubPopoverTabs.tsx`, `EpubSentenceBankSection.tsx`).
+   - Client-side `.epub` parsing (`src/lib/epub/`), progressive viewport-first NLP parsing, book-language-scoped vocabulary (`useUserVocabulary`), right-click Action Wheel (`EpubActionWheel.tsx`), and word popover (`EpubWordPopover.tsx`, `EpubPopoverTabs.tsx`, `EpubSentenceBankSection.tsx`).
+   - **Zero-Overlap Highlight System** (`epubHighlightUtils.ts`, `EpubHighlightLegend.tsx`): Orthogonal channels across `Status`, `i+1`, `CEFR/JLPT/HSK`, `Rank` (including Teal `Top 1k`), and `Off` — Indigo `Unknown`, Amber `Learning` (solid amber underline in Level/Rank modes so tier colors stay intact), dotted slate phrases, toggleable emerald `i+1` sentence wash, and a live legend in `EpubSettingsDrawer.tsx`.
+   - **Adaptive Comprehension Hints** (`comprehensionHints.ts`): Per-sentence target presets (`Off | 85% | 90% | 95% | 98%`) rendering centered inline `<ruby>` glosses above the rarest unknown words (Unknown before Learning), never hinting `i+1` words (always leaving ≥1 word unhinted), stacking cleanly above Japanese furigana with uniform `1.85` line spacing.
    - Also compiled by `eleno_extension` into its Shadow DOM bundle so web EPUB and browser extension stay in parity.
    - `EpubWordPopover` supports proportional `sm` / `md` / `lg` sizing (`src/lib/epub/epubPopoverSize.ts`) via `localStorage` or `EpubPopoverAdapter`.
 7. **Sentence Bank API Integration (`src/api/sentence.api.ts`)**:
