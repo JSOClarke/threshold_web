@@ -107,6 +107,15 @@ src/
 8. **Admin Import Workbench (`/admin/imports`)**:
    - Supports single `.epub`/`.srt`/`.vtt` staging and multi-episode batch imports (`/admin/imports/batch`), bulk approval, and queued ingestion jobs.
    - Production builds use `.env.production` (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_ADMIN_API_URL`).
+9. **Output Nodes — Universal Intent OS (`/output`)**:
+   - 40 language-agnostic communicative intent nodes across 6 functional domains (`src/data/intentOs/core-os.json`), mapped to full 40/40 target-language modules for **Spanish (`es-ES`)**, **French (`fr-FR`)**, and **Japanese (`ja-JP`)**.
+   - **Explore Mode**: Search across intents, construction frames, and framing traps; scrollable domain filter pills with edge fades + arrow sliders (`ScrollFadeX`); interactive `[slot]` highlighting across patterns and morphosyntactic slot rules; casual/neutral/polite register variants; framing traps; and TTS audio playback.
+   - **Practice Drill Mode**: Scenario prompt + required slots → optional response scratchpad → progressive **Show Frame Hint** → **Reveal Answer** → 4-button FSRS grading synced to `user_output_node_progress` in Supabase.
+10. **Simple FSRS Reviews (`/reviews`)**:
+    - Powered by standard **FSRS-4.5** (`src/lib/fsrs.ts`) with 4 familiar rating buttons (**`1` Again**, **`2` Hard**, **`3` Good**, **`4` Easy**) displaying exact next-interval previews (`10m`, `1d`, `3d`, `6d`, `2w`, `1mo`).
+    - **In-Session Requeueing**: Pressing **Again** saves a 10-minute lapse to Supabase and immediately requeues the card at the end of the active session so you pass every missed card before finishing.
+    - **Words Deck**: Recognition cards for due `learning` words from `user_vocabulary` showing POS, CEFR/JLPT/HSK level, frequency rank, `Last seen` date, highlighted `i+1` context sentence with instant **Next sentence** cycling (`WordSentenceBox.tsx`), TTS audio, and a manual **Mark known** button.
+    - **Output Nodes Deck**: Reviews due Output Nodes from `user_output_node_progress` (and lets you start unstarted nodes when caught up) using the same 4-button FSRS schedule.
 
 ---
 

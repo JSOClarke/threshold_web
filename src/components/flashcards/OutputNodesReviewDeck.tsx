@@ -21,19 +21,15 @@ export const OutputNodesReviewDeck: React.FC<OutputNodesReviewDeckProps> = ({
   const mod = useMemo(() => getOutputModule(language), [language]);
   const implMap = useMemo(() => buildImplementationMap(mod), [mod]);
   const [studyNew, setStudyNew] = useState(false);
+  const [requeueIds, setRequeueIds] = useState<number[]>([]);
   const [showHint, setShowHint] = useState(false);
   const [revealed, setRevealed] = useState(false);
   const [hoveredSlot, setHoveredSlot] = useState<string | null>(null);
 
-  const dueNodes = useMemo(
-    () => OUTPUT_CORE_OS.nodes.filter((n) => isOutputNodeDue(srsMap[n.id])),
-    [srsMap]
-  );
-  const newNodes = useMemo(
-    () => OUTPUT_CORE_OS.nodes.filter((n) => !srsMap[n.id]),
-    [srsMap]
-  );
-  const queue = dueNodes.length > 0 ? dueNodes : studyNew ? newNodes : [];
+  const dueNodes = useMemo(() => OUTPUT_CORE_OS.nodes.filter((n) => isOutputNodeDue(srsMap[n.id])), [srsMap]);
+  const requeuedNodes = useMemo(() => requeueIds.map((id) => OUTPUT_CORE_OS.nodes.find((n) => n.id === id)).filter((n): n is NonNullable<typeof n> => Boolean(n)), [requeueIds]);
+  const newNodes = useMemo(() => OUTPUT_CORE_OS.nodes.filter((n) => !srsMap[n.id]), [srsMap]);
+  const queue = dueNodes.length > 0 ? dueNodes : requeuedNodes.length > 0 ? requeuedNodes : studyNew ? newNodes : [];
   const current = queue[0];
   const impl = current ? implMap.get(current.id) : undefined;
   const domain = OUTPUT_CORE_OS.domains.find((d) => d.id === current?.domainId);
@@ -51,16 +47,10 @@ export const OutputNodesReviewDeck: React.FC<OutputNodesReviewDeckProps> = ({
       <div className="rounded-2xl border border-slate-200/90 bg-white p-10 text-center space-y-3 shadow-sm">
         <h3 className="font-serif text-xl text-slate-900">All due Output Nodes reviewed</h3>
         <p className="text-xs text-slate-500">
-          {newNodes.length > 0
-            ? `You have ${newNodes.length} unstarted output nodes ready to learn.`
-            : "Every output node is scheduled for future review."}
+          {newNodes.length > 0 ? `You have ${newNodes.length} unstarted output nodes ready to learn.` : "Every output node is scheduled for future review."}
         </p>
         {newNodes.length > 0 && (
-          <button
-            type="button"
-            onClick={() => setStudyNew(true)}
-            className="rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 cursor-pointer"
-          >
+          <button type="button" onClick={() => setStudyNew(true)} className="rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 cursor-pointer">
             Start Next New Node →
           </button>
         )}
@@ -74,6 +64,11 @@ export const OutputNodesReviewDeck: React.FC<OutputNodesReviewDeckProps> = ({
   const handleRate = async (rating: FsrsRating) => {
     setShowHint(false);
     setRevealed(false);
+    if (rating === 1) {
+      setRequeueIds((prev) => [...prev.filter((id) => id !== current.id), current.id]);
+    } else {
+      setRequeueIds((prev) => prev.filter((id) => id !== current.id));
+    }
     await onRateNode(current.id, current.slug, rating);
   };
 

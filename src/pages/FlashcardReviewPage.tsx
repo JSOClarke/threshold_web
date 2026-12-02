@@ -4,6 +4,7 @@ import { markFlashcardWordKnown, submitFlashcardReview } from "@/api/flashcards.
 import { fetchOutputNodeSrs, gradeOutputNodeSrs, isOutputNodeDue, type OutputNodeSrsRecord } from "@/api/outputNodes.api";
 import { MonochromeWordReviewCard } from "@/components/flashcards/MonochromeWordReviewCard";
 import { OutputNodesReviewDeck } from "@/components/flashcards/OutputNodesReviewDeck";
+import { MetricInfoTooltip } from "@/components/inspector/MetricInfoTooltip";
 import { useFlashcardSession } from "@/hooks/useFlashcardSession";
 import type { FsrsRating } from "@/lib/fsrs";
 
@@ -13,7 +14,7 @@ interface FlashcardReviewPageProps {
 }
 
 export const FlashcardReviewPage: React.FC<FlashcardReviewPageProps> = ({ userId, activeLanguage = "es" }) => {
-  const { cards, loading, currentIndex, setCurrentIndex, stats, setStats, loadCards } = useFlashcardSession(userId, activeLanguage);
+  const { cards, setCards, loading, currentIndex, setCurrentIndex, stats, setStats, loadCards } = useFlashcardSession(userId, activeLanguage);
   const [deckTab, setDeckTab] = useState<"words" | "output">("words");
   const [outputSrs, setOutputSrs] = useState<Record<number, OutputNodeSrsRecord>>({});
 
@@ -26,8 +27,12 @@ export const FlashcardReviewPage: React.FC<FlashcardReviewPageProps> = ({ userId
   const handleRateWord = async (rating: FsrsRating) => {
     if (!currentCard) return;
     const isCorrect = rating >= 2;
-    await submitFlashcardReview(currentCard, rating);
-    window.dispatchEvent(new CustomEvent("flashcard-reviewed"));
+    const updated = await submitFlashcardReview(currentCard, rating);
+    if (rating === 1) {
+      setCards((prev) => [...prev, updated]);
+    } else {
+      window.dispatchEvent(new CustomEvent("flashcard-reviewed"));
+    }
     setStats((p) => ({ ...p, completed: p.completed + 1, correct: p.correct + (isCorrect ? 1 : 0), streak: isCorrect ? p.streak + 1 : 0 }));
     setCurrentIndex((i) => i + 1);
   };
@@ -49,11 +54,17 @@ export const FlashcardReviewPage: React.FC<FlashcardReviewPageProps> = ({ userId
     <div className="mx-auto max-w-3xl space-y-5">
       <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200/80 pb-4">
         <div className="space-y-1">
-          <h1 className="font-serif text-2xl sm:text-3xl font-medium tracking-tight text-slate-900">
-            SRS Reviews
-          </h1>
+          <div className="inline-flex items-center gap-1.5">
+            <h1 className="font-serif text-2xl sm:text-3xl font-medium tracking-tight text-slate-900">
+              SRS Reviews
+            </h1>
+            <MetricInfoTooltip
+              label="SRS Reviews"
+              text="Powered by FSRS. Pressing Again requeues the card at the end of this session until you pass it; Hard, Good, and Easy schedule your next review automatically."
+            />
+          </div>
           <p className="text-xs text-slate-500">
-            Simple spaced repetition powered by FSRS — grade Again, Hard, Good, or Easy.
+            Simple spaced repetition powered by FSRS — missed cards return before you finish.
           </p>
         </div>
 
