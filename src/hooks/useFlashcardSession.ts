@@ -5,6 +5,7 @@ import {
   fetchFlashcardQueueSummary,
 } from "@/api/flashcards.api";
 import { enrichFlashcardSentence } from "@/api/flashcardEnricher";
+import { getDailyNewLimit, getRemainingNewToday, grantExtraNewCards, setDailyNewLimit } from "@/lib/dailyReviewBudget";
 import type {
   FlashcardQueueSummary,
   FlashcardSessionStats,
@@ -16,6 +17,7 @@ export function useFlashcardSession(userId: string, language = "es") {
   const [loading, setLoading] = useState(true);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [remainingDue, setRemainingDue] = useState(0);
+  const [dailyNewLimit, setDailyNewLimitState] = useState(() => getDailyNewLimit(language));
   const [queueSummary, setQueueSummary] = useState<FlashcardQueueSummary | null>(null);
   const [stats, setStats] = useState<FlashcardSessionStats>({
     total: 0,
@@ -28,9 +30,11 @@ export function useFlashcardSession(userId: string, language = "es") {
   const loadCards = useCallback(async () => {
     setLoading(true);
     enrichingRef.current.clear();
+    setDailyNewLimitState(getDailyNewLimit(language));
     try {
+      const remainingNewToday = getRemainingNewToday(userId, language);
       const [dueCards, totalDue, qSummary] = await Promise.all([
-        fetchDueFlashcards(userId, 20, language),
+        fetchDueFlashcards(userId, remainingNewToday, language),
         fetchDueCardCount(userId),
         fetchFlashcardQueueSummary(userId),
       ]);
@@ -83,6 +87,23 @@ export function useFlashcardSession(userId: string, language = "es") {
     }
   }, [cards, currentIndex, userId]);
 
+  const updateDailyNewLimit = useCallback(
+    (nextLimit: number) => {
+      setDailyNewLimit(language, nextLimit);
+      setDailyNewLimitState(nextLimit);
+      void loadCards();
+    },
+    [language, loadCards]
+  );
+
+  const studyExtraNew = useCallback(
+    (count = 10) => {
+      grantExtraNewCards(userId, language, count);
+      void loadCards();
+    },
+    [userId, language, loadCards]
+  );
+
   return {
     cards,
     setCards,
@@ -93,6 +114,9 @@ export function useFlashcardSession(userId: string, language = "es") {
     setStats,
     remainingDue,
     queueSummary,
+    dailyNewLimit,
+    updateDailyNewLimit,
+    studyExtraNew,
     loadCards,
   };
 }

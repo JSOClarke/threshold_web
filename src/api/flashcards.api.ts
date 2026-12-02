@@ -10,26 +10,17 @@ function normalizeDynamicCard(row: any, userId: string): UserFlashcard {
   const primaryDef = defs[0] || String(row.english_definition || row.target_lemma || "");
 
   return {
-    id: String(row.card_id || row.id || row.canonical_id),
-    user_id: String(row.user_id || userId),
-    canonical_id: String(row.canonical_id),
-    sentence: String(row.sentence || ""),
-    target_surface: String(row.target_surface || row.target_lemma || ""),
-    target_lemma: String(row.target_lemma || ""),
-    target_pos: row.target_pos ? String(row.target_pos) : null,
-    cefr: row.cefr ? String(row.cefr) : null,
-    global_rank: row.global_rank != null ? Number(row.global_rank) : null,
-    english_definition: primaryDef,
-    definitions: defs,
-    language: row.language ? String(row.language) : undefined,
+    id: String(row.card_id || row.id || row.canonical_id), user_id: String(row.user_id || userId),
+    canonical_id: String(row.canonical_id), sentence: String(row.sentence || ""),
+    target_surface: String(row.target_surface || row.target_lemma || ""), target_lemma: String(row.target_lemma || ""),
+    target_pos: row.target_pos ? String(row.target_pos) : null, cefr: row.cefr ? String(row.cefr) : null,
+    global_rank: row.global_rank != null ? Number(row.global_rank) : null, english_definition: primaryDef,
+    definitions: defs, language: row.language ? String(row.language) : undefined,
     source_media_title: row.source_media_title ? String(row.source_media_title) : null,
     source_context: row.source_context ? String(row.source_context) : null,
-    level: Number(row.level || row.srs_level || 1),
-    interval_days: Number(row.interval_days ?? row.srs_interval_days ?? 0),
-    stability: Number(row.stability ?? row.srs_stability ?? 0),
-    difficulty: Number(row.difficulty ?? row.srs_difficulty ?? 5.0),
-    lapses: Number(row.lapses ?? row.srs_lapses ?? 0),
-    due_at: String(row.due_at || row.srs_due_at || new Date().toISOString()),
+    level: Number(row.level || row.srs_level || 1), interval_days: Number(row.interval_days ?? row.srs_interval_days ?? 0),
+    stability: Number(row.stability ?? row.srs_stability ?? 0), difficulty: Number(row.difficulty ?? row.srs_difficulty ?? 5.0),
+    lapses: Number(row.lapses ?? row.srs_lapses ?? 0), due_at: String(row.due_at || row.srs_due_at || new Date().toISOString()),
     review_count: Number(row.review_count ?? row.srs_review_count ?? 0),
     consecutive_correct: Number(row.consecutive_correct ?? row.srs_consecutive_correct ?? 0),
     last_reviewed_at: row.last_reviewed_at || row.srs_last_reviewed_at ? String(row.last_reviewed_at || row.srs_last_reviewed_at) : null,
@@ -49,16 +40,26 @@ function extractRankAndLevel(rankings: any[]): { cefr: string | null; rank: numb
   return { cefr: cefrRow?.cefr ? String(cefrRow.cefr) : null, rank: rankRow?.rank ? Number(rankRow.rank) : null };
 }
 
-export async function fetchDueFlashcards(userId: string, limit = 20, language = "es"): Promise<UserFlashcard[]> {
-  const query = (cols: string) =>
-    supabase.from("user_vocabulary").select(cols)
+export async function fetchDueFlashcards(userId: string, newLimit = 20, language = "es"): Promise<UserFlashcard[]> {
+  const nowIso = new Date().toISOString();
+  const runSplit = async (cols: string) => {
+    const revQ = supabase.from("user_vocabulary").select(cols)
       .eq("user_id", userId).eq("canonical_lexical_entity.language", language)
-      .eq("status", "learning").lte("srs_due_at", new Date().toISOString())
-      .order("srs_due_at", { ascending: true }).limit(limit);
+      .eq("status", "learning").gt("srs_review_count", 0).lte("srs_due_at", nowIso)
+      .order("srs_due_at", { ascending: true }).limit(100);
+    const newQ = newLimit > 0
+      ? supabase.from("user_vocabulary").select(cols)
+          .eq("user_id", userId).eq("canonical_lexical_entity.language", language)
+          .eq("status", "learning").eq("srs_review_count", 0)
+          .order("srs_due_at", { ascending: true }).limit(newLimit)
+      : Promise.resolve({ data: [], error: null });
+    const [rRes, nRes] = await Promise.all([revQ, newQ]);
+    return { data: [...(rRes.data || []), ...(nRes.data || [])], error: rRes.error || nRes.error };
+  };
 
-  let { data: vocabRows, error: vErr } = await query(FSRS_COLS);
+  let { data: vocabRows, error: vErr } = await runSplit(FSRS_COLS);
   if (vErr && String(vErr.code || "") === "42703") {
-    const fb = await query(BASE_COLS);
+    const fb = await runSplit(BASE_COLS);
     vocabRows = fb.data;
     vErr = fb.error;
   }
