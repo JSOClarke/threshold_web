@@ -34,7 +34,8 @@ export const EpubPopoverTabs: React.FC<EpubPopoverTabsProps> = ({
 }) => {
   return (
     <>
-      <div className={tab === "defs" ? "space-y-2.5" : "hidden"}>
+      <style>{`@keyframes epubTabSlide{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}`}</style>
+      <div className={tab === "defs" ? "space-y-2.5 [animation:epubTabSlide_180ms_ease-out]" : "hidden"}>
         {phrases.map((p, i) => {
           const kindLabel = p.type === "periphrasis" ? "Periphrasis" : p.type === "grammar" ? "Grammar" : "Idiom";
           const title = p.canonical_phrase || p.phrase || "";
@@ -80,7 +81,7 @@ export const EpubPopoverTabs: React.FC<EpubPopoverTabsProps> = ({
         </div>
       </div>
 
-      <div className={tab === "ctx" ? "space-y-2.5" : "hidden"}>
+      <div className={tab === "ctx" ? "space-y-2.5 [animation:epubTabSlide_180ms_ease-out]" : "hidden"}>
         <p className={`font-serif leading-[1.55] text-[#0F172A] ${sizePreset.sentenceClass}`}>{sentence}</p>
         {translation && <p className={`border-t border-[#E2E8F0] pt-2 ${sizePreset.translationClass} leading-[1.5] text-[#64748B]`}>{translation}</p>}
         <div className="flex flex-wrap gap-1.5 pt-0.5 font-medium">
@@ -98,7 +99,7 @@ export const EpubPopoverTabs: React.FC<EpubPopoverTabsProps> = ({
       </div>
 
       {tab === "img" && (
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-2 gap-2 [animation:epubTabSlide_180ms_ease-out]">
           {!images && <div className="col-span-2 py-4 text-center text-[11.5px] text-[#64748B]">Loading Wikipedia visuals…</div>}
           {images && !images.es && !images.en && <div className="col-span-2 py-4 text-center text-[11.5px] text-[#64748B]">No Wikipedia images found.</div>}
           {[images?.es, images?.en].filter(Boolean).map((hit, i) => (

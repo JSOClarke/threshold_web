@@ -77,7 +77,7 @@ export const EpubWordPopover: React.FC<EpubWordPopoverProps> = ({
     <div className="fixed inset-0 z-50 overscroll-none bg-[#0F172A]/15 md:bg-transparent" onClick={onClose}>
         <div ref={sheetRef} data-epub-popover data-popover-size={size} onClick={(e) => e.stopPropagation()}
           style={{ "--desk-top": `${topPos}px`, "--desk-left": `${leftPos}px`, "--desk-w": `${preset.widthNum}px`, transform: swipe.dragY > 0 ? `translateY(${swipe.dragY}px)` : undefined } as React.CSSProperties}
-          className={`fixed bottom-0 left-0 right-0 overscroll-none md:bottom-auto md:right-auto md:top-[var(--desk-top)] md:left-[var(--desk-left)] md:w-[var(--desk-w)] ${preset.containerClass} rounded-t-2xl md:rounded-2xl bg-white text-[#0F172A] shadow-[0_20px_45px_rgba(15,23,42,0.16),0_4px_12px_rgba(15,23,42,0.08)] overflow-hidden flex flex-col ${swipe.dragY === 0 ? "transition-transform duration-200 ease-out" : ""}`}>
+          className={`fixed bottom-0 left-0 right-0 overscroll-none md:bottom-auto md:right-auto md:top-[var(--desk-top)] md:left-[var(--desk-left)] md:w-[var(--desk-w)] ${preset.containerClass} rounded-t-2xl md:rounded-2xl bg-white text-[#0F172A] shadow-[0_20px_45px_rgba(15,23,42,0.16),0_4px_12px_rgba(15,23,42,0.08)] overflow-hidden flex flex-col ${swipe.dragY === 0 ? "transition-[transform,top] duration-200 ease-out" : ""}`}>
         <div className="h-[3px] w-full shrink-0 bg-[#0F172A]" />
         <div className="md:hidden flex justify-center pt-2 pb-0.5 shrink-0"><div className="h-1 w-9 rounded-full bg-slate-300" /></div>
         <div ref={bodyRef} className={`${preset.bodyClass} overflow-y-auto overscroll-contain flex-1`}>

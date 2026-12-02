@@ -30,8 +30,8 @@ export const POPOVER_SIZE_PRESETS: Record<PopoverSize, PopoverSizePreset> = {
   sm: {
     label: "S",
     widthNum: 376,
-    maxHNum: 400,
-    containerClass: "h-[400px] max-h-[82vh]",
+    maxHNum: 380,
+    containerClass: "max-h-[82vh]",
     bodyClass: "px-[18px] py-3.5 space-y-3",
     lemmaClass: "text-[30px]",
     ipaClass: "text-[11.5px]",
@@ -55,8 +55,8 @@ export const POPOVER_SIZE_PRESETS: Record<PopoverSize, PopoverSizePreset> = {
   md: {
     label: "M",
     widthNum: 460,
-    maxHNum: 500,
-    containerClass: "h-[500px] max-h-[86vh]",
+    maxHNum: 480,
+    containerClass: "max-h-[86vh]",
     bodyClass: "px-5 py-4 space-y-3.5",
     lemmaClass: "text-[35px]",
     ipaClass: "text-[13px]",
@@ -80,8 +80,8 @@ export const POPOVER_SIZE_PRESETS: Record<PopoverSize, PopoverSizePreset> = {
   lg: {
     label: "L",
     widthNum: 560,
-    maxHNum: 590,
-    containerClass: "h-[590px] max-h-[90vh]",
+    maxHNum: 580,
+    containerClass: "max-h-[90vh]",
     bodyClass: "px-6 py-5 space-y-4",
     lemmaClass: "text-[42px]",
     ipaClass: "text-[15px]",
