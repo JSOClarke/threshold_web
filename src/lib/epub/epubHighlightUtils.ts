@@ -72,21 +72,26 @@ export function computeIPlusOneMap(
   return { tokenMap, sentenceRanges };
 }
 
+export const I1_SENTENCE_WASH_CLS = "bg-[rgba(16,185,129,0.07)]";
+export const I1_TARGET_GLOW_CLS = "[text-shadow:0_0_8px_rgba(16,185,129,0.65),0_0_2px_rgba(16,185,129,0.4)] font-semibold";
+const LEARNING_UNDERLINE_CLS = "underline decoration-solid decoration-[#D97706] decoration-2 underline-offset-4";
+const PHRASE_UNDERLINE_CLS = "underline decoration-dotted decoration-[rgba(100,116,139,0.85)] underline-offset-4";
+
 const CEFR_BG: Record<string, string> = {
-  A1: "bg-[rgba(16,185,129,0.16)]",
-  A2: "bg-[rgba(6,182,212,0.16)]",
-  B1: "bg-[rgba(234,179,8,0.18)]",
-  B2: "bg-[rgba(249,115,22,0.18)]",
-  C1: "bg-[rgba(244,63,94,0.18)]",
-  C2: "bg-[rgba(139,92,246,0.18)]",
+  A1: "bg-[rgba(20,184,166,0.16)]",
+  A2: "bg-[rgba(59,130,246,0.16)]",
+  B1: "bg-[rgba(234,179,8,0.20)]",
+  B2: "bg-[rgba(249,115,22,0.20)]",
+  C1: "bg-[rgba(244,63,94,0.20)]",
+  C2: "bg-[rgba(139,92,246,0.22)]",
 };
 
 const RANK_BG: Record<FrequencyBandInfo["band"], string> = {
-  top1k: "bg-[rgba(16,185,129,0.16)]",
-  top3k: "bg-[rgba(16,185,129,0.16)]",
-  top5k: "bg-[rgba(234,179,8,0.18)]",
-  top10k: "bg-[rgba(249,115,22,0.18)]",
-  rare: "bg-[rgba(244,63,94,0.18)]",
+  top1k: "bg-[rgba(20,184,166,0.15)]",
+  top3k: "bg-[rgba(59,130,246,0.16)]",
+  top5k: "bg-[rgba(234,179,8,0.20)]",
+  top10k: "bg-[rgba(249,115,22,0.20)]",
+  rare: "bg-[rgba(244,63,94,0.22)]",
 };
 
 export function getTokenHighlightClass(
@@ -95,39 +100,48 @@ export function getTokenHighlightClass(
   mode: EpubHighlightMode,
   isSelected: boolean,
   inPhrase: boolean,
-  i1: { isTarget: boolean; targetSurface: string } | null
+  i1: { isTarget: boolean; targetSurface: string } | null,
+  showI1Wash = true,
+  theme: "light" | "sepia" | "dark" = "light"
 ): string {
-  if (isSelected) return "bg-[rgba(15,23,42,0.16)] rounded-[2px]";
+  if (isSelected) {
+    return theme === "dark"
+      ? "bg-[rgba(248,250,252,0.22)] text-white rounded-[2px]"
+      : "bg-[rgba(15,23,42,0.16)] rounded-[2px]";
+  }
   const classes: string[] = [];
-  if (inPhrase) classes.push("underline decoration-dotted decoration-[rgba(14,116,144,0.85)]");
-  if (mode === "off") return classes.join(" ");
+  if (mode === "off") return inPhrase ? PHRASE_UNDERLINE_CLS : "";
 
-  if (i1 && !i1.isTarget) classes.push("bg-[rgba(14,116,144,0.075)]");
+  if (showI1Wash && i1 && !i1.isTarget) classes.push(I1_SENTENCE_WASH_CLS);
 
   const can = tok.canonical;
   const cid = can?.canonical_id || can?.id;
   const isPropn = tok.is_proper_noun || tok.pos === "PROPN" || can?.pos === "PROPN";
   if (tok.is_punct || !cid || isPropn || status === "known") {
+    if (inPhrase) classes.push(PHRASE_UNDERLINE_CLS);
     return classes.join(" ");
   }
 
-  if (i1?.isTarget) {
-    classes.push("bg-[rgba(6,182,212,0.28)] rounded-[2px]");
-    return classes.join(" ");
-  }
-  if (mode === "i1") return classes.join(" ");
-
-  if (status === "learning") {
-    classes.push("bg-[rgba(245,158,11,0.24)] rounded-[2px]");
-  } else if (mode === "status") {
-    classes.push("bg-[rgba(14,165,233,0.16)] rounded-[2px]");
+  let hasLearningUnderline = false;
+  if (mode === "status") {
+    classes.push(status === "learning" ? "bg-[rgba(245,158,11,0.24)] rounded-[2px]" : "bg-[rgba(99,102,241,0.15)] rounded-[2px]");
+  } else if (mode === "i1") {
+    if (i1?.isTarget) {
+      if (showI1Wash) classes.push("bg-[rgba(16,185,129,0.12)] rounded-[2px]");
+      if (status === "learning") { classes.push(LEARNING_UNDERLINE_CLS); hasLearningUnderline = true; }
+    }
   } else if (mode === "cefr") {
     const lvl = (can?.level_bucket || normalizeLevelBucket(can?.cefr)).toUpperCase();
-    classes.push(CEFR_BG[lvl] || "bg-[rgba(14,165,233,0.16)]");
+    classes.push(`${CEFR_BG[lvl] || "bg-[rgba(99,102,241,0.15)]"} rounded-[2px]`);
+    if (status === "learning") { classes.push(LEARNING_UNDERLINE_CLS); hasLearningUnderline = true; }
   } else if (mode === "rank") {
     const rank = can?.rank ?? can?.tubelex_rank ?? can?.elelex_rank ?? null;
     const { band } = getFrequencyBand(rank);
-    if (band !== "top1k") classes.push(RANK_BG[band]);
+    classes.push(`${RANK_BG[band]} rounded-[2px]`);
+    if (status === "learning") { classes.push(LEARNING_UNDERLINE_CLS); hasLearningUnderline = true; }
   }
+
+  if (i1?.isTarget) classes.push(I1_TARGET_GLOW_CLS);
+  if (inPhrase && !hasLearningUnderline) classes.push(PHRASE_UNDERLINE_CLS);
   return classes.filter(Boolean).join(" ");
 }

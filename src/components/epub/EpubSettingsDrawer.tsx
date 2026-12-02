@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { X } from "lucide-react";
+import { EpubHighlightLegend } from "./EpubHighlightLegend";
 import { loadPopoverSize, savePopoverSize, type PopoverSize } from "@/lib/epub/epubPopoverSize";
 import { getProficiencySystemLabel } from "@/lib/proficiencyScale";
 import type { EpubHighlightMode, EpubScrollMode, EpubSettings, EpubTheme } from "@/types/epubReader.types";
@@ -75,20 +76,8 @@ export const EpubSettingsDrawer: React.FC<EpubSettingsDrawerProps> = ({
             <span className="tabular-nums text-slate-900">{settings.fontSize}px</span>
           </div>
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => onChange({ ...settings, fontSize: Math.max(14, settings.fontSize - 2) })}
-              className="flex-1 rounded-xl border border-slate-200 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
-            >
-              A-
-            </button>
-            <button
-              type="button"
-              onClick={() => onChange({ ...settings, fontSize: Math.min(26, settings.fontSize + 2) })}
-              className="flex-1 rounded-xl border border-slate-200 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
-            >
-              A+
-            </button>
+            <button type="button" onClick={() => onChange({ ...settings, fontSize: Math.max(14, settings.fontSize - 2) })} className="flex-1 rounded-xl border border-slate-200 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">A-</button>
+            <button type="button" onClick={() => onChange({ ...settings, fontSize: Math.min(26, settings.fontSize + 2) })} className="flex-1 rounded-xl border border-slate-200 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">A+</button>
           </div>
         </div>
 
@@ -96,20 +85,27 @@ export const EpubSettingsDrawer: React.FC<EpubSettingsDrawerProps> = ({
           <div className="text-xs font-medium text-slate-500">Highlight Mode</div>
           <div className="grid grid-cols-5 gap-1.5">
             {highlightModes.map((hm) => (
-              <button
-                key={hm.id}
-                type="button"
-                onClick={() => onChange({ ...settings, highlightMode: hm.id, highlightUnknown: hm.id !== "off" })}
-                className={`rounded-lg border py-1.5 text-[11px] font-medium cursor-pointer transition ${
-                  (settings.highlightMode || "status") === hm.id
-                    ? "border-slate-900 bg-slate-900 text-white"
-                    : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
-                }`}
-              >
+              <button key={hm.id} type="button" onClick={() => onChange({ ...settings, highlightMode: hm.id, highlightUnknown: hm.id !== "off" })}
+                className={`rounded-lg border py-1.5 text-[11px] font-medium cursor-pointer transition ${(settings.highlightMode || "status") === hm.id ? "border-slate-900 bg-slate-900 text-white" : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}`}>
                 {hm.label}
               </button>
             ))}
           </div>
+          <EpubHighlightLegend mode={settings.highlightMode || "status"} language={language} />
+          {(settings.highlightMode || "status") !== "off" && (
+            <label className="flex items-center justify-between rounded-xl border border-slate-200 px-3 py-2 cursor-pointer">
+              <div>
+                <div className="text-xs font-semibold text-slate-900">i+1 Sentence Wash</div>
+                <div className="text-[11px] text-slate-500">Tint full i+1 sentences in emerald</div>
+              </div>
+              <input
+                type="checkbox"
+                checked={settings.showIPlusOneWash ?? ((settings.highlightMode || "status") === "status" || (settings.highlightMode || "status") === "i1")}
+                onChange={(e) => onChange({ ...settings, showIPlusOneWash: e.target.checked })}
+                className="h-4 w-4 accent-slate-900 cursor-pointer"
+              />
+            </label>
+          )}
         </div>
 
         <div className="space-y-2">

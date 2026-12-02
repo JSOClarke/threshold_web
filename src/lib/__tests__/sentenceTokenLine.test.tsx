@@ -23,9 +23,9 @@ describe("SentenceTokenLine status resolution", () => {
         statusMap={{}}
       />
     );
-    expect(getByText("encantaba").className).not.toContain("decoration-dotted");
-    expect(getByText("extra").className).toContain("decoration-amber-400");
-    expect(getByText("halago").className).toContain("font-semibold");
+    expect(getByText("encantaba").className).not.toContain("bg-[rgba(99,102,241");
+    expect(getByText("extra").className).toContain("bg-[rgba(245,158,11");
+    expect(getByText("halago").className).toContain("text-shadow:0_0_8px_rgba(16,185,129");
   });
 
   it("lets local statusMap override server user_status including explicit clears", () => {
@@ -37,8 +37,8 @@ describe("SentenceTokenLine status resolution", () => {
         statusMap={{ "cid-encantar": undefined as any, "cid-extra": "known" }}
       />
     );
-    expect(getByText("encantaba").className).toContain("decoration-dotted");
-    expect(getByText("extra").className).not.toContain("decoration-amber-400");
-    expect(getByText("extra").className).not.toContain("decoration-dotted");
+    expect(getByText("encantaba").className).toContain("bg-[rgba(99,102,241");
+    expect(getByText("extra").className).not.toContain("bg-[rgba(245,158,11");
+    expect(getByText("extra").className).not.toContain("bg-[rgba(99,102,241");
   });
 });

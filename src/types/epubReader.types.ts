@@ -40,6 +40,7 @@ export interface EpubSettings {
   scrollMode: EpubScrollMode;
   highlightUnknown: boolean;
   highlightMode?: EpubHighlightMode;
+  showIPlusOneWash?: boolean;
   autoParse?: boolean;
   showFurigana?: boolean;
 }

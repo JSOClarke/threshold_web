@@ -1,7 +1,7 @@
 import React, { useMemo, useRef } from "react";
-import { computeIPlusOneMap, getTokenHighlightClass } from "@/lib/epub/epubHighlightUtils";
+import { computeIPlusOneMap, getTokenHighlightClass, I1_SENTENCE_WASH_CLS } from "@/lib/epub/epubHighlightUtils";
 import { buildFuriganaSegments } from "@/lib/epub/furiganaUtils";
-import type { EpubHighlightMode, ParsedBlockResult, ParsedToken, SelectedWordContext } from "@/types/epubReader.types";
+import type { EpubHighlightMode, EpubTheme, ParsedBlockResult, ParsedToken, SelectedWordContext } from "@/types/epubReader.types";
 import type { UserVocabStatus } from "@/types/vocabulary.types";
 
 interface EpubParagraphBlockProps {
@@ -9,6 +9,8 @@ interface EpubParagraphBlockProps {
   parsed?: ParsedBlockResult;
   statusMap: Record<string, UserVocabStatus>;
   highlightMode: EpubHighlightMode;
+  showIPlusOneWash?: boolean;
+  theme?: EpubTheme;
   showFurigana?: boolean;
   selectedWordStart?: number | null;
   onSelectWord: (ctx: SelectedWordContext) => void;
@@ -33,7 +35,7 @@ function extractSentence(text: string, start: number, end: number): string {
 }
 
 export const EpubParagraphBlock: React.FC<EpubParagraphBlockProps> = ({
-  rawText, parsed, statusMap, highlightMode, showFurigana = true, selectedWordStart, onSelectWord, onOpenWheel,
+  rawText, parsed, statusMap, highlightMode, showIPlusOneWash = true, theme = "light", showFurigana = true, selectedWordStart, onSelectWord, onOpenWheel,
 }) => {
   const holdTimerRef = useRef<number | null>(null);
   const holdStartRef = useRef<{ x: number; y: number } | null>(null);
@@ -59,7 +61,7 @@ export const EpubParagraphBlock: React.FC<EpubParagraphBlockProps> = ({
     if (holdTimerRef.current !== null) { window.clearTimeout(holdTimerRef.current); holdTimerRef.current = null; }
   };
 
-  const inI1Range = (s: number, e: number) => highlightMode !== "off" && i1Data.sentenceRanges.some((r) => s >= r.start && e <= r.end);
+  const inI1Range = (s: number, e: number) => showIPlusOneWash && highlightMode !== "off" && i1Data.sentenceRanges.some((r) => s >= r.start && e <= r.end);
   const parts: React.ReactNode[] = [];
   let cursor = 0;
 
@@ -67,7 +69,7 @@ export const EpubParagraphBlock: React.FC<EpubParagraphBlockProps> = ({
     const start = Math.max(cursor, tok.start);
     const end = Math.max(start, tok.end);
     if (start > cursor) {
-      parts.push(<span key={`g-${idx}`} className={inI1Range(cursor, start) ? "bg-[rgba(14,116,144,0.075)]" : undefined}>{parsed.text.slice(cursor, start)}</span>);
+      parts.push(<span key={`g-${idx}`} className={inI1Range(cursor, start) ? I1_SENTENCE_WASH_CLS : undefined}>{parsed.text.slice(cursor, start)}</span>);
     }
     const surface = parsed.text.slice(start, end) || tok.surface;
     const cid = tok.canonical?.canonical_id || tok.canonical?.id;
@@ -77,9 +79,9 @@ export const EpubParagraphBlock: React.FC<EpubParagraphBlockProps> = ({
     const i1 = i1Data.tokenMap.get(idx) || null;
 
     if (!isInteractive) {
-      parts.push(<span key={`t-${idx}`} className={i1 && highlightMode !== "off" ? "bg-[rgba(14,116,144,0.075)]" : undefined}>{surface}</span>);
+      parts.push(<span key={`t-${idx}`} className={showIPlusOneWash && i1 && highlightMode !== "off" ? I1_SENTENCE_WASH_CLS : undefined}>{surface}</span>);
     } else {
-      const cls = getTokenHighlightClass(tok, status, highlightMode, selectedWordStart === tok.start, inPhrase, i1);
+      const cls = getTokenHighlightClass(tok, status, highlightMode, selectedWordStart === tok.start, inPhrase, i1, showIPlusOneWash, theme);
       parts.push(
         <span
           key={`t-${idx}`} role="button" tabIndex={0}

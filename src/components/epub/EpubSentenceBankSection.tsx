@@ -96,7 +96,7 @@ export const EpubSentenceBankSection: React.FC<EpubSentenceBankSectionProps> = (
             <div
               key={entry.id}
               className={`rounded-lg px-2.5 py-2 space-y-1 ${
-                entry.unknown_count === 1 ? "bg-[rgba(14,116,144,0.08)]" : "bg-[#F8FAFC]"
+                entry.unknown_count === 1 ? "bg-[rgba(16,185,129,0.075)]" : "bg-[#F8FAFC]"
               }`}
             >
               <p className={`${sizePreset?.bankTextClass || "text-[12.5px]"} leading-[1.45] text-[#0F172A]`}>

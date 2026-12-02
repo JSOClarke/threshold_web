@@ -19,15 +19,22 @@ export const SentenceTokenSpan: React.FC<SentenceTokenSpanProps> = ({
 }) => {
   const clickable = Boolean(token.canonical_id && onSelect);
   let tone = "text-slate-600";
+  const glow = "[text-shadow:0_0_8px_rgba(16,185,129,0.65),0_0_2px_rgba(16,185,129,0.4)] font-semibold";
 
   if (isSelected) {
     tone = "rounded-[2px] bg-slate-900 text-white font-semibold";
   } else if (isTarget) {
-    tone = "rounded-[2px] bg-[rgba(6,182,212,0.28)] text-[#0F172A] font-semibold";
+    const baseBg =
+      status === "learning"
+        ? "bg-[rgba(245,158,11,0.24)]"
+        : status === "known"
+          ? "bg-[rgba(16,185,129,0.14)]"
+          : "bg-[rgba(99,102,241,0.16)]";
+    tone = `rounded-[2px] ${baseBg} text-[#0F172A] ${glow}`;
   } else if (token.canonical_id && status === "learning") {
-    tone = "text-slate-900 underline decoration-amber-400 decoration-2 underline-offset-4";
+    tone = "rounded-[2px] bg-[rgba(245,158,11,0.22)] text-slate-900";
   } else if (token.canonical_id && (!status || status === "ignored")) {
-    tone = "text-slate-800 underline decoration-dotted decoration-slate-300 underline-offset-4";
+    tone = "rounded-[2px] bg-[rgba(99,102,241,0.13)] text-slate-900";
   }
 
   const hoverTone = clickable
