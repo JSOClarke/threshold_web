@@ -11,6 +11,7 @@ import { WordSentenceBox } from "./WordSentenceBox";
 interface MonochromeWordReviewCardProps {
   card: UserFlashcard;
   language: string;
+  autoplay?: boolean;
   onRate: (rating: FsrsRating) => void;
   onMarkKnown: () => void;
 }
@@ -29,14 +30,19 @@ function formatLastSeen(iso: string | null): string {
 export const MonochromeWordReviewCard: React.FC<MonochromeWordReviewCardProps> = ({
   card,
   language,
+  autoplay = false,
   onRate,
   onMarkKnown,
 }) => {
   const [revealed, setRevealed] = useState(false);
+  const wordText = card.target_lemma || card.target_surface;
 
   useEffect(() => {
     setRevealed(false);
-  }, [card.canonical_id]);
+    if (autoplay && wordText) {
+      speakSpanish(wordText, card.language || language, 0.9);
+    }
+  }, [card.canonical_id, autoplay, wordText, card.language, language]);
 
   useEffect(() => {
     if (revealed) return;
@@ -59,8 +65,6 @@ export const MonochromeWordReviewCard: React.FC<MonochromeWordReviewCardProps> =
     lapses: card.lapses ?? 0,
     lastReviewedAt: card.last_reviewed_at,
   };
-
-  const wordText = card.target_lemma || card.target_surface;
 
   return (
     <section className="rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-sm space-y-6">

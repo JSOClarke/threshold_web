@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { Volume2, VolumeX } from "lucide-react";
 import { Link } from "react-router-dom";
 import { markFlashcardWordKnown, submitFlashcardReview } from "@/api/flashcards.api";
 import { fetchOutputNodeSrs, gradeOutputNodeSrs, isOutputNodeDue, type OutputNodeSrsRecord } from "@/api/outputNodes.api";
@@ -6,7 +7,7 @@ import { MonochromeWordReviewCard } from "@/components/flashcards/MonochromeWord
 import { OutputNodesReviewDeck } from "@/components/flashcards/OutputNodesReviewDeck";
 import { MetricInfoTooltip } from "@/components/inspector/MetricInfoTooltip";
 import { useFlashcardSession } from "@/hooks/useFlashcardSession";
-import { DAILY_NEW_PRESETS, recordNewCardStudied } from "@/lib/dailyReviewBudget";
+import { DAILY_NEW_PRESETS, getAutoplayAudio, recordNewCardStudied, setAutoplayAudio } from "@/lib/dailyReviewBudget";
 import type { FsrsRating } from "@/lib/fsrs";
 
 interface FlashcardReviewPageProps {
@@ -20,7 +21,10 @@ export const FlashcardReviewPage: React.FC<FlashcardReviewPageProps> = ({ userId
     dailyNewLimit, updateDailyNewLimit, studyExtraNew,
   } = useFlashcardSession(userId, activeLanguage);
   const [deckTab, setDeckTab] = useState<"words" | "output">("words");
+  const [autoplay, setAutoplay] = useState(() => getAutoplayAudio());
   const [outputSrs, setOutputSrs] = useState<Record<number, OutputNodeSrsRecord>>({});
+
+  const toggleAutoplay = () => setAutoplay((prev) => { setAutoplayAudio(!prev); return !prev; });
 
   useEffect(() => { void fetchOutputNodeSrs(userId, activeLanguage).then(setOutputSrs); }, [userId, activeLanguage]);
 
@@ -127,23 +131,36 @@ export const FlashcardReviewPage: React.FC<FlashcardReviewPageProps> = ({ userId
               <span className="text-slate-300">·</span>
               <span><strong className="text-slate-900">{remainingNew}</strong> new left today</span>
             </div>
-            <div className="flex items-center gap-1">
-              <span className="text-slate-400 mr-1">New/day:</span>
-              {DAILY_NEW_PRESETS.map((n) => (
-                <button
-                  key={n}
-                  type="button"
-                  onClick={() => updateDailyNewLimit(n)}
-                  className={`rounded-full px-2 py-0.5 text-[11px] font-medium transition cursor-pointer ${
-                    dailyNewLimit === n ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-500 hover:text-slate-900"
-                  }`}
-                >
-                  {n}
-                </button>
-              ))}
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={toggleAutoplay}
+                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-medium transition cursor-pointer ${
+                  autoplay ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-500 hover:text-slate-900"
+                }`}
+                title="Automatically pronounce the word when a card appears"
+              >
+                {autoplay ? <Volume2 className="h-3 w-3" /> : <VolumeX className="h-3 w-3" />}
+                <span>Autoplay</span>
+              </button>
+              <div className="flex items-center gap-1">
+                <span className="text-slate-400 mr-0.5">New/day:</span>
+                {DAILY_NEW_PRESETS.map((n) => (
+                  <button
+                    key={n}
+                    type="button"
+                    onClick={() => updateDailyNewLimit(n)}
+                    className={`rounded-full px-2 py-0.5 text-[11px] font-medium transition cursor-pointer ${
+                      dailyNewLimit === n ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-500 hover:text-slate-900"
+                    }`}
+                  >
+                    {n}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
-          <MonochromeWordReviewCard card={currentCard} language={activeLanguage} onRate={handleRateWord} onMarkKnown={handleMarkKnown} />
+          <MonochromeWordReviewCard card={currentCard} language={activeLanguage} autoplay={autoplay} onRate={handleRateWord} onMarkKnown={handleMarkKnown} />
         </div>
       )}
     </div>

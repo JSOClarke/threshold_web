@@ -83,3 +83,21 @@ export function grantExtraNewCards(userId: string, language: string, count = 10,
   const st = readDailyState(userId, language, now);
   writeDailyState(userId, language, { ...st, extraNew: st.extraNew + count });
 }
+
+const AUTOPLAY_KEY = "threshold_srs_autoplay";
+
+export function getAutoplayAudio(): boolean {
+  try {
+    return localStorage.getItem(AUTOPLAY_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+export function setAutoplayAudio(enabled: boolean): void {
+  try {
+    localStorage.setItem(AUTOPLAY_KEY, enabled ? "1" : "0");
+  } catch {
+    // ignore
+  }
+}
