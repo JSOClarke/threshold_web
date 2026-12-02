@@ -1,7 +1,7 @@
 const LIMIT_PREFIX = "threshold_srs_new_limit_";
 const TODAY_PREFIX = "threshold_srs_today_";
 
-export const DAILY_NEW_PRESETS = [10, 20, 30] as const;
+export const DAILY_NEW_PRESETS = [0, 10, 20, 30] as const;
 
 export function getLocalDateKey(now = new Date()): string {
   const y = now.getFullYear();
@@ -13,8 +13,11 @@ export function getLocalDateKey(now = new Date()): string {
 export function getDailyNewLimit(language = "es"): number {
   const lang = (language || "es").split("-")[0].toLowerCase();
   try {
-    const raw = Number(localStorage.getItem(`${LIMIT_PREFIX}${lang}`));
-    if (Number.isFinite(raw) && raw > 0 && raw <= 200) return raw;
+    const rawStr = localStorage.getItem(`${LIMIT_PREFIX}${lang}`);
+    if (rawStr !== null) {
+      const raw = Number(rawStr);
+      if (Number.isFinite(raw) && raw >= 0 && raw <= 200) return raw;
+    }
   } catch {
     // ignore
   }

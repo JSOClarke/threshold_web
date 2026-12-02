@@ -28,11 +28,10 @@ describe("dailyReviewBudget (Anki-style daily new cap)", () => {
     expect(getRemainingNewToday("u1", "es", day2)).toBe(10);
   });
 
-  it("supports optional overtime via grantExtraNewCards", () => {
+  it("supports 0 new/day for reviews-only mode and overtime via grantExtraNewCards", () => {
     const day = new Date("2026-12-02T10:00:00");
-    setDailyNewLimit("ja", 2);
-    recordNewCardStudied("u1", "ja", day);
-    recordNewCardStudied("u1", "ja", day);
+    setDailyNewLimit("ja", 0);
+    expect(getDailyNewLimit("ja")).toBe(0);
     expect(getRemainingNewToday("u1", "ja", day)).toBe(0);
 
     grantExtraNewCards("u1", "ja", 10, day);
