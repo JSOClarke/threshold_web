@@ -50,7 +50,7 @@ describe("computeComprehensionHints", () => {
     expect(hints.has(8)).toBe(false);
   });
 
-  it("returns empty map when sentence already meets target comprehension", () => {
+  it("never hints an i+1 sentence even when comprehension is below target", () => {
     const tokens: ParsedToken[] = [
       mkTok("k1", "Yo", 1, "I"),
       mkTok("k2", "leo", 100, "read"),
@@ -58,7 +58,21 @@ describe("computeComprehensionHints", () => {
       mkTok("k4", "buen", 40, "good"),
       mkTok("u1", "libro", 120, "book"),
     ];
-    // 4/5 = 80%, target 80% -> 0 hints
-    expect(computeComprehensionHints(tokens, { k1: "known", k2: "known", k3: "known", k4: "known" }, 80).size).toBe(0);
+    // 4/5 = 80%, target 98% -> still 0 hints because it's already an i+1 sentence!
+    expect(computeComprehensionHints(tokens, { k1: "known", k2: "known", k3: "known", k4: "known" }, 98).size).toBe(0);
+  });
+
+  it("always leaves at least 1 unknown word unhinted at 98% target to preserve i+1 acquisition", () => {
+    const tokens: ParsedToken[] = [
+      mkTok("k1", "El", 1, "the"),
+      mkTok("k2", "niño", 120, "boy"),
+      mkTok("u_common", "mira", 180, "looks"),
+      mkTok("u_rare", "almena", 18000, "battlement"),
+    ];
+    // 2/4 known, 2 unknown, target 98% -> hints only the rarest word and leaves u_common unhinted
+    const hints = computeComprehensionHints(tokens, { k1: "known", k2: "known" }, 98);
+    expect(hints.size).toBe(1);
+    expect(hints.get(3)).toBe("battlement");
+    expect(hints.has(2)).toBe(false);
   });
 });

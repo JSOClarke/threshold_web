@@ -60,6 +60,7 @@ export function computeComprehensionHints(
   for (const indices of groups) {
     let totalWords = 0;
     let knownCount = 0;
+    const uniqueNonKnown = new Set<string>();
     const candidates = new Map<string, { firstIdx: number; count: number; isLearning: boolean; rank: number; gloss: string }>();
 
     for (const idx of indices) {
@@ -76,6 +77,7 @@ export function computeComprehensionHints(
         continue;
       }
 
+      uniqueNonKnown.add(cid);
       const existing = candidates.get(cid);
       if (existing) {
         existing.count++;
@@ -89,7 +91,8 @@ export function computeComprehensionHints(
       candidates.set(cid, { firstIdx: idx, count: 1, isLearning: status === "learning", rank, gloss });
     }
 
-    if (totalWords === 0) continue;
+    // Never hint an i+1 sentence (only 1 unique non-known word) so the learner acquires it in context.
+    if (totalWords === 0 || uniqueNonKnown.size <= 1) continue;
     const targetKnown = Math.ceil((totalWords * targetPct) / 100);
     let needed = targetKnown - knownCount;
     if (needed <= 0) continue;
@@ -99,10 +102,12 @@ export function computeComprehensionHints(
       return b.rank - a.rank;
     });
 
+    let remainingNonKnown = uniqueNonKnown.size;
     for (const cand of sorted) {
-      if (needed <= 0) break;
+      if (needed <= 0 || remainingNonKnown <= 1) break;
       hints.set(cand.firstIdx, cand.gloss);
       needed -= cand.count;
+      remainingNonKnown--;
     }
   }
 
