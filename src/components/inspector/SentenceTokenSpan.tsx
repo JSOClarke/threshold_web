@@ -23,7 +23,7 @@ export const SentenceTokenSpan: React.FC<SentenceTokenSpanProps> = ({
   if (isSelected) {
     tone = "rounded bg-slate-900 text-white font-semibold px-1 py-0.5 shadow-xs";
   } else if (isTarget) {
-    tone = "rounded bg-slate-900/8 text-slate-950 font-semibold px-1 py-0.5 ring-1 ring-slate-300";
+    tone = "rounded bg-[rgba(6,182,212,0.22)] text-[#0F172A] font-semibold px-1 py-0.5";
   } else if (token.canonical_id && status === "learning") {
     tone = "text-slate-900 underline decoration-amber-400 decoration-2 underline-offset-4";
   } else if (token.canonical_id && (!status || status === "ignored")) {

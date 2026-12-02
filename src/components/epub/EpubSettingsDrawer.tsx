@@ -1,14 +1,12 @@
-import React from "react";
+import React, { useState } from "react";
 import { X } from "lucide-react";
+import { loadPopoverSize, savePopoverSize, type PopoverSize } from "@/lib/epub/epubPopoverSize";
 import { getProficiencySystemLabel } from "@/lib/proficiencyScale";
 import type { EpubHighlightMode, EpubScrollMode, EpubSettings, EpubTheme } from "@/types/epubReader.types";
 
 interface EpubSettingsDrawerProps {
-  open: boolean;
-  settings: EpubSettings;
-  language?: string;
-  onChange: (next: EpubSettings) => void;
-  onClose: () => void;
+  open: boolean; settings: EpubSettings; language?: string;
+  onChange: (next: EpubSettings) => void; onClose: () => void;
 }
 
 const THEMES: { id: EpubTheme; label: string; preview: string }[] = [
@@ -16,14 +14,14 @@ const THEMES: { id: EpubTheme; label: string; preview: string }[] = [
   { id: "sepia", label: "Sepia", preview: "bg-[#FAF4E8] text-stone-900 border-amber-200" },
   { id: "dark", label: "Dark", preview: "bg-[#0A0A0C] text-zinc-100 border-zinc-800" },
 ];
+const POPUP_SIZES: { id: PopoverSize; label: string }[] = [
+  { id: "sm", label: "Small" }, { id: "md", label: "Medium" }, { id: "lg", label: "Large" },
+];
 
 export const EpubSettingsDrawer: React.FC<EpubSettingsDrawerProps> = ({
-  open,
-  settings,
-  language,
-  onChange,
-  onClose,
+  open, settings, language, onChange, onClose,
 }) => {
+  const [popupSize, setPopupSize] = useState<PopoverSize>(() => loadPopoverSize());
   if (!open) return null;
 
   const highlightModes: { id: EpubHighlightMode; label: string }[] = [
@@ -51,14 +49,8 @@ export const EpubSettingsDrawer: React.FC<EpubSettingsDrawerProps> = ({
           <div className="text-xs font-medium text-slate-500">Paper Theme</div>
           <div className="grid grid-cols-3 gap-2">
             {THEMES.map((t) => (
-              <button
-                key={t.id}
-                type="button"
-                onClick={() => onChange({ ...settings, theme: t.id })}
-                className={`rounded-xl border py-2 text-xs font-medium cursor-pointer transition ${t.preview} ${
-                  settings.theme === t.id ? "ring-2 ring-slate-900" : "opacity-80 hover:opacity-100"
-                }`}
-              >
+              <button key={t.id} type="button" onClick={() => onChange({ ...settings, theme: t.id })}
+                className={`rounded-xl border py-2 text-xs font-medium cursor-pointer transition ${t.preview} ${settings.theme === t.id ? "ring-2 ring-slate-900" : "opacity-80 hover:opacity-100"}`}>
                 {t.label}
               </button>
             ))}
@@ -69,16 +61,8 @@ export const EpubSettingsDrawer: React.FC<EpubSettingsDrawerProps> = ({
           <div className="text-xs font-medium text-slate-500">Reading Mode</div>
           <div className="grid grid-cols-2 gap-2">
             {(["scroll", "paged"] as EpubScrollMode[]).map((mode) => (
-              <button
-                key={mode}
-                type="button"
-                onClick={() => onChange({ ...settings, scrollMode: mode })}
-                className={`rounded-xl border py-2 text-xs font-medium cursor-pointer transition ${
-                  settings.scrollMode === mode
-                    ? "border-slate-900 bg-slate-900 text-white"
-                    : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
-                }`}
-              >
+              <button key={mode} type="button" onClick={() => onChange({ ...settings, scrollMode: mode })}
+                className={`rounded-xl border py-2 text-xs font-medium cursor-pointer transition ${settings.scrollMode === mode ? "border-slate-900 bg-slate-900 text-white" : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}`}>
                 {mode === "scroll" ? "Vertical Scroll" : "Horizontal Paged"}
               </button>
             ))}
@@ -123,6 +107,18 @@ export const EpubSettingsDrawer: React.FC<EpubSettingsDrawerProps> = ({
                 }`}
               >
                 {hm.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          <div className="text-xs font-medium text-slate-500">Popup Size</div>
+          <div className="grid grid-cols-3 gap-2">
+            {POPUP_SIZES.map((sz) => (
+              <button key={sz.id} type="button" onClick={() => { setPopupSize(sz.id); savePopoverSize(sz.id); }}
+                className={`rounded-xl border py-2 text-xs font-medium cursor-pointer transition ${popupSize === sz.id ? "border-slate-900 bg-slate-900 text-white" : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}`}>
+                {sz.label}
               </button>
             ))}
           </div>

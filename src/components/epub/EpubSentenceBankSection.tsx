@@ -93,7 +93,12 @@ export const EpubSentenceBankSection: React.FC<EpubSentenceBankSectionProps> = (
       ) : (
         <div className={`${sizePreset?.bankListClass || "max-h-[155px]"} space-y-1.5 overflow-y-auto pr-0.5`}>
           {rows.map((entry) => (
-            <div key={entry.id} className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-2 space-y-1">
+            <div
+              key={entry.id}
+              className={`rounded-lg px-2.5 py-2 space-y-1 ${
+                entry.unknown_count === 1 ? "bg-[rgba(14,116,144,0.08)]" : "bg-[#F8FAFC]"
+              }`}
+            >
               <p className={`${sizePreset?.bankTextClass || "text-[12.5px]"} leading-[1.45] text-[#0F172A]`}>
                 <SentenceTokenLine
                   sentence={entry.sentence}
