@@ -1,0 +1,64 @@
+import { describe, it, expect } from "vitest";
+import { computeComprehensionHints, extractShortGloss } from "@/lib/epub/comprehensionHints";
+import type { ParsedToken } from "@/types/epubReader.types";
+
+const mkTok = (id: string, surface: string, rank: number | null, def: string): ParsedToken => ({
+  surface,
+  start: 0,
+  end: surface.length,
+  canonical: { id, lemma: surface, rank, definitions: [def] },
+});
+
+describe("extractShortGloss", () => {
+  it("strips parentheticals, splits on punctuation, and trims cleanly", () => {
+    expect(extractShortGloss(["(figurative) to conquer; to win over"])).toBe("to conquer");
+    expect(extractShortGloss(["(literary) a very long meandering definition here"])).toBe("a very long mea…");
+    expect(extractShortGloss([])).toBeNull();
+  });
+});
+
+describe("computeComprehensionHints", () => {
+  it("hints rarest unknown words before common or learning words until target comprehension is met", () => {
+    const tokens: ParsedToken[] = [
+      mkTok("k1", "El", 1, "the"),
+      mkTok("k2", "hombre", 50, "man"),
+      mkTok("k3", "vio", 80, "saw"),
+      mkTok("k4", "un", 2, "a"),
+      mkTok("k5", "gran", 90, "great"),
+      mkTok("k6", "mar", 300, "sea"),
+      mkTok("u_common", "casa", 200, "house"),
+      mkTok("u_rare", "almena", 18000, "battlement"),
+      mkTok("l_rare", "bruma", 25000, "mist"),
+      mkTok("u_unranked", "celaje", null, "cloudscape"),
+    ];
+    const statusMap = {
+      k1: "known" as const,
+      k2: "known" as const,
+      k3: "known" as const,
+      k4: "known" as const,
+      k5: "known" as const,
+      k6: "known" as const,
+      l_rare: "learning" as const,
+    };
+    // 10 words, 6 known. Target 85% -> ceil(8.5) = 9 -> needs 3 hints.
+    // Order: u_unranked (unknown, Inf), u_rare (unknown, 18000), u_common (unknown, 200) -> leaves l_rare unspoiled!
+    const hints = computeComprehensionHints(tokens, statusMap, 85);
+    expect(hints.size).toBe(3);
+    expect(hints.get(9)).toBe("cloudscape");
+    expect(hints.get(7)).toBe("battlement");
+    expect(hints.get(6)).toBe("house");
+    expect(hints.has(8)).toBe(false);
+  });
+
+  it("returns empty map when sentence already meets target comprehension", () => {
+    const tokens: ParsedToken[] = [
+      mkTok("k1", "Yo", 1, "I"),
+      mkTok("k2", "leo", 100, "read"),
+      mkTok("k3", "un", 2, "a"),
+      mkTok("k4", "buen", 40, "good"),
+      mkTok("u1", "libro", 120, "book"),
+    ];
+    // 4/5 = 80%, target 80% -> 0 hints
+    expect(computeComprehensionHints(tokens, { k1: "known", k2: "known", k3: "known", k4: "known" }, 80).size).toBe(0);
+  });
+});

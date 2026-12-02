@@ -1,4 +1,5 @@
 import React, { useMemo, useRef } from "react";
+import { computeComprehensionHints } from "@/lib/epub/comprehensionHints";
 import { computeIPlusOneMap, getTokenHighlightClass, I1_SENTENCE_WASH_CLS } from "@/lib/epub/epubHighlightUtils";
 import { buildFuriganaSegments } from "@/lib/epub/furiganaUtils";
 import type { EpubHighlightMode, EpubTheme, ParsedBlockResult, ParsedToken, SelectedWordContext } from "@/types/epubReader.types";
@@ -10,6 +11,7 @@ interface EpubParagraphBlockProps {
   statusMap: Record<string, UserVocabStatus>;
   highlightMode: EpubHighlightMode;
   showIPlusOneWash?: boolean;
+  comprehensionTarget?: number;
   theme?: EpubTheme;
   showFurigana?: boolean;
   selectedWordStart?: number | null;
@@ -35,7 +37,7 @@ function extractSentence(text: string, start: number, end: number): string {
 }
 
 export const EpubParagraphBlock: React.FC<EpubParagraphBlockProps> = ({
-  rawText, parsed, statusMap, highlightMode, showIPlusOneWash = true, theme = "light", showFurigana = true, selectedWordStart, onSelectWord, onOpenWheel,
+  rawText, parsed, statusMap, highlightMode, showIPlusOneWash = true, comprehensionTarget = 0, theme = "light", showFurigana = true, selectedWordStart, onSelectWord, onOpenWheel,
 }) => {
   const holdTimerRef = useRef<number | null>(null);
   const holdStartRef = useRef<{ x: number; y: number } | null>(null);
@@ -44,6 +46,10 @@ export const EpubParagraphBlock: React.FC<EpubParagraphBlockProps> = ({
   const i1Data = useMemo(
     () => (parsed ? computeIPlusOneMap(parsed, statusMap) : { tokenMap: new Map(), sentenceRanges: [] }),
     [parsed, statusMap]
+  );
+  const hintMap = useMemo(
+    () => (parsed && comprehensionTarget > 0 ? computeComprehensionHints(parsed.tokens || [], statusMap, comprehensionTarget) : new Map<number, string>()),
+    [parsed, statusMap, comprehensionTarget]
   );
 
   if (!parsed || !parsed.tokens?.length) {
@@ -119,8 +125,12 @@ export const EpubParagraphBlock: React.FC<EpubParagraphBlockProps> = ({
           className={`cursor-pointer select-none transition-colors ${cls}`}
         >{(() => {
           const segs = showFurigana ? buildFuriganaSegments(surface, tok.reading || tok.canonical?.reading, tok.canonical?.lemma || tok.lemma) : null;
-          if (!segs) return surface;
-          return segs.map((seg, si) => seg.ruby ? <ruby key={si}>{seg.base}<rt className="text-[0.55em] font-normal select-none opacity-75">{seg.ruby}</rt></ruby> : seg.base);
+          const baseContent = segs
+            ? segs.map((seg, si) => seg.ruby ? <ruby key={si}>{seg.base}<rt className="text-[0.55em] font-normal select-none opacity-75">{seg.ruby}</rt></ruby> : seg.base)
+            : surface;
+          const hint = hintMap.get(idx);
+          if (!hint) return baseContent;
+          return <ruby>{baseContent}<rt className="text-[0.52em] font-sans font-normal select-none pointer-events-none opacity-75 px-0.5">{hint}</rt></ruby>;
         })()}</span>
       );
     }
@@ -128,5 +138,5 @@ export const EpubParagraphBlock: React.FC<EpubParagraphBlockProps> = ({
   });
 
   if (cursor < parsed.text.length) parts.push(<span key="tail">{parsed.text.slice(cursor)}</span>);
-  return <p className="mb-4 leading-relaxed">{parts}</p>;
+  return <p className={`mb-4 ${hintMap.size > 0 ? "leading-[2.15]" : "leading-relaxed"}`}>{parts}</p>;
 };

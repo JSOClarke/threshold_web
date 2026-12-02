@@ -41,6 +41,7 @@ export interface EpubSettings {
   highlightUnknown: boolean;
   highlightMode?: EpubHighlightMode;
   showIPlusOneWash?: boolean;
+  comprehensionTarget?: 0 | 85 | 90 | 95 | 98;
   autoParse?: boolean;
   showFurigana?: boolean;
 }

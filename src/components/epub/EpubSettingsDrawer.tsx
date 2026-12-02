@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { X } from "lucide-react";
 import { EpubHighlightLegend } from "./EpubHighlightLegend";
+import { COMPREHENSION_PRESETS } from "@/lib/epub/comprehensionHints";
 import { loadPopoverSize, savePopoverSize, type PopoverSize } from "@/lib/epub/epubPopoverSize";
 import { getProficiencySystemLabel } from "@/lib/proficiencyScale";
 import type { EpubHighlightMode, EpubScrollMode, EpubSettings, EpubTheme } from "@/types/epubReader.types";
@@ -94,18 +95,25 @@ export const EpubSettingsDrawer: React.FC<EpubSettingsDrawerProps> = ({
           <EpubHighlightLegend mode={settings.highlightMode || "status"} language={language} />
           {(settings.highlightMode || "status") !== "off" && (
             <label className="flex items-center justify-between rounded-xl border border-slate-200 px-3 py-2 cursor-pointer">
-              <div>
-                <div className="text-xs font-semibold text-slate-900">i+1 Sentence Wash</div>
-                <div className="text-[11px] text-slate-500">Tint full i+1 sentences in emerald</div>
-              </div>
-              <input
-                type="checkbox"
-                checked={settings.showIPlusOneWash ?? ((settings.highlightMode || "status") === "status" || (settings.highlightMode || "status") === "i1")}
-                onChange={(e) => onChange({ ...settings, showIPlusOneWash: e.target.checked })}
-                className="h-4 w-4 accent-slate-900 cursor-pointer"
-              />
+              <div><div className="text-xs font-semibold text-slate-900">i+1 Sentence Wash</div><div className="text-[11px] text-slate-500">Tint full i+1 sentences in emerald</div></div>
+              <input type="checkbox" checked={settings.showIPlusOneWash ?? ((settings.highlightMode || "status") === "status" || (settings.highlightMode || "status") === "i1")} onChange={(e) => onChange({ ...settings, showIPlusOneWash: e.target.checked })} className="h-4 w-4 accent-slate-900 cursor-pointer" />
             </label>
           )}
+        </div>
+
+        <div className="space-y-2">
+          <div className="flex items-center justify-between text-xs font-medium text-slate-500">
+            <span>Comprehension Hints</span>
+            <span className="text-[10.5px] text-slate-400">Target per sentence</span>
+          </div>
+          <div className="grid grid-cols-5 gap-1.5">
+            {COMPREHENSION_PRESETS.map((p) => (
+              <button key={p.value} type="button" onClick={() => onChange({ ...settings, comprehensionTarget: p.value })}
+                className={`rounded-lg border py-1.5 text-[11px] font-medium cursor-pointer transition ${(settings.comprehensionTarget || 0) === p.value ? "border-slate-900 bg-slate-900 text-white" : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}`}>
+                {p.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="space-y-2">
@@ -121,17 +129,11 @@ export const EpubSettingsDrawer: React.FC<EpubSettingsDrawerProps> = ({
         </div>
 
         <label className="flex items-center justify-between rounded-xl border border-slate-200 p-3 cursor-pointer">
-          <div>
-            <div className="text-xs font-semibold text-slate-900">Automatic Parsing</div>
-            <div className="text-[11px] text-slate-500">Parse pages automatically as you read</div>
-          </div>
+          <div><div className="text-xs font-semibold text-slate-900">Automatic Parsing</div><div className="text-[11px] text-slate-500">Parse pages automatically as you read</div></div>
           <input type="checkbox" checked={settings.autoParse !== false} onChange={(e) => onChange({ ...settings, autoParse: e.target.checked })} className="h-4 w-4 accent-slate-900 cursor-pointer" />
         </label>
         <label className="flex items-center justify-between rounded-xl border border-slate-200 p-3 cursor-pointer">
-          <div>
-            <div className="text-xs font-semibold text-slate-900">Furigana (振り仮名)</div>
-            <div className="text-[11px] text-slate-500">Show kana readings above Japanese kanji</div>
-          </div>
+          <div><div className="text-xs font-semibold text-slate-900">Furigana (振り仮名)</div><div className="text-[11px] text-slate-500">Show kana readings above Japanese kanji</div></div>
           <input type="checkbox" checked={settings.showFurigana !== false} onChange={(e) => onChange({ ...settings, showFurigana: e.target.checked })} className="h-4 w-4 accent-slate-900 cursor-pointer" />
         </label>
       </div>
