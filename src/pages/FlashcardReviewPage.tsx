@@ -63,38 +63,60 @@ export const FlashcardReviewPage: React.FC<FlashcardReviewPageProps> = ({ userId
   };
 
   return (
-    <div className="mx-auto max-w-3xl space-y-5">
-      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200/80 pb-4">
-        <div className="space-y-1">
-          <div className="inline-flex items-center gap-1.5">
-            <h1 className="font-serif text-2xl sm:text-3xl font-medium tracking-tight text-slate-900">
-              SRS Reviews
-            </h1>
-            <MetricInfoTooltip
-              label="SRS Reviews"
-              text="Powered by FSRS. Pressing Again requeues the card at the end of this session until you pass it; Hard, Good, and Easy schedule your next review automatically."
-            />
+    <div className="mx-auto max-w-3xl space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 pb-3">
+        <div className="inline-flex items-center gap-2">
+          <div className="inline-flex rounded-full border border-slate-200 bg-slate-100/80 p-0.5 text-xs">
+            {(["words", "output"] as const).map((tab) => (
+              <button
+                key={tab}
+                type="button"
+                onClick={() => setDeckTab(tab)}
+                className={`rounded-full px-3.5 py-1 font-medium transition cursor-pointer ${
+                  deckTab === tab ? "bg-slate-900 text-white" : "text-slate-600 hover:text-slate-900"
+                }`}
+              >
+                {tab === "words" ? `Words (${remainingReviews + remainingNew})` : `Output Nodes (${dueOutputCount})`}
+              </button>
+            ))}
           </div>
-          <p className="text-xs text-slate-500">
-            Simple spaced repetition powered by FSRS — missed cards return before you finish.
-          </p>
+          <MetricInfoTooltip
+            label="SRS Reviews"
+            text="Powered by FSRS. Pressing Again requeues the card at the back of this session until you pass it; Hard, Good, and Easy schedule your next review automatically."
+          />
         </div>
 
-        <div className="inline-flex rounded-full border border-slate-200 bg-slate-100/80 p-0.5 text-xs">
-          {(["words", "output"] as const).map((tab) => (
+        {deckTab === "words" && (
+          <div className="flex flex-wrap items-center gap-2 text-xs">
             <button
-              key={tab}
               type="button"
-              onClick={() => setDeckTab(tab)}
-              className={`rounded-full px-3.5 py-1 font-medium transition cursor-pointer ${
-                deckTab === tab ? "bg-slate-900 text-white" : "text-slate-600 hover:text-slate-900"
+              onClick={toggleAutoplay}
+              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium transition cursor-pointer ${
+                autoplay ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-500 hover:text-slate-900"
               }`}
+              title="Automatically pronounce the word when a card appears"
             >
-              {tab === "words" ? `Words (${remainingReviews + remainingNew})` : `Output Nodes (${dueOutputCount})`}
+              {autoplay ? <Volume2 className="h-3 w-3" /> : <VolumeX className="h-3 w-3" />}
+              <span>Autoplay</span>
             </button>
-          ))}
-        </div>
-      </header>
+            <div className="flex items-center gap-1">
+              <span className="text-slate-400 mr-0.5">New/day:</span>
+              {DAILY_NEW_PRESETS.map((n) => (
+                <button
+                  key={n}
+                  type="button"
+                  onClick={() => updateDailyNewLimit(n)}
+                  className={`rounded-full px-2 py-0.5 text-[11px] font-medium transition cursor-pointer ${
+                    dailyNewLimit === n ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-500 hover:text-slate-900"
+                  }`}
+                >
+                  {n}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
 
       {deckTab === "output" ? (
         <OutputNodesReviewDeck language={activeLanguage} srsMap={outputSrs} onRateNode={handleRateOutputNode} />
@@ -125,40 +147,10 @@ export const FlashcardReviewPage: React.FC<FlashcardReviewPageProps> = ({ userId
         </div>
       ) : (
         <div className="space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-            <div className="flex items-center gap-2 tabular-nums">
-              <span><strong className="text-slate-900">{remainingReviews}</strong> reviews</span>
-              <span className="text-slate-300">·</span>
-              <span><strong className="text-slate-900">{remainingNew}</strong> new left today</span>
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={toggleAutoplay}
-                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-medium transition cursor-pointer ${
-                  autoplay ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-500 hover:text-slate-900"
-                }`}
-                title="Automatically pronounce the word when a card appears"
-              >
-                {autoplay ? <Volume2 className="h-3 w-3" /> : <VolumeX className="h-3 w-3" />}
-                <span>Autoplay</span>
-              </button>
-              <div className="flex items-center gap-1">
-                <span className="text-slate-400 mr-0.5">New/day:</span>
-                {DAILY_NEW_PRESETS.map((n) => (
-                  <button
-                    key={n}
-                    type="button"
-                    onClick={() => updateDailyNewLimit(n)}
-                    className={`rounded-full px-2 py-0.5 text-[11px] font-medium transition cursor-pointer ${
-                      dailyNewLimit === n ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-500 hover:text-slate-900"
-                    }`}
-                  >
-                    {n}
-                  </button>
-                ))}
-              </div>
-            </div>
+          <div className="flex items-center gap-2 text-xs text-slate-500 tabular-nums">
+            <span><strong className="text-slate-900">{remainingReviews}</strong> reviews</span>
+            <span className="text-slate-300">·</span>
+            <span><strong className="text-slate-900">{remainingNew}</strong> new left today</span>
           </div>
           <MonochromeWordReviewCard card={currentCard} language={activeLanguage} autoplay={autoplay} onRate={handleRateWord} onMarkKnown={handleMarkKnown} />
         </div>
