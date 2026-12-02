@@ -1,0 +1,84 @@
+{
+  "language": "ja",
+  "name": "Japanese",
+  "nativeName": "日本語",
+  "categories": [
+    {
+      "id": "particles",
+      "title": "Core Particles",
+      "summary": "Anchor who does what to whom — read left-to-right into the final verb.",
+      "entries": [
+        { "form": "は (wa) vs が (ga)", "cue": "Topic/contrast ('as for X') vs grammatical subject / new focus", "example": "私は行くが、彼は来ない。", "gloss": "I'm going, though he isn't coming." },
+        { "form": "を (o)", "cue": "Direct object (or space moved through/departed from)", "example": "公園を歩く / 家を出る", "gloss": "Walk through the park / Leave home" },
+        { "form": "に (ni) vs で (de)", "cue": "Target / location of existence / time vs location of action / means", "example": "部屋にいる vs 部屋で勉強する", "gloss": "Be in the room vs study in the room" },
+        { "form": "の (no)", "cue": "Possessive, modifier link, or nominalizer ('the one / doing')", "example": "読むのが好きだ。", "gloss": "I like reading." },
+        { "form": "と (to)", "cue": "'And' (exhaustive), 'with', quotation marker, or 'whenever/if'", "example": "押すと開く。", "gloss": "Push it and it opens." },
+        { "form": "から / まで / より", "cue": "From (or 'because') / until / than (comparison)", "example": "昨日より寒い。", "gloss": "Colder than yesterday." }
+      ]
+    },
+    {
+      "id": "verb-stems",
+      "title": "Verb Conjugations",
+      "summary": "Peel verb endings from right to left to recover the dictionary lemma.",
+      "entries": [
+        { "form": "〜て / 〜た (〜んで / 〜んだ)", "cue": "Connective (-te) / Past (-ta); む/ぶ/ぬ → んで, く → いて, る/つ/う → って", "example": "読んでから寝た。", "gloss": "I read and then went to sleep." },
+        { "form": "〜ない / 〜なかった", "cue": "Plain negative / past negative (〜ず is literary negative)", "example": "何も言わずに去った。", "gloss": "Left without saying anything." },
+        { "form": "〜える / 〜られる (potential)", "cue": "Can do (Godan e-stem + る; Ichidan られる / spoken れる)", "example": "漢字が読める。", "gloss": "Can read kanji." },
+        { "form": "〜られる (passive)", "cue": "Is done to / suffering passive (agent marked with に)", "example": "雨に降られた。", "gloss": "Got rained on." },
+        { "form": "〜させる (causative)", "cue": "Make or let someone do", "example": "少し考えさせて。", "gloss": "Let me think for a bit." },
+        { "form": "〜させられる (causative-passive)", "cue": "Was forced/made to do (often shortened to 〜される)", "example": "一時間待たされた。", "gloss": "I was made to wait an hour." }
+      ]
+    },
+    {
+      "id": "casual-contractions",
+      "title": "Dialogue Contractions",
+      "summary": "Spoken slurs that appear constantly in manga, anime, and novels.",
+      "entries": [
+        { "form": "〜てる / 〜てた", "cue": "〜ている / 〜ていた (ongoing or resultant state)", "example": "もう知ってるよ。", "gloss": "I already know." },
+        { "form": "〜ちゃう / 〜じゃう", "cue": "〜てしまう / 〜でしまう (completed, accidental, or regret)", "example": "忘れちゃった！", "gloss": "I totally forgot!" },
+        { "form": "〜とく / 〜どく", "cue": "〜ておく / 〜でおく (do in advance / leave as is)", "example": "窓を開けとくね。", "gloss": "I'll leave the window open." },
+        { "form": "〜なきゃ / 〜なくちゃ", "cue": "〜なければいけない (have to / gotta)", "example": "もう行かなきゃ。", "gloss": "I've gotta go now." },
+        { "form": "〜って", "cue": "Casual quote (〜と), 'they say' (〜そうだ), or topic (〜は)", "example": "明日雨だって。", "gloss": "They say it'll rain tomorrow." },
+        { "form": "〜もん / 〜じゃん", "cue": "Reason/excuse (〜もの) / 'isn't it?!' (〜じゃないか)", "example": "だって寒いんだもん。", "gloss": "Because it's cold!" }
+      ]
+    },
+    {
+      "id": "clause-linkers",
+      "title": "Clause Linkers",
+      "summary": "How Japanese chains clauses before the sentence-final verb.",
+      "entries": [
+        { "form": "けど / けれど / が", "cue": "But — or soft lead-in ('and...') with no real contrast", "example": "すみませんが、今いいですか。", "gloss": "Excuse me, do you have a moment?" },
+        { "form": "のに", "cue": "Even though / despite (carries surprise or frustration)", "example": "約束したのに来なかった。", "gloss": "Even though they promised, they didn't come." },
+        { "form": "ので / から", "cue": "Because / so (ので is softer and more objective)", "example": "遅いので帰ります。", "gloss": "It's late, so I'm heading home." },
+        { "form": "ながら", "cue": "While doing X, do Y (same subject) — or 'even though' (formal)", "example": "音楽を聴きながら歩く。", "gloss": "Walk while listening to music." },
+        { "form": "ば / たら / なら", "cue": "Conditionals: general 'if' / 'when/if after' / 'if it's the case that'", "example": "着いたら連絡して。", "gloss": "Message me once you arrive." },
+        { "form": "〜てみる / 〜てくる / 〜ていく", "cue": "Try doing / come to be (toward speaker) / go on becoming", "example": "だんだん分かってきた。", "gloss": "I've gradually come to understand." }
+      ]
+    },
+    {
+      "id": "modality",
+      "title": "Hearsay & Modality",
+      "summary": "Sentence-ending wrappers that signal certainty, evidence, or opinion.",
+      "entries": [
+        { "form": "stem + そうだ vs plain + そうだ", "cue": "'Looks like / about to' (visual) vs 'I heard that' (hearsay)", "example": "降りそうだ vs 降るそうだ", "gloss": "Looks like rain vs I heard it will rain" },
+        { "form": "〜ようだ / 〜みたいだ", "cue": "Seems like / resembles (based on direct impression)", "example": "誰もいないみたいだ。", "gloss": "Looks like nobody's here." },
+        { "form": "〜らしい", "cue": "Apparently / typical of", "example": "彼女はもう辞めたらしい。", "gloss": "Apparently she already quit." },
+        { "form": "〜はずだ / 〜はずがない", "cue": "Should be / expected to vs 'there's no way'", "example": "もう着いているはずだ。", "gloss": "They should have arrived by now." },
+        { "form": "〜わけだ / 〜わけではない", "cue": "No wonder / so that's why vs 'it's not that...'", "example": "高いわけだ。", "gloss": "No wonder it's expensive." },
+        { "form": "〜んだ / 〜のだ", "cue": "Explanatory tone (explaining or seeking the reason)", "example": "実は昨日引っ越したんだ。", "gloss": "Actually, I moved yesterday." }
+      ]
+    },
+    {
+      "id": "perspective",
+      "title": "Giving, Receiving & Keigo",
+      "summary": "Track who is doing a favor for whom — subjects are often omitted!",
+      "entries": [
+        { "form": "〜てあげる", "cue": "Do a favor for someone else (away from speaker)", "example": "地図を書いてあげた。", "gloss": "I drew a map for them." },
+        { "form": "〜てくれる", "cue": "Someone does a favor for ME / my in-group (toward speaker)", "example": "駅まで送ってくれた。", "gloss": "They gave me a ride to the station." },
+        { "form": "〜てもらう / 〜ていただく", "cue": "Have someone do something for me (subject = receiver)", "example": "先生に直してもらった。", "gloss": "I had my teacher correct it." },
+        { "form": "お/ご + stem + になる", "cue": "Honorific (elevates the OTHER person's action)", "example": "もうお帰りになりました。", "gloss": "They have already gone home." },
+        { "form": "お/ご + stem + する / いたす", "cue": "Humble (lowers MY action toward someone else)", "example": "すぐお送りいたします。", "gloss": "I will send it right away." }
+      ]
+    }
+  ]
+}

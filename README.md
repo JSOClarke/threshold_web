@@ -28,6 +28,8 @@ src/
 ├── components/
 │   ├── admin/                 # AdminBatchPanel & staging inspector UI for /admin/imports
 │   ├── catalogue/             # FacetSidebar, CommandFilterBar, CatalogueTable, CatalogueCardsGrid, InlinePreviewDrawer
+│   ├── epub/                  # BYO EPUB reader, word popover, action wheel, and tiered hints
+│   ├── grammar/               # Reading Grammar Cheat Sheets (ES/FR/JA) view, cards, and slide-over drawer
 │   ├── inspector/             # InspectorSpecHeader, SeriesSiblingsStrip, LinguisticProfileRow, ChapterPacingStrip, CanonicalPrimerTable/Row, SentenceBankDrawer/Token*
 │   ├── layout/                # TopNavBar, BookCoverPlate, VocabTableSkeleton, WordContextDrawer, AuthModal
 │   ├── reader/                # ReaderTopBar, ReaderBottomBar, ReaderCanvas, ReaderTokenSpan, ReaderWordDock, ReaderHighlightControls

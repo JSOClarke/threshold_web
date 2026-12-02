@@ -1,0 +1,82 @@
+{
+  "language": "fr",
+  "name": "French",
+  "nativeName": "Français",
+  "categories": [
+    {
+      "id": "literary-tenses",
+      "title": "Literary Tenses",
+      "summary": "Decode novel narration tenses — especially the passé simple.",
+      "entries": [
+        { "form": "-a / -èrent (passé simple -er)", "cue": "Literary simple past for -er verbs (same meaning as passé composé)", "example": "Elle regarda la rue et sourit.", "gloss": "She looked at the street and smiled." },
+        { "form": "-it / -irent (passé simple -ir/-re)", "cue": "Literary past for -ir/-re verbs (fit, dit, prit, vit)", "example": "Il prit son manteau et partit.", "gloss": "He took his coat and left." },
+        { "form": "-ut / -urent (passé simple)", "cue": "Literary past for être (fut), avoir (eut), pouvoir (put), savoir (sut), venir (vint)", "example": "Ce fut un silence total.", "gloss": "It was total silence." },
+        { "form": "-ais / -ait / -aient", "cue": "Imparfait (background description, habit, ongoing state)", "example": "La pluie tombait doucement.", "gloss": "The rain was falling softly." },
+        { "form": "avait / était + participle", "cue": "Plus-que-parfait (had already happened)", "example": "Il avait oublié son nom.", "gloss": "He had forgotten her name." },
+        { "form": "venir de + inf", "cue": "Just did (or 'had just done' with venait de)", "example": "Elle venait de fermer la porte.", "gloss": "She had just closed the door." }
+      ]
+    },
+    {
+      "id": "pronouns",
+      "title": "Pronouns, Y & En",
+      "summary": "Untangle stacked object pronouns and relative clauses.",
+      "entries": [
+        { "form": "y", "cue": "Replaces 'à + place/thing' (there / about it / to it)", "example": "J'y pense souvent.", "gloss": "I think about it often." },
+        { "form": "en", "cue": "Replaces 'de + noun' or quantity (of it / some / from there)", "example": "J'en ai trois. / Je m'en fiche.", "gloss": "I have three of them. / I don't care about it." },
+        { "form": "dont", "cue": "Whose / of which / about which (replaces 'de')", "example": "Le livre dont je t'ai parlé.", "gloss": "The book (that) I told you about." },
+        { "form": "ce qui / ce que / ce dont", "cue": "'What' (subject / object / 'de'-object)", "example": "Je sais ce que tu veux dire.", "gloss": "I know what you mean." },
+        { "form": "le/la/les vs lui/leur", "cue": "Direct object (him/her/it/them) vs indirect 'to him/her/them'", "example": "Je le vois vs Je lui parle.", "gloss": "I see him vs I speak to him/her." }
+      ]
+    },
+    {
+      "id": "negation",
+      "title": "Negation Frames",
+      "summary": "Always scan past the verb — the second half sets the exact meaning.",
+      "entries": [
+        { "form": "ne ... plus", "cue": "No longer / not anymore (NOT 'more'!)", "example": "Il ne travaille plus ici.", "gloss": "He no longer works here." },
+        { "form": "ne ... que", "cue": "Only (restrictive, not negative)", "example": "Je n'ai que cinq minutes.", "gloss": "I only have five minutes." },
+        { "form": "ne ... jamais / rien / personne", "cue": "Never / nothing / nobody", "example": "Personne n'a rien dit.", "gloss": "Nobody said anything." },
+        { "form": "ne ... aucun(e)", "cue": "Not any / none at all", "example": "Je n'ai aucune idée.", "gloss": "I have no idea." },
+        { "form": "ne ... guère / point", "cue": "Hardly / not at all (literary)", "example": "Il n'avait guère le choix.", "gloss": "He hardly had a choice." },
+        { "form": "ne explétif (sans 'pas')", "cue": "Literary 'ne' after avant que / craindre / plus que — NOT negative!", "example": "Avant qu'il ne parte.", "gloss": "Before he leaves (affirmative!)." }
+      ]
+    },
+    {
+      "id": "elisions-dialogue",
+      "title": "Dialogue & Contractions",
+      "summary": "Fast spoken forms common in modern novels and subtitles.",
+      "entries": [
+        { "form": "dropped 'ne'", "cue": "Spoken negation omits 'ne' — rely on pas/plus/jamais", "example": "Je sais pas / C'est plus pareil.", "gloss": "I don't know / It's not the same anymore." },
+        { "form": "t'as / t'es / j'suis / y a", "cue": "tu as / tu es / je suis / il y a", "example": "Y a quelqu'un ?", "gloss": "Is anyone there?" },
+        { "form": "on", "cue": "Means 'we' in 95% of dialogue (or generic 'people/one')", "example": "On y va ?", "gloss": "Shall we go?" },
+        { "form": "qu'est-ce que / c'est ... qui", "cue": "Question frame & cleft emphasis", "example": "C'est toi qui décides.", "gloss": "You're the one who decides." },
+        { "form": "verb-toi / -moi (enclitics)", "cue": "Affirmative imperative pronoun attached with hyphen", "example": "Reprends-toi ! / Dis-le-moi.", "gloss": "Pull yourself together! / Tell it to me." }
+      ]
+    },
+    {
+      "id": "mood-condition",
+      "title": "Subjunctive & Conditional",
+      "summary": "Spot hypotheticals, wishes, and journalistic hearsay.",
+      "entries": [
+        { "form": "si + imparfait → conditionnel", "cue": "Unreal present (if X were true, Y would happen)", "example": "Si j'avais le temps, je lirais plus.", "gloss": "If I had time, I would read more." },
+        { "form": "conditionnel seul (journalistic)", "cue": "Allegedly / reportedly (unconfirmed claim)", "example": "Le magasin fermerait demain.", "gloss": "The shop is reportedly closing tomorrow." },
+        { "form": "bien que / quoique + subj", "cue": "Although / even though", "example": "Bien qu'il soit tard, il reste.", "gloss": "Although it's late, he's staying." },
+        { "form": "il faut que / pour que + subj", "cue": "Must / so that", "example": "Il faut que je sache.", "gloss": "I need to know." },
+        { "form": "avoir beau + inf", "cue": "No matter how much / in vain", "example": "J'ai beau chercher, je ne trouve pas.", "gloss": "No matter how hard I look, I can't find it." }
+      ]
+    },
+    {
+      "id": "connectors",
+      "title": "Connectors & Pivots",
+      "summary": "High-frequency discourse hinges in French prose.",
+      "entries": [
+        { "form": "pourtant / cependant / toutefois", "cue": "Yet / however / nevertheless", "example": "Il souriait ; pourtant, il était inquiet.", "gloss": "He was smiling; yet he was worried." },
+        { "form": "en revanche / par contre", "cue": "On the other hand / by contrast", "example": "C'est cher ; en revanche, c'est solide.", "gloss": "It's pricey; on the other hand, it's sturdy." },
+        { "form": "du coup / donc / alors", "cue": "So / as a result", "example": "Le train est annulé, du coup on rentre.", "gloss": "The train's canceled, so we're heading back." },
+        { "form": "quand même / tout de même", "cue": "Anyway / still / all the same", "example": "Merci quand même !", "gloss": "Thanks anyway!" },
+        { "form": "d'ailleurs / au fait", "cue": "Besides / by the way", "example": "Au fait, tu as appelé Paul ?", "gloss": "By the way, did you call Paul?" },
+        { "form": "tandis que / alors que", "cue": "Whereas / while", "example": "Elle lit tandis qu'il dort.", "gloss": "She's reading while he's sleeping." }
+      ]
+    }
+  ]
+}

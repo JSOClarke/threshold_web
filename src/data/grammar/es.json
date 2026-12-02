@@ -1,0 +1,82 @@
+{
+  "language": "es",
+  "name": "Spanish",
+  "nativeName": "Español",
+  "categories": [
+    {
+      "id": "verb-endings",
+      "title": "Verb Endings",
+      "summary": "Quick visual cues to decode tense and mood while reading.",
+      "entries": [
+        { "form": "-aba / -ía", "cue": "Imperfect (ongoing / habitual / background)", "example": "Llovía mientras caminábamos.", "gloss": "It was raining while we walked." },
+        { "form": "-é, -ó / -í, -ió", "cue": "Preterite (completed event, pushes story forward)", "example": "Abrió la puerta y entró.", "gloss": "She opened the door and walked in." },
+        { "form": "infinitive + -é / -á / -án", "cue": "Future (will — or 'probably' in present)", "example": "¿Dónde estará Juan?", "gloss": "Where could Juan be? (conjecture)" },
+        { "form": "infinitive + -ía", "cue": "Conditional (would — or 'probably' in past)", "example": "Serían las tres de la mañana.", "gloss": "It must have been 3 a.m." },
+        { "form": "-ara / -iera / -ase", "cue": "Imperfect subjunctive (hypothetical / past trigger)", "example": "Hablaba como si supiera todo.", "gloss": "He spoke as if he knew everything." },
+        { "form": "había + -ado / -ido", "cue": "Pluperfect (had already done before another past event)", "example": "Ya se había ido cuando llegué.", "gloss": "She had already left when I arrived." },
+        { "form": "-ando / -iendo", "cue": "Gerund (-ing, simultaneous action or manner)", "example": "Salió corriendo sin mirar atrás.", "gloss": "He ran out without looking back." }
+      ]
+    },
+    {
+      "id": "clitics",
+      "title": "Pronouns & Se",
+      "summary": "Decoding pronoun clusters attached to or preceding verbs.",
+      "entries": [
+        { "form": "se lo / se la / se los", "cue": "Indirect 'le/les' mutates to 'se' before 'lo/la/los/las'", "example": "Se lo dije ayer.", "gloss": "I told it to him/her/them yesterday." },
+        { "form": "verb + me/te/le/lo/la", "cue": "Attached enclitics on infinitives, gerunds, imperatives", "example": "Pásamelo / Diciéndoselo", "gloss": "Pass it to me / Telling it to them" },
+        { "form": "se + verb (3rd person)", "cue": "Impersonal / passive 'se' (people / is done)", "example": "Aquí se habla español.", "gloss": "Spanish is spoken here." },
+        { "form": "se + me/te/le + verb", "cue": "Accidental 'se' (unintentional mishap)", "example": "Se me olvidaron las llaves.", "gloss": "My keys slipped my mind." },
+        { "form": "lo + adj / lo que", "cue": "Abstract 'the [adj] thing' / 'what'", "example": "Lo raro es que no llamó.", "gloss": "The weird thing is that he didn't call." }
+      ]
+    },
+    {
+      "id": "narrative-aspect",
+      "title": "Narrative & Aspect",
+      "summary": "Periphrases that carry aspect and pacing in novels.",
+      "entries": [
+        { "form": "acabar de + inf", "cue": "Just finished doing (or 'had just' in imperfect)", "example": "Acababa de sentarse cuando sonó.", "gloss": "He had just sat down when it rang." },
+        { "form": "llevar + time + gerund", "cue": "Have been doing for [duration]", "example": "Llevaba horas esperando.", "gloss": "She had been waiting for hours." },
+        { "form": "volver a + inf", "cue": "To do again (not 'return')", "example": "No volvió a decir nada.", "gloss": "He didn't say anything again." },
+        { "form": "dejar de + inf", "cue": "To stop doing", "example": "Por fin dejó de llover.", "gloss": "It finally stopped raining." },
+        { "form": "ponerse a / echarse a + inf", "cue": "Suddenly start doing (burst into)", "example": "Se echó a reír.", "gloss": "She burst out laughing." },
+        { "form": "al + infinitive", "cue": "Upon / when doing", "example": "Al abrir los ojos, vio la luz.", "gloss": "Upon opening his eyes, he saw the light." }
+      ]
+    },
+    {
+      "id": "subjunctive",
+      "title": "Subjunctive Cues",
+      "summary": "Recognize why a verb flipped vowels (-ar → -e, -er/-ir → -a).",
+      "entries": [
+        { "form": "para que / sin que / antes de que", "cue": "Always triggers subjunctive (purpose / without / before)", "example": "Habló bajo para que no oyeran.", "gloss": "He spoke softly so they wouldn't hear." },
+        { "form": "aunque + subjunctive", "cue": "Even if (hypothetical/unknown) vs indicative (known fact)", "example": "Aunque llueva, saldremos.", "gloss": "Even if it rains, we'll go out." },
+        { "form": "cuando / en cuanto + subj", "cue": "Future event (not yet happened)", "example": "Avísame en cuanto llegues.", "gloss": "Let me know as soon as you arrive." },
+        { "form": "no creo que / dudo que", "cue": "Doubt or negated belief flips to subjunctive", "example": "No creo que venga hoy.", "gloss": "I don't think he's coming today." },
+        { "form": "ojalá (+ subjunctive)", "cue": "Hopefully / I wish", "example": "Ojalá hubieras estado ahí.", "gloss": "I wish you had been there." }
+      ]
+    },
+    {
+      "id": "connectors",
+      "title": "Connectors & Flow",
+      "summary": "High-frequency logical hinges in prose and dialogue.",
+      "entries": [
+        { "form": "sin embargo / no obstante", "cue": "However / nevertheless", "example": "Estaba cansado; sin embargo, siguió.", "gloss": "He was tired; however, he kept going." },
+        { "form": "a pesar de (que)", "cue": "Despite / even though", "example": "A pesar del frío, salió.", "gloss": "Despite the cold, she went out." },
+        { "form": "ni siquiera", "cue": "Not even", "example": "Ni siquiera me miró.", "gloss": "He didn't even look at me." },
+        { "form": "ya que / puesto que", "cue": "Since / given that", "example": "Ya que estás aquí, ayúdame.", "gloss": "Since you're here, help me." },
+        { "form": "es decir / o sea", "cue": "That is to say / I mean", "example": "O sea, no vas a venir.", "gloss": "So basically, you're not coming." },
+        { "form": "por lo tanto / así que", "cue": "Therefore / so", "example": "Era tarde, así que nos fuimos.", "gloss": "It was late, so we left." }
+      ]
+    },
+    {
+      "id": "nuances",
+      "title": "Meaning Shifts",
+      "summary": "Small words that flip meaning in context.",
+      "entries": [
+        { "form": "ser vs estar (adjectives)", "cue": "Inherent trait vs state/impression", "example": "Es listo (clever) vs Está listo (ready)", "gloss": "Smart vs ready" },
+        { "form": "ya vs todavía", "cue": "'Already / now / no longer' vs 'still / yet'", "example": "Ya no vive aquí.", "gloss": "She no longer lives here." },
+        { "form": "sino vs pero", "cue": "'But rather' (replaces a negated item) vs 'but'", "example": "No era miedo, sino sorpresa.", "gloss": "It wasn't fear, but rather surprise." },
+        { "form": "por vs para", "cue": "Cause / through / duration vs goal / recipient / deadline", "example": "Lo hice por ti (because of) vs para ti (for)", "gloss": "Because of you vs intended for you" }
+      ]
+    }
+  ]
+}

@@ -15,12 +15,13 @@ interface EpubReaderHeaderProps {
   onParseNow: () => void;
   onToggleToc: () => void;
   onToggleScrollMode: () => void;
+  onToggleGrammar?: () => void;
   onToggleSettings: () => void;
 }
 
 export const EpubReaderHeader: React.FC<EpubReaderHeaderProps> = ({
   title, chapterTitle, chapterIndex, chapterCount, parsing, autoParse,
-  theme, scrollMode, onBack, onParseNow, onToggleToc, onToggleScrollMode, onToggleSettings,
+  theme, scrollMode, onBack, onParseNow, onToggleToc, onToggleScrollMode, onToggleGrammar, onToggleSettings,
 }) => {
   const isDark = theme === "dark";
   const barCls = isDark
@@ -61,6 +62,12 @@ export const EpubReaderHeader: React.FC<EpubReaderHeaderProps> = ({
             {scrollMode === "scroll" ? <ScrollText className="h-4 w-4" /> : <Columns2 className="h-4 w-4" />}
             <span className="hidden sm:inline">{scrollMode === "scroll" ? "Scroll" : "Paged"}</span>
           </button>
+          {onToggleGrammar && (
+            <button type="button" onClick={onToggleGrammar} aria-label="Reading grammar cheat sheet" title="Reading grammar cheat sheet"
+              className={`inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium cursor-pointer transition ${btnCls}`}>
+              <BookOpen className="h-4 w-4" /><span className="hidden sm:inline">Grammar</span>
+            </button>
+          )}
           <button type="button" onClick={onToggleToc} aria-label="Table of contents" className={`rounded-lg p-1.5 cursor-pointer transition ${btnCls}`}><List className="h-4 w-4" /></button>
           <button type="button" onClick={onToggleSettings} aria-label="Reader settings" className={`rounded-lg p-1.5 cursor-pointer transition ${btnCls}`}><Settings2 className="h-4 w-4" /></button>
         </div>

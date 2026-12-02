@@ -7,6 +7,7 @@ import { EpubReaderViewport } from "@/components/epub/EpubReaderViewport";
 import { EpubSettingsDrawer } from "@/components/epub/EpubSettingsDrawer";
 import { EpubTocDrawer } from "@/components/epub/EpubTocDrawer";
 import { EpubWordPopover } from "@/components/epub/EpubWordPopover";
+import { GrammarSheetDrawer } from "@/components/grammar/GrammarSheetDrawer";
 import { useEpubReaderState } from "@/hooks/useEpubReaderState";
 import { useUserVocabulary } from "@/hooks/useUserVocabulary";
 import type { UserProfile, UserVocabStatus } from "@/types/vocabulary.types";
@@ -32,6 +33,7 @@ export const EpubReaderPage: React.FC<EpubReaderPageProps> = ({
   const effectiveStatusMap = useBookVocab ? bookVocab.statusMap : statusMap;
   const effectiveSetStatus = useBookVocab ? bookVocab.setWordStatus : onSetWordStatus;
   const [tocOpen, setTocOpen] = useState(false);
+  const [grammarOpen, setGrammarOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [wheel, setWheel] = useState<{ ctx: import("@/types/epubReader.types").SelectedWordContext; x: number; y: number } | null>(null);
 
@@ -85,6 +87,7 @@ export const EpubReaderPage: React.FC<EpubReaderPageProps> = ({
         onBack={() => { state.setActiveBook(null); navigate("/epub"); void state.refreshShelf(); }}
         onParseNow={state.parseCurrentTarget}
         onToggleToc={() => setTocOpen(true)}
+        onToggleGrammar={() => setGrammarOpen(true)}
         onToggleScrollMode={() =>
           state.updateSettings({
             ...state.settings,
@@ -141,6 +144,7 @@ export const EpubReaderPage: React.FC<EpubReaderPageProps> = ({
         onChange={state.updateSettings}
         onClose={() => setSettingsOpen(false)}
       />
+      <GrammarSheetDrawer open={grammarOpen} language={bookLang} allowLanguageSwitch onClose={() => setGrammarOpen(false)} />
     </div>
   );
 };
