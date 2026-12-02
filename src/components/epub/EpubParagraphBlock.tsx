@@ -52,8 +52,10 @@ export const EpubParagraphBlock: React.FC<EpubParagraphBlockProps> = ({
     [parsed, statusMap, comprehensionTarget]
   );
 
+  const lineCls = comprehensionTarget > 0 ? "leading-[2.3]" : "leading-relaxed";
+
   if (!parsed || !parsed.tokens?.length) {
-    return <p className="mb-4 leading-relaxed">{rawText}</p>;
+    return <p className={`mb-4 ${lineCls}`}>{rawText}</p>;
   }
 
   const buildCtx = (el: HTMLElement, tok: ParsedToken, i1: { isTarget: boolean; targetSurface: string } | null): SelectedWordContext => {
@@ -130,7 +132,7 @@ export const EpubParagraphBlock: React.FC<EpubParagraphBlockProps> = ({
             : surface;
           const hint = hintMap.get(idx);
           if (!hint) return baseContent;
-          return <ruby>{baseContent}<rt className="text-[0.52em] font-sans font-normal select-none pointer-events-none opacity-75 px-0.5">{hint}</rt></ruby>;
+          return <ruby className="leading-none">{baseContent}<rt className="text-[0.52em] font-sans font-normal leading-none select-none pointer-events-none opacity-75 px-0.5">{hint}</rt></ruby>;
         })()}</span>
       );
     }
@@ -138,5 +140,5 @@ export const EpubParagraphBlock: React.FC<EpubParagraphBlockProps> = ({
   });
 
   if (cursor < parsed.text.length) parts.push(<span key="tail">{parsed.text.slice(cursor)}</span>);
-  return <p className={`mb-4 ${hintMap.size > 0 ? "leading-[2.15]" : "leading-relaxed"}`}>{parts}</p>;
+  return <p className={`mb-4 ${lineCls}`}>{parts}</p>;
 };
