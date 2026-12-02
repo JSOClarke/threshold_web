@@ -8,24 +8,29 @@ import { EpubSettingsDrawer } from "@/components/epub/EpubSettingsDrawer";
 import { EpubTocDrawer } from "@/components/epub/EpubTocDrawer";
 import { EpubWordPopover } from "@/components/epub/EpubWordPopover";
 import { useEpubReaderState } from "@/hooks/useEpubReaderState";
-import type { UserVocabStatus } from "@/types/vocabulary.types";
+import { useUserVocabulary } from "@/hooks/useUserVocabulary";
+import type { UserProfile, UserVocabStatus } from "@/types/vocabulary.types";
 
 interface EpubReaderPageProps {
+  user?: UserProfile | null;
   userId?: string | null;
+  activeLanguage?: string;
   statusMap: Record<string, UserVocabStatus>;
   onSetWordStatus: (canonicalId: string, status: UserVocabStatus | null) => void;
   onRequireAuth: () => void;
 }
 
 export const EpubReaderPage: React.FC<EpubReaderPageProps> = ({
-  userId,
-  statusMap,
-  onSetWordStatus,
-  onRequireAuth,
+  user = null, userId, activeLanguage = "es", statusMap, onSetWordStatus, onRequireAuth,
 }) => {
   const { bookId } = useParams<{ bookId?: string }>();
   const navigate = useNavigate();
   const state = useEpubReaderState(userId);
+  const bookLang = (state.activeBook?.language || activeLanguage).split("-")[0].toLowerCase();
+  const useBookVocab = Boolean(state.activeBook && bookLang !== activeLanguage);
+  const bookVocab = useUserVocabulary(useBookVocab ? user : null, bookLang);
+  const effectiveStatusMap = useBookVocab ? bookVocab.statusMap : statusMap;
+  const effectiveSetStatus = useBookVocab ? bookVocab.setWordStatus : onSetWordStatus;
   const [tocOpen, setTocOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [wheel, setWheel] = useState<{ ctx: import("@/types/epubReader.types").SelectedWordContext; x: number; y: number } | null>(null);
@@ -43,7 +48,7 @@ export const EpubReaderPage: React.FC<EpubReaderPageProps> = ({
       onRequireAuth();
       return;
     }
-    onSetWordStatus(canonicalId, status);
+    effectiveSetStatus(canonicalId, status);
   };
 
   if (bookId && state.activeBook?.id !== bookId) {
@@ -93,7 +98,7 @@ export const EpubReaderPage: React.FC<EpubReaderPageProps> = ({
         chapterCount={state.activeBook.chapters.length}
         parsedBlocks={state.parsedBlocks}
         settings={state.settings}
-        statusMap={statusMap}
+        statusMap={effectiveStatusMap}
         selectedBlockIdx={state.selected?.blockIdx ?? null}
         selectedWordStart={state.selected?.ctx.token.start ?? null}
         initialPageIndex={state.initialPosition.pageIndex}
@@ -108,7 +113,7 @@ export const EpubReaderPage: React.FC<EpubReaderPageProps> = ({
       <EpubActionWheel
         wheel={wheel}
         language={state.activeBook.language}
-        statusMap={statusMap}
+        statusMap={effectiveStatusMap}
         onSetWordStatus={handleWordStatus}
         onInspect={(ctx) => state.setSelected({ blockIdx: 0, ctx })}
         onClose={() => setWheel(null)}
@@ -118,7 +123,7 @@ export const EpubReaderPage: React.FC<EpubReaderPageProps> = ({
         userId={userId}
         language={state.activeBook.language}
         bookTitle={state.activeBook.title}
-        statusMap={statusMap}
+        statusMap={effectiveStatusMap}
         onSetWordStatus={handleWordStatus}
         onClose={() => state.setSelected(null)}
       />
