@@ -49,6 +49,7 @@ export const ClozeSentencePrompt: React.FC<ClozeSentencePromptProps> = ({
           <button type="button" onClick={onNextSentence} className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-2.5 py-0.5 font-medium text-slate-600 transition hover:border-slate-900 hover:text-slate-900 cursor-pointer">
             <RefreshCw className="h-2.5 w-2.5" />
             <span>Next sentence ({(sentIdx % candidateCount) + 1}/{candidateCount})</span>
+            <kbd className="rounded bg-slate-100 px-1 text-[10px] font-medium text-slate-500">N</kbd>
           </button>
         )}
       </div>

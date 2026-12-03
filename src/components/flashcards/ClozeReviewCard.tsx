@@ -10,12 +10,8 @@ import { FlashcardDefinitionsList } from "./FlashcardDefinitionsList";
 import { FsrsRatingButtons } from "./FsrsRatingButtons";
 
 interface ClozeReviewCardProps {
-  card: UserFlashcard;
-  language: string;
-  autoplay?: boolean;
-  inputMode: ClozeInputMode;
-  onChangeInputMode: (mode: ClozeInputMode) => void;
-  onRate: (rating: FsrsRating) => void;
+  card: UserFlashcard; language: string; autoplay?: boolean; inputMode: ClozeInputMode;
+  onChangeInputMode: (mode: ClozeInputMode) => void; onRate: (rating: FsrsRating) => void;
 }
 
 export const ClozeReviewCard: React.FC<ClozeReviewCardProps> = ({
@@ -49,16 +45,20 @@ export const ClozeReviewCard: React.FC<ClozeReviewCardProps> = ({
   }, [revealed, autoplay, targetAnswer, lang]);
 
   useEffect(() => {
-    if (revealed) return;
     const onKey = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement)?.tagName;
-      if (tag === "INPUT" || tag === "TEXTAREA") return;
-      if (e.code === "Space" || e.key === "Enter") { e.preventDefault(); setRevealed(true); }
-      else if (e.key === "h" || e.key === "H") { e.preventDefault(); setHintLevel((n) => Math.min(n + 1, 2)); }
+      if (tag === "INPUT" || tag === "TEXTAREA" || e.metaKey || e.ctrlKey || e.altKey) return;
+      if ((e.key === "n" || e.key === "N") && candidates.length > 1) {
+        e.preventDefault(); setSentIdx((n) => (n + 1) % candidates.length); setHintLevel(0);
+      } else if (!revealed && (e.code === "Space" || e.key === "Enter")) {
+        e.preventDefault(); setRevealed(true);
+      } else if (!revealed && (e.key === "h" || e.key === "H")) {
+        e.preventDefault(); setHintLevel((n) => Math.min(n + 1, 2));
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [revealed]);
+  }, [revealed, candidates.length]);
 
   const handleSubmitTyped = (e: React.FormEvent) => {
     e.preventDefault();
