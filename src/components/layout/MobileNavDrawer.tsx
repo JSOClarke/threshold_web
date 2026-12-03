@@ -58,7 +58,7 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
   if (!open) return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-50 md:hidden" role="dialog" aria-modal="true" aria-label="Navigation">
+    <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation">
       <button
         type="button"
         aria-label="Close menu"

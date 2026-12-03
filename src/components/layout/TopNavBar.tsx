@@ -50,31 +50,31 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
   return (
     <>
       <header className="sticky top-0 z-30 border-b border-white/10 bg-[#0A0A0C]/95 text-white backdrop-blur-md">
-        <div className="mx-auto flex h-12 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <div className="flex min-w-0 items-center gap-3 sm:gap-5 md:gap-8">
+        <div className="mx-auto flex h-12 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+          <div className="flex min-w-0 flex-1 items-center gap-3 sm:gap-4 lg:gap-5 xl:gap-7">
             <button
               type="button"
               onClick={() => setMenuOpen(true)}
               aria-label="Open menu"
               aria-expanded={menuOpen}
               aria-controls="mobile-nav"
-              className="-ml-1 rounded-lg p-2 text-white/80 hover:bg-white/10 hover:text-white cursor-pointer md:hidden"
+              className="-ml-1 shrink-0 rounded-lg p-2 text-white/80 hover:bg-white/10 hover:text-white cursor-pointer lg:hidden"
             >
               <Menu className="h-5 w-5" strokeWidth={2} />
             </button>
 
-            <Link to="/" className="flex items-center">
+            <Link to="/" className="flex shrink-0 items-center">
               <InputHubBrandLogo size="md" inverted />
             </Link>
 
-            <nav className="hidden md:flex items-center gap-1 text-sm">
+            <nav className="hidden min-w-0 flex-1 items-center gap-0.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden text-[13px] lg:flex xl:gap-1 xl:text-sm">
               {navItems.map((tab) => {
                 const isActive = tab.match(pathname);
                 return (
                   <Link
                     key={tab.to}
                     to={tab.to}
-                    className={`rounded-full px-3 py-1 transition-colors ${
+                    className={`shrink-0 whitespace-nowrap rounded-full px-2.5 py-1 transition-colors xl:px-3 ${
                       isActive
                         ? "bg-white font-semibold text-slate-950"
                         : "font-medium text-white/70 hover:bg-white/10 hover:text-white"
@@ -87,7 +87,7 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
             </nav>
           </div>
 
-          <div className="flex items-center gap-2.5 text-xs text-white/70">
+          <div className="flex shrink-0 items-center gap-2.5 text-xs text-white/70">
             {user ? (
               <UserAvatarMenu
                 user={user}
