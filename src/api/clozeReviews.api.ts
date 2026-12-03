@@ -6,7 +6,17 @@ import type { UserFlashcard } from "@/types/flashcard.types";
 
 const CLE_JOIN =
   "canonical_lexical_entity!inner (language, lemma, pos, definitions, lexical_ranking (source, rank, cefr), lexical_pronunciation (source, transcriptions))";
-const RANK_SOURCES = new Set(["jpdb", "tubelex_v2025", "tubelex_ja", "lexique383"]);
+const CLE_RANKED_JOIN =
+  "canonical_lexical_entity!inner (language, lemma, pos, definitions, lexical_pronunciation (source, transcriptions))";
+const RANK_SOURCES = new Set(["jpdb", "tubelex_v2025", "tubelex_ja", "lexique383", "opensubtitles_ru", "subtlex_ch"]);
+const PRIMARY_RANK_SOURCE: Record<string, string> = {
+  es: "tubelex_v2025",
+  fr: "lexique383",
+  ja: "jpdb",
+  ru: "opensubtitles_ru",
+  zh: "subtlex_ch",
+};
+const SKIP_POS = new Set(["PUNCT", "SYM", "X", "SPACE"]);
 
 function extractRankAndLevel(rankings: any[]): { cefr: string | null; rank: number | null } {
   const list = Array.isArray(rankings) ? rankings : [];
@@ -19,7 +29,9 @@ function mapCleRowToCard(r: any, userId: string, language: string, isReview: boo
   const cle = r.canonical_lexical_entity || {};
   const lemma = String(cle.lemma || r.canonical_id);
   const defs = Array.isArray(cle.definitions) ? cle.definitions.map(String).filter((d: string) => d.trim().length > 0) : [];
-  const { cefr, rank } = extractRankAndLevel(cle.lexical_ranking);
+  const extracted = extractRankAndLevel(cle.lexical_ranking);
+  const rank = r.rank != null && Number(r.rank) > 0 ? Number(r.rank) : extracted.rank;
+  const cefr = r.cefr ? String(r.cefr) : extracted.cefr;
   const { ipa, reading } = extractPronunciation(cle.lexical_pronunciation);
 
   return {
@@ -40,6 +52,41 @@ function mapCleRowToCard(r: any, userId: string, language: string, isReview: boo
   };
 }
 
+async function fetchRankedNewClozeCards(
+  userId: string, lang: string, newLimit: number, seenIds: Set<string>
+): Promise<UserFlashcard[]> {
+  const source = PRIMARY_RANK_SOURCE[lang] || "tubelex_v2025";
+  const collected: UserFlashcard[] = [];
+  const addedIds = new Set<string>();
+  const pageSize = 200;
+
+  for (let offset = 0; collected.length < newLimit && offset < 20_000; offset += pageSize) {
+    const { data, error } = await supabase
+      .from("lexical_ranking")
+      .select(`canonical_id, rank, cefr, ${CLE_RANKED_JOIN}`)
+      .eq("source", source)
+      .eq("canonical_lexical_entity.language", lang)
+      .gt("rank", 0)
+      .order("rank", { ascending: true })
+      .range(offset, offset + pageSize - 1);
+
+    if (error || !data || data.length === 0) break;
+    for (const r of data as any[]) {
+      const cid = String(r.canonical_id);
+      if (seenIds.has(cid) || addedIds.has(cid)) continue;
+      const pos = String(r.canonical_lexical_entity?.pos || "").toUpperCase();
+      if (SKIP_POS.has(pos)) continue;
+      const card = mapCleRowToCard(r, userId, lang, false);
+      if ((card.definitions?.length ?? 0) === 0 && !card.english_definition) continue;
+      addedIds.add(cid);
+      collected.push(card);
+      if (collected.length >= newLimit) break;
+    }
+    if (data.length < pageSize) break;
+  }
+  return collected;
+}
+
 export async function fetchDueClozeCards(userId: string, newLimit = 15, language = "es"): Promise<UserFlashcard[]> {
   const lang = (language || "es").split("-")[0].toLowerCase();
   const dueCutoffIso = new Date(Date.now() + 20 * 60_000).toISOString();
@@ -50,28 +97,15 @@ export async function fetchDueClozeCards(userId: string, newLimit = 15, language
       .select(`id, canonical_id, srs_stability, srs_difficulty, srs_interval_days, srs_due_at, srs_reps, srs_lapses, srs_consecutive_correct, last_reviewed_at, ${CLE_JOIN}`)
       .eq("user_id", userId).eq("language", lang).lte("srs_due_at", dueCutoffIso)
       .order("srs_due_at", { ascending: true }).range(0, 499),
-    supabase.from("user_cloze_srs").select("canonical_id").eq("user_id", userId).eq("language", lang).range(0, 4999),
+    supabase.from("user_cloze_srs").select("canonical_id").eq("user_id", userId).eq("language", lang).range(0, 9999),
   ]);
 
   const dueCards = !dueRes.error && dueRes.data ? dueRes.data.map((r: any) => mapCleRowToCard(r, userId, lang, true)) : [];
   if (newLimit <= 0) return dueCards;
 
   const seenIds = new Set<string>((seenRes.data || []).map((r: any) => String(r.canonical_id)));
-  const vocabRes = await supabase
-    .from("user_vocabulary").select(`id, canonical_id, status, ${CLE_JOIN}`)
-    .eq("user_id", userId).eq("canonical_lexical_entity.language", lang)
-    .in("status", ["known", "learning"]).range(0, 999);
-
-  if (vocabRes.error || !vocabRes.data) return dueCards;
-
-  const newCandidates = vocabRes.data
-    .filter((r: any) => !seenIds.has(String(r.canonical_id)))
-    .map((r: any) => mapCleRowToCard(r, userId, lang, false))
-    .filter((c) => (c.definitions?.length ?? 0) > 0 || c.english_definition.length > 0)
-    .sort((a, b) => (a.global_rank ?? 9_999_999) - (b.global_rank ?? 9_999_999))
-    .slice(0, newLimit);
-
-  return [...dueCards, ...newCandidates];
+  const newCards = await fetchRankedNewClozeCards(userId, lang, newLimit, seenIds);
+  return [...dueCards, ...newCards];
 }
 
 export async function submitClozeReview(card: UserFlashcard, language: string, rating: FsrsRating): Promise<UserFlashcard> {
