@@ -1,13 +1,15 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { Volume2, VolumeX } from "lucide-react";
 import { Link } from "react-router-dom";
 import { markFlashcardWordKnown, submitFlashcardReview } from "@/api/flashcards.api";
 import { fetchOutputNodeSrs, gradeOutputNodeSrs, isOutputNodeDue, type OutputNodeSrsRecord } from "@/api/outputNodes.api";
+import { ClozeReviewDeck } from "@/components/flashcards/ClozeReviewDeck";
 import { MonochromeWordReviewCard } from "@/components/flashcards/MonochromeWordReviewCard";
 import { OutputNodesReviewDeck } from "@/components/flashcards/OutputNodesReviewDeck";
-import { MetricInfoTooltip } from "@/components/inspector/MetricInfoTooltip";
+import { ReviewDeckToolbar, type ReviewDeckTab } from "@/components/flashcards/ReviewDeckToolbar";
+import { useClozeSession } from "@/hooks/useClozeSession";
 import { useFlashcardSession } from "@/hooks/useFlashcardSession";
-import { DAILY_NEW_PRESETS, getAutoplayAudio, recordNewCardStudied, setAutoplayAudio } from "@/lib/dailyReviewBudget";
+import { getClozeInputMode, setClozeInputMode, type ClozeInputMode } from "@/lib/clozeUtils";
+import { getAutoplayAudio, recordNewCardStudied, setAutoplayAudio } from "@/lib/dailyReviewBudget";
 import type { FsrsRating } from "@/lib/fsrs";
 
 interface FlashcardReviewPageProps {
@@ -20,11 +22,17 @@ export const FlashcardReviewPage: React.FC<FlashcardReviewPageProps> = ({ userId
     cards, setCards, loading, currentIndex, setCurrentIndex, stats, setStats,
     dailyNewLimit, updateDailyNewLimit, newSort, updateNewSort, studyExtraNew,
   } = useFlashcardSession(userId, activeLanguage);
-  const [deckTab, setDeckTab] = useState<"words" | "output">("words");
+  const cloze = useClozeSession(userId, activeLanguage);
+  const [deckTab, setDeckTab] = useState<ReviewDeckTab>("words");
   const [autoplay, setAutoplay] = useState(() => getAutoplayAudio());
+  const [clozeInputMode, setClozeInputModeState] = useState<ClozeInputMode>(() => getClozeInputMode());
   const [outputSrs, setOutputSrs] = useState<Record<number, OutputNodeSrsRecord>>({});
 
   const toggleAutoplay = () => setAutoplay((prev) => { setAutoplayAudio(!prev); return !prev; });
+  const handleChangeClozeInputMode = (mode: ClozeInputMode) => {
+    setClozeInputMode(mode);
+    setClozeInputModeState(mode);
+  };
 
   useEffect(() => { void fetchOutputNodeSrs(userId, activeLanguage).then(setOutputSrs); }, [userId, activeLanguage]);
 
@@ -64,77 +72,39 @@ export const FlashcardReviewPage: React.FC<FlashcardReviewPageProps> = ({ userId
 
   return (
     <div className="mx-auto max-w-3xl space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 pb-3">
-        <div className="inline-flex items-center gap-2">
-          <div className="inline-flex rounded-full border border-slate-200 bg-slate-100/80 p-0.5 text-xs">
-            {(["words", "output"] as const).map((tab) => (
-              <button
-                key={tab}
-                type="button"
-                onClick={() => setDeckTab(tab)}
-                className={`rounded-full px-3.5 py-1 font-medium transition cursor-pointer ${
-                  deckTab === tab ? "bg-slate-900 text-white" : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                {tab === "words" ? `Words (${remainingReviews + remainingNew})` : `Output Nodes (${dueOutputCount})`}
-              </button>
-            ))}
-          </div>
-          <MetricInfoTooltip
-            label="SRS Reviews"
-            text="Powered by FSRS. Pressing Again requeues the card at the back of this session until you pass it; Hard, Good, and Easy schedule your next review automatically."
-          />
-        </div>
-
-        {deckTab === "words" && (
-          <div className="flex flex-wrap items-center gap-2 text-xs">
-            <button
-              type="button"
-              onClick={toggleAutoplay}
-              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium transition cursor-pointer ${
-                autoplay ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-500 hover:text-slate-900"
-              }`}
-              title="Automatically pronounce the word when a card appears"
-            >
-              {autoplay ? <Volume2 className="h-3 w-3" /> : <VolumeX className="h-3 w-3" />}
-              <span>Autoplay</span>
-            </button>
-            <div className="flex items-center gap-1">
-              <span className="text-slate-400 mr-0.5">Order:</span>
-              {(["frequency", "added"] as const).map((mode) => (
-                <button
-                  key={mode}
-                  type="button"
-                  onClick={() => updateNewSort(mode)}
-                  className={`rounded-full px-2 py-0.5 text-[11px] font-medium transition cursor-pointer ${
-                    newSort === mode ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-500 hover:text-slate-900"
-                  }`}
-                >
-                  {mode === "frequency" ? "Rank" : "Added"}
-                </button>
-              ))}
-            </div>
-            <div className="flex items-center gap-1">
-              <span className="text-slate-400 mr-0.5">New/day:</span>
-              {DAILY_NEW_PRESETS.map((n) => (
-                <button
-                  key={n}
-                  type="button"
-                  onClick={() => updateDailyNewLimit(n)}
-                  className={`rounded-full px-2 py-0.5 text-[11px] font-medium transition cursor-pointer ${
-                    dailyNewLimit === n ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-500 hover:text-slate-900"
-                  }`}
-                >
-                  {n}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-      </div>
+      <ReviewDeckToolbar
+        deckTab={deckTab}
+        onChangeTab={setDeckTab}
+        wordsCount={remainingReviews + remainingNew}
+        clozeCount={cloze.remainingReviews + cloze.remainingNew}
+        dueOutputCount={dueOutputCount}
+        autoplay={autoplay}
+        onToggleAutoplay={toggleAutoplay}
+        newSort={newSort}
+        onChangeNewSort={updateNewSort}
+        dailyNewLimit={dailyNewLimit}
+        onChangeDailyNewLimit={updateDailyNewLimit}
+        clozeNewLimit={cloze.dailyNewLimit}
+        onChangeClozeNewLimit={cloze.updateDailyNewLimit}
+      />
 
       {deckTab === "output" ? (
         <OutputNodesReviewDeck language={activeLanguage} srsMap={outputSrs} onRateNode={handleRateOutputNode} />
+      ) : deckTab === "cloze" ? (
+        <ClozeReviewDeck
+          loading={cloze.loading}
+          currentCard={cloze.currentCard}
+          currentIndex={cloze.currentIndex}
+          remainingReviews={cloze.remainingReviews}
+          remainingNew={cloze.remainingNew}
+          stats={cloze.stats}
+          language={activeLanguage}
+          autoplay={autoplay}
+          inputMode={clozeInputMode}
+          onChangeInputMode={handleChangeClozeInputMode}
+          onRate={cloze.handleRateCloze}
+          onStudyExtraNew={cloze.studyExtraNew}
+        />
       ) : loading ? (
         <div className="rounded-2xl border border-slate-200/90 bg-white p-12 text-center text-xs text-slate-400">
           Loading today's deck…
