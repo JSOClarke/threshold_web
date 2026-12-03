@@ -46,15 +46,15 @@ export const ClozeReviewCard: React.FC<ClozeReviewCardProps> = ({
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === "KeyN" && candidates.length > 1) {
+        e.preventDefault(); setSentIdx((n) => (n + 1) % candidates.length); setHintLevel(0); return;
+      }
+      if (!revealed && e.altKey && !e.ctrlKey && !e.metaKey && e.code === "KeyH") {
+        e.preventDefault(); setHintLevel((n) => Math.min(n + 1, 2)); return;
+      }
       const tag = (e.target as HTMLElement)?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || e.metaKey || e.ctrlKey || e.altKey) return;
-      if ((e.key === "n" || e.key === "N") && candidates.length > 1) {
-        e.preventDefault(); setSentIdx((n) => (n + 1) % candidates.length); setHintLevel(0);
-      } else if (!revealed && (e.code === "Space" || e.key === "Enter")) {
-        e.preventDefault(); setRevealed(true);
-      } else if (!revealed && (e.key === "h" || e.key === "H")) {
-        e.preventDefault(); setHintLevel((n) => Math.min(n + 1, 2));
-      }
+      if (!revealed && (e.code === "Space" || e.key === "Enter")) { e.preventDefault(); setRevealed(true); }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -111,6 +111,7 @@ export const ClozeReviewCard: React.FC<ClozeReviewCardProps> = ({
           <div className="flex items-center gap-2">
             <button type="button" onClick={() => setHintLevel((n) => Math.min(n + 1, 2))} disabled={hintLevel >= 2} className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-3.5 py-2 text-xs font-medium text-slate-600 transition hover:border-slate-900 hover:text-slate-900 disabled:opacity-40 cursor-pointer">
               <HelpCircle className="h-3.5 w-3.5" /> Hint {hintLevel > 0 ? `(${hintLevel}/2)` : ""}
+              <kbd className="rounded bg-slate-100 px-1 text-[10px] font-medium text-slate-500">Alt+H</kbd>
             </button>
             {inputMode === "speak" && (
               <button type="button" onClick={() => setRevealed(true)} className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-2 text-xs font-semibold text-white transition hover:bg-slate-800 cursor-pointer">

@@ -35,9 +35,7 @@ export const WordSentenceBox: React.FC<WordSentenceBoxProps> = ({ card, language
   useEffect(() => {
     if (candidates.length <= 1) return;
     const onKey = (e: KeyboardEvent) => {
-      const tag = (e.target as HTMLElement)?.tagName;
-      if (tag === "INPUT" || tag === "TEXTAREA" || e.metaKey || e.ctrlKey || e.altKey) return;
-      if (e.key === "n" || e.key === "N") {
+      if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === "KeyN") {
         e.preventDefault();
         setIdx((n) => (n + 1) % candidates.length);
       }
@@ -81,7 +79,7 @@ export const WordSentenceBox: React.FC<WordSentenceBoxProps> = ({ card, language
           >
             <RefreshCw className="h-2.5 w-2.5" />
             <span>Next sentence ({(idx % candidates.length) + 1}/{candidates.length})</span>
-            <kbd className="rounded bg-slate-100 px-1 text-[10px] font-medium text-slate-500">N</kbd>
+            <kbd className="rounded bg-slate-100 px-1 text-[10px] font-medium text-slate-500">Alt+N</kbd>
           </button>
         )}
       </div>
