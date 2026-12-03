@@ -108,11 +108,15 @@ export async function fetchWordImages(word: string, primaryDef = "", lang = "es"
   return pair;
 }
 
-export function speakSpanish(text: string, lang = "es", rate = 1.0): void {
-  if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+export function speakSpanish(text: string, lang = "es", rate = 1.0, onDone?: () => void): void {
+  if (typeof window === "undefined" || !("speechSynthesis" in window)) {
+    onDone?.();
+    return;
+  }
   window.speechSynthesis.cancel();
   const utter = new SpeechSynthesisUtterance(text);
   utter.lang = lang === "fr" ? "fr-FR" : lang === "zh" ? "zh-CN" : lang === "ru" ? "ru-RU" : lang === "ja" ? "ja-JP" : "es-ES";
   utter.rate = rate;
+  if (onDone) { utter.onend = () => onDone(); utter.onerror = () => onDone(); }
   window.speechSynthesis.speak(utter);
 }

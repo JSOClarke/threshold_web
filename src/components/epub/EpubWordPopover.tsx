@@ -22,16 +22,12 @@ export const EpubWordPopover: React.FC<EpubWordPopoverProps> = ({
   ctx, userId, language, bookTitle, statusMap, onSetWordStatus, onClose, adapter,
 }) => {
   const defaultTab: EpubPopoverTab = adapter?.initialTab || "defs";
-  const [tab, setTab] = useState<EpubPopoverTab>(defaultTab);
-  const [defLang, setDefLang] = useState<"en" | "es" | "both">(adapter?.initialDefLang || "en");
-  const [translation, setTranslation] = useState<string | null>(null);
-  const [translating, setTranslating] = useState(false);
-  const [images, setImages] = useState<WordImagePair | null>(null);
-  const [posOpen, setPosOpen] = useState(false);
-  const [settled, setSettled] = useState(false);
+  const [tab, setTab] = useState<EpubPopoverTab>(defaultTab), [defLang, setDefLang] = useState<"en" | "es" | "both">(adapter?.initialDefLang || "en");
+  const [translation, setTranslation] = useState<string | null>(null), [translating, setTranslating] = useState(false);
+  const [images, setImages] = useState<WordImagePair | null>(null), [posOpen, setPosOpen] = useState(false), [settled, setSettled] = useState(false), [speaking, setSpeaking] = useState(false);
   const [size, setSize] = useState<PopoverSize>(() => adapter?.initialSize || loadPopoverSize());
   useEffect(() => { setSize(adapter?.initialSize || loadPopoverSize()); }, [ctx, adapter?.initialSize]);
-  const sheetRef = useRef<HTMLDivElement>(null), bodyRef = useRef<HTMLDivElement>(null);
+  const sheetRef = useRef<HTMLDivElement>(null), bodyRef = useRef<HTMLDivElement>(null), speakGenRef = useRef(0);
   const preset = POPOVER_SIZE_PRESETS[size];
   const { top: topPos, left: leftPos } = usePopoverPosition(ctx?.anchorRect, sheetRef, preset.widthNum, preset.maxHNum);
   const swipe = useSwipeDismiss(Boolean(ctx), onClose, sheetRef, bodyRef);
@@ -39,10 +35,16 @@ export const EpubWordPopover: React.FC<EpubWordPopoverProps> = ({
   const c = ctx?.token.canonical, lemma = c?.lemma || ctx?.token.surface || "", canonicalId = c?.canonical_id || c?.id || "";
   const enDefs = c?.definitions || [], esDefs = c?.definitions_es || c?.es_definitions || [];
 
+  const playWord = (rate = 1.0) => {
+    if (!lemma) return;
+    const gen = ++speakGenRef.current; setSpeaking(true);
+    (adapter?.speak || speakSpanish)(lemma, language, rate, () => { if (speakGenRef.current === gen) setSpeaking(false); });
+  };
+
   useEffect(() => {
-    setTab(defaultTab); setTranslation(null); setImages(null); setPosOpen(false); setSettled(false);
+    setTab(defaultTab); setTranslation(null); setImages(null); setPosOpen(false); setSettled(false); setSpeaking(false); speakGenRef.current++;
     if (!ctx) return;
-    if (adapter?.autoPlayAudio && lemma) (adapter?.speak || speakSpanish)(lemma, language, 1.0);
+    if (adapter?.autoPlayAudio && lemma) playWord(1.0);
     let r2 = 0; const r1 = requestAnimationFrame(() => { r2 = requestAnimationFrame(() => setSettled(true)); });
     return () => { cancelAnimationFrame(r1); cancelAnimationFrame(r2); };
   }, [ctx]);
@@ -55,14 +57,10 @@ export const EpubWordPopover: React.FC<EpubWordPopoverProps> = ({
   if (!ctx) return null;
 
   const status = (canonicalId ? statusMap[canonicalId] : undefined) || ctx.token.user_status || null;
-  const morphChips = parseMorphChips(ctx.token.morph, language);
-  const pos = c?.pos || ctx.token.pos || "", posMeta = getPosMeta(pos, language);
-  const displayRank = c?.rank ?? c?.tubelex_rank ?? null;
-  const bandInfo = getFrequencyBand(displayRank);
-  const rankSource = c?.rank_source || (c?.tubelex_rank ? "TubeLex" : "Rank");
-  const displayLevel = c?.level || c?.cefr || null;
-  const displayReading = c ? formatReadingValue(c) : "";
-  const showSurface = ctx.token.surface && ctx.token.surface.toLowerCase() !== lemma.toLowerCase();
+  const morphChips = parseMorphChips(ctx.token.morph, language), pos = c?.pos || ctx.token.pos || "", posMeta = getPosMeta(pos, language);
+  const displayRank = c?.rank ?? c?.tubelex_rank ?? null, bandInfo = getFrequencyBand(displayRank);
+  const rankSource = c?.rank_source || (c?.tubelex_rank ? "TubeLex" : "Rank"), displayLevel = c?.level || c?.cefr || null;
+  const displayReading = c ? formatReadingValue(c) : "", showSurface = ctx.token.surface && ctx.token.surface.toLowerCase() !== lemma.toLowerCase();
 
   const handleTranslate = async () => {
     setTranslating(true);
@@ -91,8 +89,8 @@ export const EpubWordPopover: React.FC<EpubWordPopoverProps> = ({
               <div className="flex flex-wrap items-end gap-2">
                 <span data-popover-lemma className={`font-serif font-medium leading-[1.02] tracking-[-0.02em] text-[#0F172A] ${preset.lemmaClass}`}>{lemma}</span>
                 {displayReading && displayReading !== lemma && <span data-popover-reading className={`pb-0.5 font-mono font-medium text-[#64748B] ${preset.ipaClass}`}>{displayReading}</span>}
-                <button type="button" onClick={(e) => (adapter?.speak || speakSpanish)(lemma, language, e.shiftKey ? 0.72 : 1.0)} onContextMenu={(e) => { e.preventDefault(); (adapter?.speak || speakSpanish)(lemma, language, 0.72); }} title="Play pronunciation · Right-click for 0.7x slow" className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-1.5 text-[#64748B] hover:border-[#CBD5E1] hover:bg-[#F1F5F9] hover:text-[#0F172A] cursor-pointer">
-                  <Volume2 className={preset.tabIconClass} />
+                <button type="button" onClick={(e) => playWord(e.shiftKey ? 0.72 : 1.0)} onContextMenu={(e) => { e.preventDefault(); playWord(0.72); }} aria-pressed={speaking} data-speaking={speaking ? "true" : "false"} title={speaking ? "Playing pronunciation…" : "Play pronunciation · Right-click for 0.7x slow"} className={`rounded-lg border p-1.5 cursor-pointer transition ${speaking ? "border-[#0F172A] bg-[#0F172A] text-white" : "border-[#E2E8F0] bg-[#F8FAFC] text-[#64748B] hover:border-[#CBD5E1] hover:bg-[#F1F5F9] hover:text-[#0F172A]"}`}>
+                  <Volume2 className={`${preset.tabIconClass} ${speaking ? "animate-pulse" : ""}`} />
                 </button>
               </div>
               {showSurface && <div className={`mt-1 text-[#64748B] ${preset.surfaceClass}`}>In text: “{ctx.token.surface}”</div>}

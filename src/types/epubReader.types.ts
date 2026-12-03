@@ -121,7 +121,7 @@ export interface EpubPopoverImageHit {
 }
 
 export interface EpubPopoverAdapter {
-  speak?: (text: string, language?: string, rate?: number) => void;
+  speak?: (text: string, language?: string, rate?: number, onDone?: () => void) => void;
   translate?: (sentence: string, language: string) => Promise<string>;
   fetchImages?: (word: string, primaryDef: string, language: string) => Promise<{ word: string; en_query: string; es: EpubPopoverImageHit | null; en: EpubPopoverImageHit | null } | null>;
   fetchSentences?: (mode: "iplus1" | "all", canonicalId: string, userId?: string | null) => Promise<BankSentence[]>;
