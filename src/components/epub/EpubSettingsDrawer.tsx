@@ -1,8 +1,8 @@
-import React, { useState } from "react";
+import React from "react";
 import { X } from "lucide-react";
 import { EpubHighlightLegend } from "./EpubHighlightLegend";
+import { EpubPopoverSettingsSection } from "./EpubPopoverSettingsSection";
 import { COMPREHENSION_PRESETS } from "@/lib/epub/comprehensionHints";
-import { loadPopoverSize, savePopoverSize, type PopoverSize } from "@/lib/epub/epubPopoverSize";
 import { getProficiencySystemLabel } from "@/lib/proficiencyScale";
 import type { EpubHighlightMode, EpubScrollMode, EpubSettings, EpubTheme } from "@/types/epubReader.types";
 
@@ -16,14 +16,9 @@ const THEMES: { id: EpubTheme; label: string; preview: string }[] = [
   { id: "sepia", label: "Sepia", preview: "bg-[#FAF4E8] text-stone-900 border-amber-200" },
   { id: "dark", label: "Dark", preview: "bg-[#0A0A0C] text-zinc-100 border-zinc-800" },
 ];
-const POPUP_SIZES: { id: PopoverSize; label: string }[] = [
-  { id: "sm", label: "Small" }, { id: "md", label: "Medium" }, { id: "lg", label: "Large" },
-];
-
 export const EpubSettingsDrawer: React.FC<EpubSettingsDrawerProps> = ({
   open, settings, language, onChange, onClose,
 }) => {
-  const [popupSize, setPopupSize] = useState<PopoverSize>(() => loadPopoverSize());
   if (!open) return null;
 
   const highlightModes: { id: EpubHighlightMode; label: string }[] = [
@@ -116,17 +111,7 @@ export const EpubSettingsDrawer: React.FC<EpubSettingsDrawerProps> = ({
           </div>
         </div>
 
-        <div className="space-y-2">
-          <div className="text-xs font-medium text-slate-500">Popup Size</div>
-          <div className="grid grid-cols-3 gap-2">
-            {POPUP_SIZES.map((sz) => (
-              <button key={sz.id} type="button" onClick={() => { setPopupSize(sz.id); savePopoverSize(sz.id); }}
-                className={`rounded-xl border py-2 text-xs font-medium cursor-pointer transition ${popupSize === sz.id ? "border-slate-900 bg-slate-900 text-white" : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}`}>
-                {sz.label}
-              </button>
-            ))}
-          </div>
-        </div>
+        <EpubPopoverSettingsSection settings={settings} onChange={onChange} />
 
         <label className="flex items-center justify-between rounded-xl border border-slate-200 p-3 cursor-pointer">
           <div><div className="text-xs font-semibold text-slate-900">Automatic Parsing</div><div className="text-[11px] text-slate-500">Parse pages automatically as you read</div></div>

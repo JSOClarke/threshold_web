@@ -9,7 +9,7 @@ import { getFrequencyBand } from "@/lib/epub/epubHighlightUtils";
 import { loadPopoverSize, POPOVER_SIZE_PRESETS, type PopoverSize } from "@/lib/epub/epubPopoverSize";
 import { fetchWordImages, speakSpanish, translateSentence, type WordImagePair } from "@/lib/epub/epubParseClient";
 import { EpubPopoverTabs } from "./EpubPopoverTabs";
-import type { EpubPopoverAdapter, SelectedWordContext } from "@/types/epubReader.types";
+import type { EpubPopoverAdapter, EpubPopoverTab, SelectedWordContext } from "@/types/epubReader.types";
 import type { UserVocabStatus } from "@/types/vocabulary.types";
 
 interface EpubWordPopoverProps {
@@ -21,7 +21,8 @@ interface EpubWordPopoverProps {
 export const EpubWordPopover: React.FC<EpubWordPopoverProps> = ({
   ctx, userId, language, bookTitle, statusMap, onSetWordStatus, onClose, adapter,
 }) => {
-  const [tab, setTab] = useState<"defs" | "ctx" | "img">("defs");
+  const defaultTab: EpubPopoverTab = adapter?.initialTab || "defs";
+  const [tab, setTab] = useState<EpubPopoverTab>(defaultTab);
   const [defLang, setDefLang] = useState<"en" | "es" | "both">(adapter?.initialDefLang || "en");
   const [translation, setTranslation] = useState<string | null>(null);
   const [translating, setTranslating] = useState(false);
@@ -30,20 +31,18 @@ export const EpubWordPopover: React.FC<EpubWordPopoverProps> = ({
   const [settled, setSettled] = useState(false);
   const [size, setSize] = useState<PopoverSize>(() => adapter?.initialSize || loadPopoverSize());
   useEffect(() => { setSize(adapter?.initialSize || loadPopoverSize()); }, [ctx, adapter?.initialSize]);
-  const sheetRef = useRef<HTMLDivElement>(null);
-  const bodyRef = useRef<HTMLDivElement>(null);
+  const sheetRef = useRef<HTMLDivElement>(null), bodyRef = useRef<HTMLDivElement>(null);
   const preset = POPOVER_SIZE_PRESETS[size];
   const { top: topPos, left: leftPos } = usePopoverPosition(ctx?.anchorRect, sheetRef, preset.widthNum, preset.maxHNum);
   const swipe = useSwipeDismiss(Boolean(ctx), onClose, sheetRef, bodyRef);
 
-  const c = ctx?.token.canonical;
-  const lemma = c?.lemma || ctx?.token.surface || "";
-  const canonicalId = c?.canonical_id || c?.id || "";
+  const c = ctx?.token.canonical, lemma = c?.lemma || ctx?.token.surface || "", canonicalId = c?.canonical_id || c?.id || "";
   const enDefs = c?.definitions || [], esDefs = c?.definitions_es || c?.es_definitions || [];
 
   useEffect(() => {
-    setTab("defs"); setTranslation(null); setImages(null); setPosOpen(false); setSettled(false);
+    setTab(defaultTab); setTranslation(null); setImages(null); setPosOpen(false); setSettled(false);
     if (!ctx) return;
+    if (adapter?.autoPlayAudio && lemma) (adapter?.speak || speakSpanish)(lemma, language, 1.0);
     let r2 = 0; const r1 = requestAnimationFrame(() => { r2 = requestAnimationFrame(() => setSettled(true)); });
     return () => { cancelAnimationFrame(r1); cancelAnimationFrame(r2); };
   }, [ctx]);

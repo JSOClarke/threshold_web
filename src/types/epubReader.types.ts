@@ -3,6 +3,7 @@ import type { BankSentence } from "./sentence.types";
 export type EpubTheme = "light" | "sepia" | "dark";
 export type EpubScrollMode = "scroll" | "paged";
 export type EpubHighlightMode = "status" | "i1" | "cefr" | "rank" | "off";
+export type EpubPopoverTab = "defs" | "ctx" | "img";
 
 export interface EpubChapter {
   index: number;
@@ -44,6 +45,8 @@ export interface EpubSettings {
   comprehensionTarget?: 0 | 85 | 90 | 95 | 98;
   autoParse?: boolean;
   showFurigana?: boolean;
+  defaultPopoverTab?: EpubPopoverTab;
+  autoPlayWordAudio?: boolean;
 }
 
 export interface ParsedCanonical {
@@ -124,6 +127,8 @@ export interface EpubPopoverAdapter {
   fetchSentences?: (mode: "iplus1" | "all", canonicalId: string, userId?: string | null) => Promise<BankSentence[]>;
   locateWasm?: (file: string) => string;
   initialDefLang?: "en" | "es" | "both";
+  initialTab?: EpubPopoverTab;
+  autoPlayAudio?: boolean;
   initialSize?: "sm" | "md" | "lg";
   onSizeChange?: (size: "sm" | "md" | "lg") => void;
 }

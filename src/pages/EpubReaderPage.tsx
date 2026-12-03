@@ -129,14 +129,9 @@ export const EpubReaderPage: React.FC<EpubReaderPageProps> = ({
         statusMap={effectiveStatusMap}
         onSetWordStatus={handleWordStatus}
         onClose={() => state.setSelected(null)}
+        adapter={{ initialTab: state.settings.defaultPopoverTab || "defs", autoPlayAudio: Boolean(state.settings.autoPlayWordAudio) }}
       />
-      <EpubTocDrawer
-        open={tocOpen}
-        chapters={state.activeBook.chapters}
-        activeIndex={state.chapterIndex}
-        onSelectChapter={state.selectChapter}
-        onClose={() => setTocOpen(false)}
-      />
+      <EpubTocDrawer open={tocOpen} chapters={state.activeBook.chapters} activeIndex={state.chapterIndex} onSelectChapter={state.selectChapter} onClose={() => setTocOpen(false)} />
       <EpubSettingsDrawer
         open={settingsOpen}
         settings={state.settings}
