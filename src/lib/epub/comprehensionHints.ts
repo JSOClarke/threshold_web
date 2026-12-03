@@ -1,3 +1,4 @@
+import { groupTokensBySentence } from "@/lib/epub/sentenceSplitter";
 import type { ParsedToken } from "@/types/epubReader.types";
 import type { UserVocabStatus } from "@/types/vocabulary.types";
 
@@ -11,7 +12,7 @@ export const COMPREHENSION_PRESETS: Array<{ value: ComprehensionTarget; label: s
   { value: 98, label: "98%" },
 ];
 
-const SENTENCE_END_RE = /[.!?…。！？｡\n]/;
+const SENTENCE_END_RE = /^[.!?。！？｡\n]+$/;
 
 /** Extracts a crisp 1-2 word gloss suitable for inline ruby hints above words. */
 export function extractShortGloss(definitions?: string[] | null): string | null {
@@ -42,20 +43,26 @@ export function extractShortGloss(definitions?: string[] | null): string | null 
 export function computeComprehensionHints(
   tokens: ParsedToken[],
   statusMap: Record<string, UserVocabStatus>,
-  targetPct: number
+  targetPct: number,
+  blockText?: string
 ): Map<number, string> {
   const hints = new Map<number, string>();
   if (!targetPct || targetPct <= 0 || !tokens?.length) return hints;
 
-  const groups: number[][] = [];
-  let curr: number[] = [];
-  for (let i = 0; i < tokens.length; i++) {
-    curr.push(i);
-    if (SENTENCE_END_RE.test(tokens[i].surface || "") || i === tokens.length - 1) {
-      groups.push(curr);
-      curr = [];
-    }
-  }
+  const groups: number[][] = blockText
+    ? groupTokensBySentence(blockText, tokens)
+    : (() => {
+        const out: number[][] = [];
+        let curr: number[] = [];
+        for (let i = 0; i < tokens.length; i++) {
+          curr.push(i);
+          if (SENTENCE_END_RE.test((tokens[i].surface || "").trim()) || i === tokens.length - 1) {
+            out.push(curr);
+            curr = [];
+          }
+        }
+        return out;
+      })();
 
   for (const indices of groups) {
     let totalWords = 0;

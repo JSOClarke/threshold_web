@@ -3,6 +3,7 @@ import { computeComprehensionHints } from "@/lib/epub/comprehensionHints";
 import { computeIPlusOneMap, getTokenHighlightClass, I1_SENTENCE_WASH_CLS } from "@/lib/epub/epubHighlightUtils";
 import { buildFuriganaSegments } from "@/lib/epub/furiganaUtils";
 import { useHintTierLayout } from "@/lib/epub/hintLayout";
+import { extractSentenceAround } from "@/lib/epub/sentenceSplitter";
 import type { EpubHighlightMode, EpubTheme, ParsedBlockResult, ParsedToken, SelectedWordContext } from "@/types/epubReader.types";
 import type { UserVocabStatus } from "@/types/vocabulary.types";
 
@@ -20,23 +21,6 @@ interface EpubParagraphBlockProps {
   onOpenWheel?: (ctx: SelectedWordContext, point: { x: number; y: number }) => void;
 }
 
-const SENTENCE_END_RE = /[.!?…。！？｡\n]/;
-const SENTENCE_OPEN_RE = /[¡¿]/;
-const CLOSING_QUOTE_RE = /[」』”»"')）\]】]/;
-
-function extractSentence(text: string, start: number, end: number): string {
-  const s = Math.max(0, Math.min(start, text.length));
-  const e = Math.max(s, Math.min(end, text.length));
-  let left = s;
-  while (left > 0 && !SENTENCE_END_RE.test(text[left - 1]) && !SENTENCE_OPEN_RE.test(text[left])) left--;
-  while (left < s && CLOSING_QUOTE_RE.test(text[left])) left++;
-  let right = e;
-  while (right < text.length && !SENTENCE_END_RE.test(text[right])) right++;
-  while (right < text.length && SENTENCE_END_RE.test(text[right]) && text[right] !== "\n") right++;
-  while (right < text.length && CLOSING_QUOTE_RE.test(text[right])) right++;
-  return text.slice(left, right).trim() || text;
-}
-
 export const EpubParagraphBlock: React.FC<EpubParagraphBlockProps> = ({
   rawText, parsed, statusMap, highlightMode, showIPlusOneWash = true, comprehensionTarget = 0, theme = "light", showFurigana = true, selectedWordStart, onSelectWord, onOpenWheel,
 }) => {
@@ -50,7 +34,7 @@ export const EpubParagraphBlock: React.FC<EpubParagraphBlockProps> = ({
     [parsed, statusMap]
   );
   const hintMap = useMemo(
-    () => (parsed && comprehensionTarget > 0 ? computeComprehensionHints(parsed.tokens || [], statusMap, comprehensionTarget) : new Map<number, string>()),
+    () => (parsed && comprehensionTarget > 0 ? computeComprehensionHints(parsed.tokens || [], statusMap, comprehensionTarget, parsed.text) : new Map<number, string>()),
     [parsed, statusMap, comprehensionTarget]
   );
   useHintTierLayout(pRef, hintMap.size);
@@ -63,7 +47,7 @@ export const EpubParagraphBlock: React.FC<EpubParagraphBlockProps> = ({
 
   const buildCtx = (el: HTMLElement, tok: ParsedToken, i1: { isTarget: boolean; targetSurface: string } | null): SelectedWordContext => {
     const r = el.getBoundingClientRect();
-    const sentence = extractSentence(parsed.text, tok.start, tok.end);
+    const sentence = extractSentenceAround(parsed.text, tok.start, tok.end);
     const phrases = (parsed.phrases || []).filter((p) => p.char_start <= tok.start && tok.end <= p.char_end);
     return { token: tok, sentence, phrases, iPlusOne: i1, anchorRect: { top: r.top, left: r.left, bottom: r.bottom, width: r.width } };
   };

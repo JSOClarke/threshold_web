@@ -1,4 +1,5 @@
 import { normalizeLevelBucket } from "@/lib/proficiencyScale";
+import { groupTokensBySentence } from "@/lib/epub/sentenceSplitter";
 import type { EpubHighlightMode, ParsedBlockResult, ParsedToken } from "@/types/epubReader.types";
 import type { UserVocabStatus } from "@/types/vocabulary.types";
 
@@ -30,15 +31,20 @@ export function computeIPlusOneMap(
   const tokens = parsed.tokens || [];
   if (!tokens.length) return { tokenMap, sentenceRanges };
 
-  const groups: number[][] = [];
-  let curr: number[] = [];
-  for (let i = 0; i < tokens.length; i++) {
-    curr.push(i);
-    if (/[.!?…。！？]/.test(tokens[i].surface || "") || i === tokens.length - 1) {
-      groups.push(curr);
-      curr = [];
-    }
-  }
+  const groups = parsed.text
+    ? groupTokensBySentence(parsed.text, tokens)
+    : (() => {
+        const out: number[][] = [];
+        let curr: number[] = [];
+        for (let i = 0; i < tokens.length; i++) {
+          curr.push(i);
+          if (/^[.!?。！？]+$/.test((tokens[i].surface || "").trim()) || i === tokens.length - 1) {
+            out.push(curr);
+            curr = [];
+          }
+        }
+        return out;
+      })();
 
   for (const indices of groups) {
     const unknownByKey = new Map<string, number[]>();
