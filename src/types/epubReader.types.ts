@@ -131,4 +131,5 @@ export interface EpubPopoverAdapter {
   autoPlayAudio?: boolean;
   initialSize?: "sm" | "md" | "lg";
   onSizeChange?: (size: "sm" | "md" | "lg") => void;
+  reportParseBug?: (payload: import("@/api/parseBugReports.api").ParseBugReportPayload) => Promise<boolean>;
 }

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { BookOpen, FileText, GraduationCap, Image as ImageIcon, Layers, Volume2, X } from "lucide-react";
+import { BookOpen, FileText, Flag, GraduationCap, Image as ImageIcon, Layers, Volume2, X } from "lucide-react";
 import { useContainWheel, usePopoverPosition } from "@/hooks/usePopoverPosition";
 import { useSwipeDismiss } from "@/hooks/useSwipeDismiss";
 import { downloadApkgDeck } from "@/lib/ankiApkgExport";
@@ -9,6 +9,7 @@ import { getFrequencyBand } from "@/lib/epub/epubHighlightUtils";
 import { loadPopoverSize, POPOVER_SIZE_PRESETS, type PopoverSize } from "@/lib/epub/epubPopoverSize";
 import { fetchWordImages, speakSpanish, translateSentence, type WordImagePair } from "@/lib/epub/epubParseClient";
 import { EpubPopoverTabs } from "./EpubPopoverTabs";
+import { ParseBugReportForm } from "./ParseBugReportForm";
 import type { EpubPopoverAdapter, EpubPopoverTab, SelectedWordContext } from "@/types/epubReader.types";
 import type { UserVocabStatus } from "@/types/vocabulary.types";
 
@@ -24,7 +25,7 @@ export const EpubWordPopover: React.FC<EpubWordPopoverProps> = ({
   const defaultTab: EpubPopoverTab = adapter?.initialTab || "defs";
   const [tab, setTab] = useState<EpubPopoverTab>(defaultTab), [defLang, setDefLang] = useState<"en" | "es" | "both">(adapter?.initialDefLang || "en");
   const [translation, setTranslation] = useState<string | null>(null), [translating, setTranslating] = useState(false);
-  const [images, setImages] = useState<WordImagePair | null>(null), [posOpen, setPosOpen] = useState(false), [settled, setSettled] = useState(false), [speaking, setSpeaking] = useState(false);
+  const [images, setImages] = useState<WordImagePair | null>(null), [posOpen, setPosOpen] = useState(false), [bugOpen, setBugOpen] = useState(false), [settled, setSettled] = useState(false), [speaking, setSpeaking] = useState(false);
   const [size, setSize] = useState<PopoverSize>(() => adapter?.initialSize || loadPopoverSize());
   useEffect(() => { setSize(adapter?.initialSize || loadPopoverSize()); }, [ctx, adapter?.initialSize]);
   const sheetRef = useRef<HTMLDivElement>(null), bodyRef = useRef<HTMLDivElement>(null), speakGenRef = useRef(0);
@@ -42,7 +43,7 @@ export const EpubWordPopover: React.FC<EpubWordPopoverProps> = ({
   };
 
   useEffect(() => {
-    setTab(defaultTab); setTranslation(null); setImages(null); setPosOpen(false); setSettled(false); setSpeaking(false); speakGenRef.current++;
+    setTab(defaultTab); setTranslation(null); setImages(null); setPosOpen(false); setBugOpen(false); setSettled(false); setSpeaking(false); speakGenRef.current++;
     if (!ctx) return;
     if (adapter?.autoPlayAudio && lemma) playWord(1.0);
     let r2 = 0; const r1 = requestAnimationFrame(() => { r2 = requestAnimationFrame(() => setSettled(true)); });
@@ -96,7 +97,7 @@ export const EpubWordPopover: React.FC<EpubWordPopoverProps> = ({
               {showSurface && <div className={`mt-1 text-[#64748B] ${preset.surfaceClass}`}>In text: “{ctx.token.surface}”</div>}
             </div>
             <div className="flex items-center gap-1 shrink-0">
-              <span title="Threshold" className="p-1 text-[#0F172A]"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M2 20V14.75H8.5V9.5H15.5V4H22V20H2Z" fill="currentColor" /></svg></span>
+              <button type="button" onClick={() => setBugOpen((v) => !v)} title="Report parsing bug" aria-pressed={bugOpen} className={`rounded-lg p-1.5 cursor-pointer transition ${bugOpen ? "bg-[#0F172A] text-white" : "text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#0F172A]"}`}><Flag className={preset.tabIconClass} /></button>
               <button type="button" onClick={onClose} title="Close (Esc)" className="rounded-lg p-1.5 text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#0F172A] cursor-pointer"><X className={preset.tabIconClass} /></button>
             </div>
           </div>
@@ -105,11 +106,7 @@ export const EpubWordPopover: React.FC<EpubWordPopoverProps> = ({
             {displayLevel && <span data-popover-badge className="inline-flex items-center gap-1 rounded-full border border-[#0F172A] bg-[#0F172A] px-2.5 py-0.5 text-white"><GraduationCap className={preset.badgeIconClass} />{displayLevel}</span>}
             {displayRank && <span className="inline-flex items-center gap-1 rounded-full border border-[#E2E8F0] bg-[#F1F5F9] px-2.5 py-0.5 text-[#0F172A]"><Layers className={preset.badgeIconClass} />{rankSource} #{displayRank} ({bandInfo.label})</span>}
             {c?.subtlex_rank && (!c?.rank_source || c.rank_source !== "SUBTLEX-CH") && <span className="inline-flex items-center gap-1 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-0.5 text-[#475569]">SUBTLEX #{c.subtlex_rank}</span>}
-            {(posMeta || pos) && (
-              <button type="button" onClick={() => posMeta && setPosOpen((v) => !v)} className="rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-0.5 text-[#475569] hover:border-[#CBD5E1] hover:text-[#0F172A] cursor-pointer">
-                {posMeta ? posMeta.label : pos}
-              </button>
-            )}
+            {(posMeta || pos) && <button type="button" onClick={() => posMeta && setPosOpen((v) => !v)} className="rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-0.5 text-[#475569] hover:border-[#CBD5E1] hover:text-[#0F172A] cursor-pointer">{posMeta ? posMeta.label : pos}</button>}
             {morphChips.map((chip) => <span key={chip} className="rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-0.5 text-[#475569]">{chip}</span>)}
           </div>
           {posOpen && posMeta && (
@@ -119,6 +116,7 @@ export const EpubWordPopover: React.FC<EpubWordPopoverProps> = ({
             </div>
           )}
 
+          {bugOpen && <ParseBugReportForm payload={{ userId, language, surface: ctx.token.surface || lemma, parsedLemma: lemma, parsedPos: pos, parsedReading: displayReading || null, canonicalId: canonicalId || null, sentence: ctx.sentence, source: adapter ? "extension" : "web_epub", bookTitle }} onSubmitCustom={adapter?.reportParseBug} onClose={() => setBugOpen(false)} />}
           <EpubPopoverTabs tab={tab} defLang={defLang} onChangeDefLang={setDefLang} enDefs={enDefs} esDefs={esDefs}
             phrases={ctx.phrases} iPlusOne={ctx.iPlusOne} sentence={ctx.sentence} language={language}
             canonicalId={canonicalId} userId={userId} statusMap={statusMap} translation={translation}
