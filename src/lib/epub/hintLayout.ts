@@ -63,12 +63,16 @@ export function layoutHintTiers(container: HTMLElement): number {
     }
   }
 
-  if (maxTier > 0) container.setAttribute("data-hint-max-tier", String(maxTier));
-  else container.removeAttribute("data-hint-max-tier");
+  const nextAttr = maxTier > 0 ? String(maxTier) : null;
+  const prevAttr = container.getAttribute("data-hint-max-tier");
+  if (nextAttr !== prevAttr) {
+    if (nextAttr) container.setAttribute("data-hint-max-tier", nextAttr);
+    else container.removeAttribute("data-hint-max-tier");
+  }
   return maxTier;
 }
 
-/** React hook that lays out hint tiers after render and on container resize. */
+/** React hook that lays out hint tiers after render and on container width change only. */
 export function useHintTierLayout(ref: RefObject<HTMLElement | null>, hintCount: number): void {
   useLayoutEffect(() => {
     const el = ref.current;
@@ -77,10 +81,25 @@ export function useHintTierLayout(ref: RefObject<HTMLElement | null>, hintCount:
       el.removeAttribute("data-hint-max-tier");
       return;
     }
+    let lastWidth = Math.round(el.getBoundingClientRect().width);
     layoutHintTiers(el);
     if (typeof ResizeObserver === "undefined") return;
-    const ro = new ResizeObserver(() => layoutHintTiers(el));
+    let rafId: number | null = null;
+    const ro = new ResizeObserver((entries) => {
+      const nextWidth = Math.round(entries[0]?.contentRect.width ?? el.getBoundingClientRect().width);
+      // Ignore height-only changes (e.g. from data-hint-max-tier adjusting line-height) to prevent layout oscillation.
+      if (Math.abs(nextWidth - lastWidth) < 1) return;
+      lastWidth = nextWidth;
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        rafId = null;
+        layoutHintTiers(el);
+      });
+    });
     ro.observe(el);
-    return () => ro.disconnect();
+    return () => {
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      ro.disconnect();
+    };
   }, [ref, hintCount]);
 }
